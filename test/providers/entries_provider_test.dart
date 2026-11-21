@@ -11,6 +11,7 @@ import 'package:daily_you/models/gallery_filter.dart';
 import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -51,6 +52,7 @@ void main() {
   });
 
   tearDown(() {
+    TodayProvider.instance.clock = DateTime.now;
     provider.filter = const GalleryFilter();
     provider.trackerSortTagId = null;
     for (final id in [1, 2, 3]) {
@@ -223,6 +225,29 @@ void main() {
       provider.filter = const GalleryFilter(tagIds: {7});
       expect(ids(), isEmpty);
       TagsProvider.instance.applyEntryTags(2, [trackerValue(2, 7, '1')]);
+      expect(ids(), [2]);
+    });
+
+    test('moves a rolling date filter forward when the day changes', () {
+      TodayProvider.instance.clock = () => DateTime(2026, 11, 20, 23, 50);
+      useEntries([
+        Entry(
+            id: 2,
+            text: 'newer',
+            timeCreate: DateTime(2026, 11, 10),
+            timeModified: DateTime(2026, 11, 10)),
+        Entry(
+            id: 1,
+            text: 'older',
+            timeCreate: DateTime(2026, 10, 25),
+            timeModified: DateTime(2026, 10, 25)),
+      ]);
+      provider.filter =
+          const GalleryFilter(date: LastMonthsSelection(1, isJalali: false));
+      expect(ids(), [2, 1]);
+
+      TodayProvider.instance.clock = () => DateTime(2026, 12, 1, 8);
+
       expect(ids(), [2]);
     });
 

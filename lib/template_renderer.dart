@@ -3,6 +3,7 @@
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
 import 'package:daily_you/time_manager.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:logging/logging.dart';
@@ -16,7 +17,7 @@ class TemplateRenderer {
   /// Variables can have optional formatting like so, {{date:yyyy-MM-dd}} or {{time:HH:mm}}
   static String populate(BuildContext context, String template) {
     final locale = Localizations.localeOf(context);
-    final now = DateTime.now();
+    final now = WallClock.now();
 
     return template.replaceAllMapped(_variablePattern, (match) {
       final variable = match.group(1);

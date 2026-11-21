@@ -8,6 +8,7 @@ import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/utils/backup_restore_utils.dart';
 import 'package:daily_you/utils/tag_category_visuals.dart';
 import 'package:daily_you/utils/templates_tags_transfer.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/edit_category.dart';
 import 'package:daily_you/widgets/edit_tag.dart';
@@ -173,7 +174,8 @@ class _TagsSettingsState extends State<TagsSettings> {
               categoryId: categoryId,
               sortOrder: index,
               timeCreate: tag.timeCreate,
-              timeModified: categoryChanged ? DateTime.now() : tag.timeModified,
+              timeModified:
+                  categoryChanged ? WallClock.now() : tag.timeModified,
             ));
           }
         }

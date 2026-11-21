@@ -4,6 +4,7 @@
 
 import 'dart:math' as math;
 import 'package:daily_you/config_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/utils/bucket_combiner.dart';
 import 'package:daily_you/utils/chart_axis.dart';
@@ -205,7 +206,7 @@ class _ValueOverTimeChartState extends State<ValueOverTimeChart> {
     final _ = context.watch<ConfigProvider>();
 
     final isJalali = TimeManager.isJalaliCalendar(context);
-    final today = DateTime.now();
+    final today = context.today;
     final rangeEnd = DateTime(today.year, today.month, today.day, 23, 59, 59);
     final rangeStart =
         widget.hasData ? _dataRangeStart() : _dummyRangeStart(today, isJalali);

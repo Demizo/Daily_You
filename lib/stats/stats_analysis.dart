@@ -150,7 +150,7 @@ class WritingSummary {
 StatsWindow? priorStatsWindow(
   List<Entry> entries,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) {
   if (range == StatsRange.allTime) return null;
   final window = statsWindow(entries, range, now: now);
@@ -173,9 +173,9 @@ List<int> weekdayDisplayOrder(int firstDayIndex) => [
 StatsWindow statsWindow(
   List<Entry> entries,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) {
-  final today = _calendarDay(now ?? DateTime.now());
+  final today = _calendarDay(now);
   final logDays = entries.map(_calendarDayOf);
   final end = logDays.fold(today, _later);
   final rangeStart = statsRangeStart(
@@ -253,7 +253,7 @@ List<WeekdayMood> moodByWeekday(
   List<Entry> entries,
   StatsRange range, {
   required int firstDayIndex,
-  DateTime? now,
+  required DateTime now,
 }) {
   final days = _periodDays(entries, const [], const [], range, now).days;
   final moodsByWeekday = [
@@ -287,7 +287,7 @@ LabelSummary labelSummary(
   List<Tag> tags,
   int tagId,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) =>
     _labelSummary(
       statsWindow(entries, range, now: now),
@@ -301,14 +301,14 @@ TrackerSummary trackerSummary(
   List<Tag> tags,
   int tagId,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) =>
     _trackerSummary(_periodDays(entries, entryTags, tags, range, now), tagId);
 
 MoodSummary moodSummary(
   List<Entry> entries,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) {
   final rangedEntries = entriesInRange(entries, range, now: now);
   final tierCounts = List.filled(Mood.count, 0);
@@ -328,7 +328,7 @@ Map<int, TagTileSummary> tagTileSummaries(
   List<Tag> tags,
   List<int> tagIds,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) {
   final window = statsWindow(entries, range, now: now);
   final periods = _periodDays(entries, entryTags, tags, range, now);
@@ -345,7 +345,7 @@ Map<int, TagTileSummary> tagTileSummaries(
 WritingSummary writingSummary(
   List<Entry> entries,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) {
   final window = statsWindow(entries, range, now: now);
   final days = statsDays(
@@ -413,10 +413,10 @@ WritingSummary writingSummary(
 
 List<bool> recentDaysWritten(
   List<Entry> entries, {
-  DateTime? now,
+  required DateTime now,
   int dayCount = _recentDayCount,
 }) {
-  final today = _calendarDay(now ?? DateTime.now());
+  final today = _calendarDay(now);
   final writtenDays = {
     for (final entry in entries) _calendarDayOf(entry),
   };
@@ -439,7 +439,7 @@ _PeriodDays _periodDays(
   List<EntryTag> entryTags,
   List<Tag> tags,
   StatsRange range,
-  DateTime? now,
+  DateTime now,
 ) {
   final allDays = statsDays(entries, entryTags, tags);
   final start = statsRangeStart(range, now: now);

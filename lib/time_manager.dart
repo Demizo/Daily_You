@@ -6,6 +6,7 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/utils/jalali_calendar_delegate.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -15,9 +16,7 @@ class TimeManager {
   // Gregorian calendar introduced; earlier dates would be proleptic
   static final DateTime minEntryDate = DateTime(1583, 1, 1);
 
-  static bool isToday(DateTime date) {
-    return isSameDay(DateTime.now(), date);
-  }
+  static final DateTime _referenceMonday = DateTime(2024, 1, 1);
 
   static bool isSameDay(DateTime dayOne, DateTime dayTwo) {
     if (dayOne.year == dayTwo.year &&
@@ -40,17 +39,15 @@ class TimeManager {
         hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
   }
 
-  static DateTime startOfNextDay() {
-    return startOfDay(DateTime.now().add(const Duration(days: 1)));
-  }
-
   static DateTime addTimeOfDay(DateTime dateTime, TimeOfDay timeOfDay) {
     return dateTime
         .add(Duration(hours: timeOfDay.hour, minutes: timeOfDay.minute));
   }
 
-  static DateTime currentTimeOnDifferentDate(DateTime targetDate) {
-    return addTimeOfDay(startOfDay(targetDate), TimeOfDay.now());
+  static DateTime currentTimeOnDate(DateTime targetDate) {
+    final now = WallClock.now();
+    if (isSameDay(targetDate, now)) return now;
+    return addTimeOfDay(startOfDay(targetDate), TimeOfDay.fromDateTime(now));
   }
 
   static TimeOfDay scheduledReminderTime() {
@@ -88,7 +85,7 @@ class TimeManager {
 
   static String timeOfDayString(BuildContext context, TimeOfDay timeOfDay) {
     return localizedTimeFormat(context, TimeManager.currentLocale(context))
-        .format(addTimeOfDay(startOfDay(DateTime.now()), timeOfDay));
+        .format(addTimeOfDay(startOfDay(_referenceMonday), timeOfDay));
   }
 
   static DateFormat localizedTimeFormat(BuildContext context, String locale) {
@@ -109,12 +106,11 @@ class TimeManager {
   };
 
   static List<String> daysOfWeekLabels(BuildContext context) {
-    final now = DateTime.now();
     final formatter = DateFormat.E(TimeManager.currentLocale(context));
 
     List<String> days = List.generate(7, (index) {
-      final day =
-          DateTime(now.year, now.month, now.day - (now.weekday - 1) + index);
+      final day = DateTime(_referenceMonday.year, _referenceMonday.month,
+          _referenceMonday.day + index);
       return formatter.format(day); // Gets localized short name
     });
 
@@ -181,7 +177,7 @@ class TimeManager {
           : (day) => selectableDayPredicate(JalaliDate.toGregorian(day)),
       locale: isJalali ? const Locale('fa') : null,
       calendarDelegate: isJalali
-          ? const JalaliCalendarDelegate()
+          ? JalaliCalendarDelegate(WallClock.now())
           : const GregorianCalendarDelegate(),
     );
     return picked == null ? null : JalaliDate.toGregorian(picked);

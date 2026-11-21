@@ -108,13 +108,15 @@ class JalaliDate implements DateTime {
 }
 
 class JalaliCalendarDelegate extends CalendarDelegate<DateTime> {
-  const JalaliCalendarDelegate();
+  const JalaliCalendarDelegate(this.today);
+
+  final DateTime today;
 
   static Jalali _jalali(DateTime date) =>
       date is JalaliDate ? date.jalali : Jalali.fromDateTime(date);
 
   @override
-  DateTime now() => JalaliDate.fromGregorian(DateTime.now());
+  DateTime now() => JalaliDate.fromGregorian(today);
 
   @override
   DateTime dateOnly(DateTime date) =>

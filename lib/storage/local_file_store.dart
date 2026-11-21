@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:daily_you/storage/file_store.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:path/path.dart';
 
 class LocalFileStore implements FileStore {
@@ -108,7 +109,7 @@ class LocalFileStore implements FileStore {
     final file = _fileFor(name);
     await file.parent.create(recursive: true);
     final temporary = File(
-        '${file.path}.${DateTime.now().microsecondsSinceEpoch}$_temporarySuffix');
+        '${file.path}.${WallClock.now().microsecondsSinceEpoch}$_temporarySuffix');
     try {
       if (!await fill(temporary)) return false;
       await temporary.rename(file.path);

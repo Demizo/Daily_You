@@ -17,6 +17,7 @@ import 'package:daily_you/utils/backup_encryption.dart';
 import 'package:daily_you/utils/cancellation_token.dart';
 import 'package:daily_you/utils/operation_outcome.dart';
 import 'package:daily_you/utils/password_store.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/utils/zip_utils.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/auth_popup.dart';
@@ -44,7 +45,7 @@ class BackupRestoreUtils {
       BackupPasswordStore.isEnabled ? BackupPasswordStore.password : null;
 
   static String _backupName(String prefix) =>
-      "$prefix${DateTime.now().toIso8601String().replaceAll(':', '-')}.zip";
+      "$prefix${WallClock.now().toIso8601String().replaceAll(':', '-')}.zip";
 
   static Future<void> _writeBackup({
     required PickedDirectory destination,
@@ -126,7 +127,7 @@ class BackupRestoreUtils {
   }
 
   static Future<void> _recordBackup({bool automatic = false}) async {
-    final now = DateTime.now().toIso8601String();
+    final now = WallClock.now().toIso8601String();
     await ConfigProvider.instance.set(Settings.lastBackup, now);
     if (automatic) {
       await ConfigProvider.instance.set(Settings.lastAutoBackup, now);

@@ -16,6 +16,7 @@ import 'package:daily_you/models/template.dart';
 import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/providers/templates_provider.dart';
 import 'package:daily_you/template_renderer.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/utils/file_size_format.dart';
 import 'package:daily_you/widgets/attachment_type_presentation.dart';
@@ -48,7 +49,7 @@ import 'package:daily_you/widgets/markdown_preview_controller.dart';
 
 class AddEditEntryPage extends StatefulWidget {
   final Entry? entry;
-  final DateTime? overrideCreateDate;
+  final DateTime? createTime;
   final CameraCapture? initialCapture;
   final List<EntryAttachment> attachments;
   final String? sharedText;
@@ -56,11 +57,11 @@ class AddEditEntryPage extends StatefulWidget {
   const AddEditEntryPage({
     super.key,
     this.entry,
-    this.overrideCreateDate,
+    this.createTime,
     this.initialCapture,
     this.attachments = const <EntryAttachment>[],
     this.sharedText,
-  });
+  }) : assert((entry == null) != (createTime == null));
 
   static String mergeSharedText(String baseText, String? sharedText) {
     if (sharedText == null) return baseText;
@@ -98,10 +99,6 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
   Future<void> _initEntry() async {
     String dirtyTrackerBaselineText;
     if (widget.entry == null) {
-      var createTime =
-          (TimeManager.isToday(widget.overrideCreateDate ?? DateTime.now()))
-              ? DateTime.now()
-              : (widget.overrideCreateDate ?? DateTime.now());
       var templateText = "";
       final defaultTemplate = TemplatesProvider.instance.getDefaultTemplate();
       final defaultTagIds = <int>[];
@@ -118,8 +115,8 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
       _entry = Entry(
         text: AddEditEntryPage.mergeSharedText(templateText, widget.sharedText),
         mood: null,
-        timeCreate: createTime,
-        timeModified: DateTime.now(),
+        timeCreate: widget.createTime!,
+        timeModified: widget.createTime!,
       );
       _newEntry = true;
       _creatingNewEntry = true;
@@ -178,14 +175,9 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
     for (var attachment in widget.attachments) {
       _currentAttachments.add(attachment.copy());
     }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // The template renderer reads the app's locale, so initialize after initState, when inherited dependencies are available.
-    // Initialize only once so dependency changes preserve the user's edits.
-    if (_loadingEntry) _initEntry();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _initEntry();
+    });
   }
 
   @override
@@ -546,7 +538,7 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
       context,
       initialDate: entryDate!,
       firstDate: TimeManager.minEntryDate,
-      lastDate: DateTime.now(),
+      lastDate: WallClock.now(),
     );
     if (pickedDate == null) return;
 
@@ -582,7 +574,7 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
 
     if ((_newEntry || _hasEntryFieldChanges()) &&
         Platform.isAndroid &&
-        TimeManager.isSameDay(DateTime.now(), entryDate!)) {
+        TimeManager.isSameDay(WallClock.now(), entryDate!)) {
       await NotificationManager.instance.dismissReminderNotification();
     }
 
@@ -601,7 +593,7 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
             text: text,
             mood: mood,
             timeCreate: entryDate,
-            timeModified: DateTime.now(),
+            timeModified: WallClock.now(),
           )
         : _entry;
     return EntryDraft(

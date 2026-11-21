@@ -9,6 +9,7 @@ import 'package:daily_you/models/mood.dart';
 import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/models/tag_icon_type.dart';
 import 'package:daily_you/providers/entries_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/stats/entry_stats.dart';
 import 'package:daily_you/stats/stats_analysis.dart';
@@ -58,10 +59,13 @@ class _StatsSubjectPageState extends State<StatsSubjectPage> {
     final tag = tagsProvider.tags
         .where((candidate) => candidate.id == _tagId)
         .firstOrNull;
+    final today = context.today;
     final inputs = (
       allEntries: entriesProvider.entries,
-      rangedEntries: entriesInRange(entriesProvider.entries, statsRange),
+      rangedEntries:
+          entriesInRange(entriesProvider.entries, statsRange, now: today),
       range: statsRange,
+      today: today,
       tagsProvider: tagsProvider,
     );
     final content = tag == null
@@ -176,10 +180,12 @@ class _StatsSubjectPageState extends State<StatsSubjectPage> {
   _SubjectContent _buildMoodContent(
       BuildContext context, _SubjectInputs inputs) {
     final l10n = AppLocalizations.of(context)!;
-    final summary = moodSummary(inputs.allEntries, inputs.range);
+    final summary =
+        moodSummary(inputs.allEntries, inputs.range, now: inputs.today);
     final weekdays = moodByWeekday(
       inputs.allEntries,
       inputs.range,
+      now: inputs.today,
       firstDayIndex: context.select<ConfigProvider, int>(
           (config) => config.getFirstDayOfWeekIndex(context)),
     );
@@ -234,7 +240,8 @@ class _StatsSubjectPageState extends State<StatsSubjectPage> {
     final entries = inputs.rangedEntries;
     final tagsProvider = inputs.tagsProvider;
     final summary = trackerSummary(inputs.allEntries, tagsProvider.entryTags,
-        tagsProvider.tags, tag.id!, inputs.range);
+        tagsProvider.tags, tag.id!, inputs.range,
+        now: inputs.today);
 
     final valueByEntryId =
         trackerValuesByEntry(entries, tagsProvider.entryTags, tag.id!);
@@ -323,7 +330,8 @@ class _StatsSubjectPageState extends State<StatsSubjectPage> {
     final entries = inputs.rangedEntries;
     final tagsProvider = inputs.tagsProvider;
     final summary = labelSummary(inputs.allEntries, tagsProvider.entryTags,
-        tagsProvider.tags, tag.id!, inputs.range);
+        tagsProvider.tags, tag.id!, inputs.range,
+        now: inputs.today);
 
     final presentIds = entryIdsWithTag(tagsProvider.entryTags, tag.id!);
     final dayCounts =
@@ -390,6 +398,7 @@ typedef _SubjectInputs = ({
   List<Entry> allEntries,
   List<Entry> rangedEntries,
   StatsRange range,
+  DateTime today,
   TagsProvider tagsProvider,
 });
 

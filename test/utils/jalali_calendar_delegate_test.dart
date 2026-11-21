@@ -16,7 +16,7 @@ import '../support/config_provider_harness.dart';
 void main() {
   useTemporaryConfig();
 
-  const delegate = JalaliCalendarDelegate();
+  final delegate = JalaliCalendarDelegate(DateTime(2026, 3, 4));
 
   group('JalaliCalendarDelegate', () {
     test('reads the Jalali date and orders by the Gregorian date', () {

@@ -247,12 +247,11 @@ class EntryDayCell extends StatelessWidget {
         ),
       ));
     } else if (result == 'new_entry') {
+      final createTime =
+          TimeManager.currentTimeOnDate(date).copyWith(isUtc: false);
       await Navigator.of(context).push(MaterialPageRoute(
         allowSnapshotting: false,
-        builder: (context) => AddEditEntryPage(
-          overrideCreateDate: TimeManager.currentTimeOnDifferentDate(date)
-              .copyWith(isUtc: false),
-        ),
+        builder: (context) => AddEditEntryPage(createTime: createTime),
       ));
     }
   }
@@ -402,13 +401,12 @@ class EntryDayCell extends StatelessWidget {
               behavior: HitTestBehavior.translucent,
               onTap: selectDay ??
                   () async {
+                    final createTime = TimeManager.currentTimeOnDate(date)
+                        .copyWith(isUtc: false);
                     await Navigator.of(context).push(MaterialPageRoute(
                       allowSnapshotting: false,
-                      builder: (context) => AddEditEntryPage(
-                        overrideCreateDate:
-                            TimeManager.currentTimeOnDifferentDate(date)
-                                .copyWith(isUtc: false),
-                      ),
+                      builder: (context) =>
+                          AddEditEntryPage(createTime: createTime),
                     ));
                   },
               onLongPress:

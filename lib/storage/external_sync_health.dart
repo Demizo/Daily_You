@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:logging/logging.dart';
 
 class ExternalSyncAttempt {
@@ -32,7 +33,7 @@ class ExternalSyncHealth {
       final succeeded = await write();
       if (succeeded) {
         _lastAttempt =
-            ExternalSyncAttempt(time: DateTime.now(), succeeded: true);
+            ExternalSyncAttempt(time: WallClock.now(), succeeded: true);
       } else {
         _fail("$operation was rejected");
       }
@@ -45,7 +46,7 @@ class ExternalSyncHealth {
 
   void _fail(String reason) {
     _lastAttempt = ExternalSyncAttempt(
-        time: DateTime.now(), succeeded: false, failureReason: reason);
+        time: WallClock.now(), succeeded: false, failureReason: reason);
     _logger.severe(reason);
   }
 }

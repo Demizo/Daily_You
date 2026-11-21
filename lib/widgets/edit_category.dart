@@ -5,6 +5,7 @@
 import 'package:daily_you/models/tag_category.dart';
 import 'package:daily_you/models/tag_icon_type.dart';
 import 'package:daily_you/providers/tags_provider.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/color_picker_dialog.dart';
 import 'package:daily_you/widgets/delete_confirm_dialog.dart';
@@ -51,7 +52,7 @@ class _EditCategoryState extends State<EditCategory> {
     final name = sanitizeTagName(_nameController.text);
     if (name.isEmpty) return;
 
-    final now = DateTime.now();
+    final now = WallClock.now();
 
     if (widget.category == null) {
       await TagsProvider.instance.addCategory(TagCategory(

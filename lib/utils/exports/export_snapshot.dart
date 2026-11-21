@@ -15,6 +15,7 @@ import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/mood_scale_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/utils/mood_scale_visuals.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 
 class ExportSnapshot {
   const ExportSnapshot({
@@ -199,7 +200,7 @@ Future<ExportSnapshot> buildExportSnapshot({
 
   return ExportSnapshot(
     locale: locale,
-    exportedAt: DateTime.now(),
+    exportedAt: WallClock.now(),
     moodLabelOf: (mood) =>
         moodScaleProvider.levelOf(mood)?.displayLabel(localizations) ??
         Mood.defaultLabel(Mood.position(mood), localizations),

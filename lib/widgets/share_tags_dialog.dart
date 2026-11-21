@@ -8,6 +8,7 @@ import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/utils/backup_restore_utils.dart';
 import 'package:daily_you/utils/tag_category_visuals.dart';
 import 'package:daily_you/utils/templates_tags_transfer.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/failure_dialog.dart';
 import 'package:daily_you/widgets/tag_icon_glyph.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +26,7 @@ class _ShareTagsDialogState extends State<ShareTagsDialog> {
   final Set<int> _selectedTagIds = {};
 
   String _fileName() {
-    final timestamp = DateTime.now().toIso8601String().replaceAll(':', '-');
+    final timestamp = WallClock.now().toIso8601String().replaceAll(':', '-');
     return "daily_you_tags_$timestamp.json";
   }
 

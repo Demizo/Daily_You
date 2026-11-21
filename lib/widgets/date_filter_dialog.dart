@@ -7,6 +7,7 @@ import 'package:daily_you/models/gallery_filter.dart';
 import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/utils/gallery_date_range.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/date_range_dialog.dart';
 import 'package:daily_you/widgets/date_selection_label.dart';
 import 'package:daily_you/widgets/gallery_filter_dialog.dart';
@@ -39,7 +40,7 @@ class DateFilterDialog extends StatelessWidget {
     BuildContext context,
     EntriesProvider provider,
   ) async {
-    final today = DateTime.now();
+    final today = WallClock.now();
     final selection = provider.filter.date;
     final dates = [
       for (final entry in provider.entries) entry.timeCreate,

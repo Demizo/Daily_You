@@ -110,8 +110,8 @@ class _SharePageState extends State<SharePage> {
 
     final page = entry == null
         ? AddEditEntryPage(
-            overrideCreateDate: TimeManager.currentTimeOnDifferentDate(day)
-                .copyWith(isUtc: false),
+            createTime:
+                TimeManager.currentTimeOnDate(day).copyWith(isUtc: false),
             attachments: EntryAttachment.appendRanked(const [], newAttachments,
                 entryId: -1),
             sharedText: widget.payload.text,

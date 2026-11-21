@@ -14,6 +14,7 @@ import 'package:daily_you/pages/writing_page.dart';
 import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/providers/stats_layout_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:daily_you/stats/stats_analysis.dart';
 import 'package:daily_you/stats/stats_range.dart';
 import 'package:daily_you/stats/streaks.dart';
@@ -41,6 +42,7 @@ class _StatsPageState extends State<StatsPage>
     with AutomaticKeepAliveClientMixin {
   bool _isEditing = false;
   List<Entry>? _summarizedEntries;
+  DateTime? _summarizedToday;
   late WritingSummary _writingSummary;
 
   Object? _tileSummaryInputs;
@@ -56,10 +58,11 @@ class _StatsPageState extends State<StatsPage>
     if (!TickerMode.valuesOf(context).enabled) _isEditing = false;
   }
 
-  WritingSummary _writingSummaryOf(List<Entry> entries) {
-    if (!identical(entries, _summarizedEntries)) {
+  WritingSummary _writingSummaryOf(List<Entry> entries, DateTime today) {
+    if (!identical(entries, _summarizedEntries) || today != _summarizedToday) {
       _summarizedEntries = entries;
-      _writingSummary = writingSummary(entries, StatsRange.allTime);
+      _summarizedToday = today;
+      _writingSummary = writingSummary(entries, StatsRange.allTime, now: today);
     }
     return _writingSummary;
   }
@@ -69,6 +72,7 @@ class _StatsPageState extends State<StatsPage>
     TagsProvider tagsProvider,
     List<int> pinnedTagIds,
     StatsRange range,
+    DateTime today,
   ) {
     final inputs = (
       entries,
@@ -76,16 +80,18 @@ class _StatsPageState extends State<StatsPage>
       tagsProvider.tags,
       pinnedTagIds,
       range,
+      today,
     );
     if (inputs == _tileSummaryInputs) return;
     _tileSummaryInputs = inputs;
-    _moodSummary = moodSummary(entries, range);
+    _moodSummary = moodSummary(entries, range, now: today);
     _tagSummaries = tagTileSummaries(
       entries,
       tagsProvider.entryTags,
       tagsProvider.tags,
       pinnedTagIds,
       range,
+      now: today,
     );
   }
 
@@ -118,8 +124,10 @@ class _StatsPageState extends State<StatsPage>
     final pinnedTagIds = context.watch<StatsLayoutProvider>().pinnedTagIds;
     final statsRange = context
         .select<ConfigProvider, StatsRange>((config) => config.statsRange);
-    _refreshTileSummaries(entries, tagsProvider, pinnedTagIds, statsRange);
-    final streaks = calculateStreaks(entries);
+    final today = context.today;
+    _refreshTileSummaries(
+        entries, tagsProvider, pinnedTagIds, statsRange, today);
+    final streaks = calculateStreaks(entries, now: today);
     final tagById = {for (final tag in tagsProvider.tags) tag.id: tag};
     final pinnedTags = [
       for (final tagId in pinnedTagIds)
@@ -135,7 +143,7 @@ class _StatsPageState extends State<StatsPage>
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               child: _TopRow(
                 streak: streaks.current,
-                summary: _writingSummaryOf(entries),
+                summary: _writingSummaryOf(entries, today),
                 onTap: () => _push(const WritingPage()),
               ),
             ),

@@ -8,9 +8,11 @@ import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/widgets/date_range_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:shamsi_date/shamsi_date.dart';
 
 import '../support/config_provider_harness.dart';
+import '../support/test_clock.dart';
 
 void main() {
   useTemporaryConfig();
@@ -24,21 +26,24 @@ void main() {
     DateTimeRange? initialRange,
   }) async {
     picked = null;
-    await tester.pumpWidget(MaterialApp(
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        ...appLocalizationsDelegates,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Builder(
-        builder: (context) => TextButton(
-          onPressed: () async => picked = await showDateRangeDialog(
-            context,
-            initialRange: initialRange,
-            firstDate: firstDate,
-            lastDate: lastDate,
+    await tester.pumpWidget(ChangeNotifierProvider.value(
+      value: TestClock(DateTime(2026, 3, 4)).provider,
+      child: MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          ...appLocalizationsDelegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async => picked = await showDateRangeDialog(
+              context,
+              initialRange: initialRange,
+              firstDate: firstDate,
+              lastDate: lastDate,
+            ),
+            child: const Text('open'),
           ),
-          child: const Text('open'),
         ),
       ),
     ));

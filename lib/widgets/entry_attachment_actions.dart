@@ -10,6 +10,7 @@ import 'package:daily_you/database/attachment_storage.dart';
 import 'package:daily_you/utils/exif_orientation.dart';
 import 'package:daily_you/models/attachment.dart';
 import 'package:daily_you/storage/storage_picker.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -260,7 +261,7 @@ class EntryAttachmentActions {
     final pickedExtension = extension(picked.name);
     final temporaryDirectory = await getTemporaryDirectory();
     final temporaryName =
-        'daily_you_import_${DateTime.now().microsecondsSinceEpoch}${pickedExtension.isNotEmpty ? pickedExtension : type.defaultExtension}';
+        'daily_you_import_${WallClock.now().microsecondsSinceEpoch}${pickedExtension.isNotEmpty ? pickedExtension : type.defaultExtension}';
     final copied =
         await picked.copyInto(temporaryDirectory.path, temporaryName);
     final temporaryPath = join(temporaryDirectory.path, temporaryName);

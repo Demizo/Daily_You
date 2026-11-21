@@ -14,7 +14,6 @@ import 'package:daily_you/models/attachment.dart';
 import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
-import 'package:daily_you/time_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:sqflite/sqflite.dart';
@@ -169,13 +168,6 @@ class EntryStore with ChangeNotifier {
 
   int getIndexOfEntry(int entryId) {
     return entries.indexWhere((entry) => entry.id == entryId);
-  }
-
-  Entry? getEntryForToday() {
-    if (entries.isNotEmpty && TimeManager.isToday(entries.first.timeCreate)) {
-      return entries.first;
-    }
-    return null;
   }
 
   Entry? getEntryForDate(DateTime date) {

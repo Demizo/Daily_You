@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
+import 'package:daily_you/utils/wall_clock.dart';
+
 const String attachmentsTable = 'entry_attachments';
 
 enum AttachmentType {
@@ -124,7 +126,7 @@ class EntryAttachment {
         type: newAttachment.type,
         filePath: newAttachment.filePath,
         rank: 0,
-        timeCreate: DateTime.now(),
+        timeCreate: WallClock.now(),
       ));
     }
     return result;

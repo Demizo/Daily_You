@@ -516,7 +516,7 @@ class ConfigProvider with ChangeNotifier {
     if (PlatformDispatcher.instance.alwaysUse24HourFormat) return true;
     String formattedTime =
         DateFormat.jm(PlatformDispatcher.instance.locale.toString())
-            .format(DateTime.now());
+            .format(DateTime(2000));
     // If the output contains text, it's a 12-hour format
     return !formattedTime.contains(RegExp(r'[A-Za-z]'));
   }

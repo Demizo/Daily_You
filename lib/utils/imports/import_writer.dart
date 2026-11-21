@@ -17,6 +17,7 @@ import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/utils/imports/import_bundle.dart';
 import 'package:daily_you/utils/operation_outcome.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:path/path.dart';
 
 class ImportWriter {
@@ -81,7 +82,7 @@ class ImportWriter {
     final existingId = _categoryIdByName[category.name.toLowerCase()];
     if (existingId != null) return existingId;
 
-    final now = DateTime.now();
+    final now = WallClock.now();
     final added = await TagCategoryDao.add(TagCategory(
       name: category.name,
       icon: category.icon,
@@ -107,7 +108,7 @@ class ImportWriter {
     final sortOrder = _nextTagOrderByCategory[categoryId] ?? 0;
     _nextTagOrderByCategory[categoryId] = sortOrder + 1;
 
-    final timeCreate = definition.timeCreate ?? DateTime.now();
+    final timeCreate = definition.timeCreate ?? WallClock.now();
     final added = await TagDao.add(Tag(
       categoryId: categoryId,
       name: definition.name,
