@@ -27,6 +27,18 @@ class RecordMood {
     return _channel.invokeMethod<void>('setGlyphs', {'glyphs': glyphPngByMood});
   }
 
+  Future<void> showReminder({
+    required String title,
+    required String body,
+    required String smallIconName,
+  }) {
+    return _channel.invokeMethod<void>('showReminder', {
+      'title': title,
+      'body': body,
+      'smallIconName': smallIconName,
+    });
+  }
+
   void _start() {
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'tapped' && _controller.hasListener) {

@@ -37,7 +37,7 @@ class RecordMoodPlugin : FlutterPlugin, ActivityAware, NewIntentListener, Method
         val launchIntent = binding.activity.intent
         val launchedFromHistory =
             launchIntent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        if (!launchedFromHistory) pendingTap = tapFor(launchIntent)
+        if (!launchedFromHistory) receive(launchIntent)
     }
 
     override fun onDetachedFromActivityForConfigChanges() = onDetachedFromActivity()
@@ -53,9 +53,15 @@ class RecordMoodPlugin : FlutterPlugin, ActivityAware, NewIntentListener, Method
     }
 
     override fun onNewIntent(intent: Intent): Boolean {
+        if (!receive(intent)) return false
+        channel.invokeMethod("tapped", null)
+        return true
+    }
+
+    private fun receive(intent: Intent): Boolean {
         val tap = tapFor(intent) ?: return false
         pendingTap = tap
-        channel.invokeMethod("tapped", null)
+        ReminderNotification.cancel(context)
         return true
     }
 
@@ -65,6 +71,15 @@ class RecordMoodPlugin : FlutterPlugin, ActivityAware, NewIntentListener, Method
                 val glyphsByMood = call.argument<Map<Int, ByteArray>>("glyphs").orEmpty()
                 RecordMoodGlyphs.save(context, glyphsByMood)
                 RecordMoodWidgetProvider.refreshAll(context)
+                result.success(null)
+            }
+            "showReminder" -> {
+                ReminderNotification.show(
+                    context,
+                    title = call.argument<String>("title")!!,
+                    body = call.argument<String>("body")!!,
+                    smallIconName = call.argument<String>("smallIconName")!!,
+                )
                 result.success(null)
             }
             "consumeTap" -> {

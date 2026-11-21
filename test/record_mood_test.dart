@@ -46,6 +46,21 @@ void main() {
     });
   });
 
+  test('showReminder sends the text and the icon name', () async {
+    await RecordMood.instance.showReminder(
+      title: 'Log Today!',
+      body: 'How was your day?',
+      smallIconName: 'ic_notification',
+    );
+
+    expect(calls.single.method, 'showReminder');
+    expect(calls.single.arguments, {
+      'title': 'Log Today!',
+      'body': 'How was your day?',
+      'smallIconName': 'ic_notification',
+    });
+  });
+
   test('taps emits the tap that launched the app', () async {
     pendingTap = {'mood': 4};
 

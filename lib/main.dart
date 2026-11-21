@@ -29,6 +29,7 @@ import 'package:daily_you/utils/auto_backup_schedule.dart';
 import 'package:daily_you/utils/backup_restore_utils.dart';
 import 'package:daily_you/utils/logging.dart';
 import 'package:performance_hint/performance_hint.dart';
+import 'package:record_mood/record_mood.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
@@ -179,40 +180,14 @@ void callbackDispatcher() async {
   if (ready) {
     if (EntriesProvider.instance.getEntryForDate(WallClock.now()) == null ||
         ConfigProvider.instance.get(Settings.alwaysRemind)) {
-      FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-          FlutterLocalNotificationsPlugin();
-
-      await flutterLocalNotificationsPlugin.initialize(
-          settings: const InitializationSettings(
-              android:
-                  AndroidInitializationSettings('@drawable/ic_notification'),
-              linux:
-                  LinuxInitializationSettings(defaultActionName: 'Log Today')));
-
       // Localized notification text is stored in SharedPreferences upon startup
       var prefs = await SharedPreferences.getInstance();
       var title = prefs.getString('dailyReminderTitle');
       var description = prefs.getString('dailyReminderDescription');
 
-      var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-        'daily_you_reminder',
-        title ?? "Log Today!",
-        icon: '@drawable/ic_notification',
-        importance: Importance.defaultImportance,
-        priority: Priority.defaultPriority,
-      );
-
-      var platformChannelSpecifics = NotificationDetails(
-        android: androidPlatformChannelSpecifics,
-      );
-
       if (title != null && description != null) {
-        await flutterLocalNotificationsPlugin.show(
-            id: 0,
-            title: title,
-            body: description,
-            notificationDetails: platformChannelSpecifics,
-            payload: WallClock.now().toIso8601String());
+        await RecordMood.instance.showReminder(
+            title: title, body: description, smallIconName: 'ic_notification');
       }
     }
     AppDatabase.instance.close();
