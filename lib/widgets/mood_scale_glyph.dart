@@ -24,17 +24,14 @@ class MoodScaleGlyph extends StatefulWidget {
     this.allowScaling = true,
   });
 
-  @override
-  State<MoodScaleGlyph> createState() => _MoodScaleGlyphState();
-}
+  static double boxSizeOf(double size) => size * _boxScale;
 
-class _MoodScaleGlyphState extends State<MoodScaleGlyph> {
-  GlyphSpec _specFor(double scaledSize, double boxSize) {
-    final level = widget.level;
+  static GlyphSpec specFor(MoodScaleLevel level, double size) {
+    final boxSize = boxSizeOf(size);
     if (level.hasTextIcon) {
       return GlyphSpec(
         text: level.icon!,
-        fontSize: scaledSize,
+        fontSize: size,
         fontFamily: Platform.isLinux ? 'Noto Color Emoji' : null,
         fixedLineHeight: true,
       );
@@ -49,13 +46,18 @@ class _MoodScaleGlyphState extends State<MoodScaleGlyph> {
   }
 
   @override
+  State<MoodScaleGlyph> createState() => _MoodScaleGlyphState();
+}
+
+class _MoodScaleGlyphState extends State<MoodScaleGlyph> {
+  @override
   Widget build(BuildContext context) {
     final textScaler = widget.allowScaling
         ? MediaQuery.textScalerOf(context)
         : TextScaler.noScaling;
     final scaledSize = textScaler.scale(widget.size);
-    final boxSize = scaledSize * MoodScaleGlyph._boxScale;
-    final spec = _specFor(scaledSize, boxSize);
+    final boxSize = MoodScaleGlyph.boxSizeOf(scaledSize);
+    final spec = MoodScaleGlyph.specFor(widget.level, scaledSize);
 
     if (!GlyphInk.isMeasured(spec)) {
       GlyphInk.measure(spec).then((_) {

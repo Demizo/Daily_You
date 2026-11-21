@@ -6,6 +6,7 @@ import 'package:daily_you/database/app_database.dart';
 import 'package:daily_you/database/mood_scale_dao.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/models/mood_scale_level.dart';
+import 'package:daily_you/record_mood_widget_sync.dart';
 import 'package:daily_you/utils/mood_scale_visuals.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,5 +35,6 @@ class MoodScaleProvider with ChangeNotifier {
     levels = [...newLevels]..sort((a, b) => a.mood.compareTo(b.mood));
     await AppDatabase.instance.updateExternalDatabase();
     notifyListeners();
+    await RecordMoodWidgetSync.sync();
   }
 }

@@ -53,6 +53,7 @@ class AddEditEntryPage extends StatefulWidget {
   final CameraCapture? initialCapture;
   final List<EntryAttachment> attachments;
   final String? sharedText;
+  final int? initialMood;
 
   const AddEditEntryPage({
     super.key,
@@ -61,6 +62,7 @@ class AddEditEntryPage extends StatefulWidget {
     this.initialCapture,
     this.attachments = const <EntryAttachment>[],
     this.sharedText,
+    this.initialMood,
   }) : assert((entry == null) != (createTime == null));
 
   static String mergeSharedText(String baseText, String? sharedText) {
@@ -98,6 +100,7 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
 
   Future<void> _initEntry() async {
     String dirtyTrackerBaselineText;
+    int? dirtyTrackerBaselineMood;
     if (widget.entry == null) {
       var templateText = "";
       final defaultTemplate = TemplatesProvider.instance.getDefaultTemplate();
@@ -110,11 +113,12 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
             .map((templateTag) => templateTag.tagId));
       }
       dirtyTrackerBaselineText = templateText;
+      dirtyTrackerBaselineMood = null;
       _tagSource = TagAttachmentSource(
           supportsValues: true, initialTagIds: defaultTagIds);
       _entry = Entry(
         text: AddEditEntryPage.mergeSharedText(templateText, widget.sharedText),
-        mood: null,
+        mood: widget.initialMood,
         timeCreate: widget.createTime!,
         timeModified: widget.createTime!,
       );
@@ -127,6 +131,7 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
       _tagSource = TagAttachmentSource.fromEntryTags(
           TagsProvider.instance.getEntryTagsForEntry(id));
       dirtyTrackerBaselineText = _entry.text;
+      dirtyTrackerBaselineMood = _entry.mood;
       if (widget.sharedText != null) {
         _entry = _entry.copy(
           text:
@@ -136,7 +141,7 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
     }
     _dirtyTracker = EntryDraftDirtyTracker(
       text: dirtyTrackerBaselineText,
-      mood: _entry.mood,
+      mood: dirtyTrackerBaselineMood,
       date: _entry.timeCreate,
       seededTagIds: _tagSource.attachedTagIds.toSet(),
     );

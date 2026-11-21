@@ -38,6 +38,8 @@ dependencies:
     path: packages/backup_crypto
   external_opener:
     path: packages/external_opener
+  record_mood:
+    path: packages/record_mood
   performance_hint:
     path: packages/performance_hint
   device_info_plus: ^13.3.0

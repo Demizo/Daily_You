@@ -15,6 +15,7 @@ import 'package:daily_you/notification_manager.dart';
 import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/today_provider.dart';
+import 'package:record_mood/record_mood.dart';
 import 'package:daily_you/pages/share_page.dart';
 import 'package:share_receiver/share_receiver.dart';
 import 'package:daily_you/time_manager.dart';
@@ -49,6 +50,7 @@ class _HomePageState extends State<HomePage>
   bool firstLoad = true;
   final ScrollController _scrollController = ScrollController();
   StreamSubscription<SharePayload>? _shareSubscription;
+  StreamSubscription<RecordMoodTap>? _recordMoodSubscription;
 
   @override
   bool get wantKeepAlive => true;
@@ -61,12 +63,14 @@ class _HomePageState extends State<HomePage>
     DeviceInfoService().launchIntent.addListener(_checkForLaunchIntent);
     _checkForNotificationLaunch();
     _listenForShares();
+    _listenForRecordMoodTaps();
   }
 
   @override
   void dispose() {
     DeviceInfoService().launchIntent.removeListener(_checkForLaunchIntent);
     _shareSubscription?.cancel();
+    _recordMoodSubscription?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
@@ -149,6 +153,42 @@ class _HomePageState extends State<HomePage>
   void _listenForShares() {
     if (!Platform.isAndroid) return;
     _shareSubscription = ShareReceiver.instance.shares.listen(_handleShare);
+  }
+
+  void _listenForRecordMoodTaps() {
+    if (!Platform.isAndroid) return;
+    _recordMoodSubscription =
+        RecordMood.instance.taps.listen(_handleRecordMoodTap);
+  }
+
+  Future<void> _handleRecordMoodTap(RecordMoodTap tap) async {
+    if (!mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    final mood = tap.mood;
+    if (mood == null) {
+      await _openTodayEntry();
+      return;
+    }
+    final createTime = WallClock.now();
+    await Navigator.of(context).push(MaterialPageRoute(
+      allowSnapshotting: false,
+      builder: (context) => AddEditEntryPage(
+        entry: null,
+        createTime: createTime,
+        initialMood: mood,
+      ),
+    ));
+  }
+
+  Future<void> _openTodayEntry() async {
+    final todayEntry =
+        EntriesProvider.instance.getEntryForDate(WallClock.now());
+    if (todayEntry == null) {
+      await _addNewEntryForToday();
+      return;
+    }
+    await _editEntry(
+        todayEntry, EntryAttachmentsProvider.instance.getForEntry(todayEntry));
   }
 
   Future<void> _handleShare(SharePayload payload) async {
