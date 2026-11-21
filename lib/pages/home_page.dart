@@ -240,25 +240,6 @@ class _HomePageState extends State<HomePage>
               DateTime.tryParse(payload) ?? WallClock.now();
           await NotificationManager.instance.dismissOnThisDayNotification();
           await _openOnThisDayTimeline(referenceDate);
-        } else if (notifId == 0) {
-          DateTime targetDate = DateTime.tryParse(payload) ?? WallClock.now();
-          Entry? entry = EntriesProvider.instance.getEntryForDate(targetDate);
-          List<EntryAttachment> entryAttachments = entry != null
-              ? EntryAttachmentsProvider.instance.getForEntry(entry)
-              : [];
-
-          if (!mounted) return;
-          final createTime =
-              entry == null ? TimeManager.currentTimeOnDate(targetDate) : null;
-          await Navigator.of(context).push(
-            MaterialPageRoute(
-                allowSnapshotting: false,
-                builder: (context) => AddEditEntryPage(
-                      entry: entry,
-                      attachments: entryAttachments,
-                      createTime: createTime,
-                    )),
-          );
         }
       }
     }

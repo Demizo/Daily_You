@@ -5,4 +5,7 @@
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
     </style>
+    <style name="RecordMoodNotificationSlot" parent="RecordMoodSlot">
+        <item name="android:layout_height">44dp</item>
+    </style>
 </resources>
