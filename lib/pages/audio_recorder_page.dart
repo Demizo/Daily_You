@@ -4,6 +4,7 @@
 
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/database/attachment_storage.dart';
@@ -11,6 +12,7 @@ import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/models/attachment.dart';
 import 'package:daily_you/utils/duration_format.dart';
 import 'package:daily_you/utils/recording_temporary_files.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/audio_waveform_decoration.dart';
 import 'package:daily_you/widgets/expressive_icon_button.dart';
@@ -41,7 +43,7 @@ class _AudioRecorderPageState extends State<AudioRecorderPage>
 
   final Logger _logger = Logger('AudioRecorderPage');
   final AudioRecorder _recorder = AudioRecorder();
-  final int _waveformSeed = DateTime.now().microsecondsSinceEpoch;
+  final int _waveformSeed = Random().nextInt(1 << 32);
   final Stopwatch _stopwatch = Stopwatch();
   final ValueNotifier<Duration> _elapsedSeconds = ValueNotifier(Duration.zero);
   StreamSubscription<RecordState>? _stateSubscription;
@@ -141,7 +143,7 @@ class _AudioRecorderPageState extends State<AudioRecorderPage>
     final quality = ConfigProvider.instance.get(Settings.audioQualityLevel);
     final temporaryDirectory = await getTemporaryDirectory();
     final temporaryPath = join(temporaryDirectory.path,
-        '$recordingTemporaryPrefix${DateTime.now().microsecondsSinceEpoch}.m4a');
+        '$recordingTemporaryPrefix${WallClock.now().microsecondsSinceEpoch}.m4a');
     _temporaryPath = temporaryPath;
 
     await _recorder.start(

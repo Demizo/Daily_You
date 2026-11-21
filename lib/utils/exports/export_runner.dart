@@ -14,6 +14,7 @@ import 'package:daily_you/utils/exports/export_attachment_picker.dart';
 import 'package:daily_you/utils/exports/export_registry.dart';
 import 'package:daily_you/utils/exports/export_snapshot.dart';
 import 'package:daily_you/utils/operation_outcome.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/utils/zip_utils.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';
@@ -123,4 +124,4 @@ Future<OperationOutcome> runExport(
 }
 
 String _exportName(ExportFormat format, String extension) =>
-    'daily_you_${format.name}_export_${DateTime.now().toIso8601String().replaceAll(':', '-')}$extension';
+    'daily_you_${format.name}_export_${WallClock.now().toIso8601String().replaceAll(':', '-')}$extension';

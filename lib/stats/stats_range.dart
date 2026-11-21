@@ -8,7 +8,7 @@ import 'package:daily_you/models/entry.dart';
 
 enum StatsRange { month, sixMonths, year, allTime }
 
-DateTime? statsRangeStart(StatsRange range, {DateTime? now}) {
+DateTime? statsRangeStart(StatsRange range, {required DateTime now}) {
   final monthCount = switch (range) {
     StatsRange.month => 1,
     StatsRange.sixMonths => 6,
@@ -17,20 +17,19 @@ DateTime? statsRangeStart(StatsRange range, {DateTime? now}) {
   };
   if (monthCount == 0) return null;
 
-  final today = now ?? DateTime.now();
-  final firstOfMonth = DateTime(today.year, today.month - monthCount, 1);
+  final firstOfMonth = DateTime(now.year, now.month - monthCount, 1);
   final lastDay = DateTime(firstOfMonth.year, firstOfMonth.month + 1, 0).day;
   return DateTime(
     firstOfMonth.year,
     firstOfMonth.month,
-    math.min(today.day, lastDay),
+    math.min(now.day, lastDay),
   );
 }
 
 List<Entry> entriesInRange(
   List<Entry> entries,
   StatsRange range, {
-  DateTime? now,
+  required DateTime now,
 }) {
   final start = statsRangeStart(range, now: now);
   if (start == null) return entries.toList();

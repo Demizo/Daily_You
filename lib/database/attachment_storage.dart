@@ -20,6 +20,7 @@ import 'package:daily_you/utils/attachment_file_name.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:daily_you/providers/entry_attachments_provider.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pool/pool.dart';
@@ -322,7 +323,7 @@ class AttachmentStorage {
             FileStore external, FileStore internal, String name)
         upload,
   ) async {
-    currTime ??= DateTime.now();
+    currTime ??= WallClock.now();
 
     final internal = await internalStore(type);
 
@@ -492,7 +493,7 @@ class AttachmentStorage {
           'Orphan sweep skipped: database replaced or nothing referenced');
       return 0;
     }
-    final cutoff = (now ?? DateTime.now()).subtract(minAge);
+    final cutoff = (now ?? WallClock.now()).subtract(minAge);
     var deleted = 0;
     for (final type in AttachmentType.values) {
       final internal = await internalStore(type);

@@ -11,6 +11,7 @@ import 'package:daily_you/models/entry_sort.dart';
 import 'package:daily_you/models/gallery_filter.dart';
 import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:daily_you/utils/folded_text_index.dart';
 import 'package:daily_you/utils/gallery_filtering.dart';
 import 'package:daily_you/utils/search_matcher.dart';
@@ -23,6 +24,7 @@ class EntriesProvider with ChangeNotifier {
     _store.addListener(_refresh);
     TagsProvider.instance.addListener(_onTagsChanged);
     EntryAttachmentsProvider.instance.addListener(_onAttachmentsChanged);
+    TodayProvider.instance.addListener(_refresh);
   }
 
   final EntryStore _store = EntryStore.instance;
@@ -89,8 +91,6 @@ class EntriesProvider with ChangeNotifier {
 
   int getIndexOfEntry(int entryId) => _store.getIndexOfEntry(entryId);
 
-  Entry? getEntryForToday() => _store.getEntryForToday();
-
   Entry? getEntryForDate(DateTime date) => _store.getEntryForDate(date);
 
   List<Entry> getEntriesForDate(DateTime date) =>
@@ -125,7 +125,7 @@ class EntriesProvider with ChangeNotifier {
       orderBy: _orderBy,
       sortOrder: _sortOrder,
       trackerTagId: _trackerSortTagId,
-      today: DateTime.now(),
+      today: TodayProvider.instance.today,
     );
 
     final sequence = ++_searchSequence;

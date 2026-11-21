@@ -13,7 +13,7 @@ void main() {
       Entry(text: '', mood: mood, timeCreate: time, timeModified: time);
 
   test('reports nothing for an empty journal', () {
-    final streaks = calculateStreaks([]);
+    final streaks = calculateStreaks([], now: DateTime(2026, 3, 4));
 
     expect(streaks.current, 0);
     expect(streaks.longest, 0);

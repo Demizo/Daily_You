@@ -15,6 +15,7 @@ import 'package:daily_you/pages/onboarding/onboarding_page.dart';
 import 'package:daily_you/utils/auto_backup_schedule.dart';
 import 'package:daily_you/utils/backup_restore_utils.dart';
 import 'package:daily_you/utils/onboarding_status.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/auth_popup.dart';
 import 'package:material_ui/material_ui.dart';
@@ -209,7 +210,7 @@ class _LaunchPageState extends State<LaunchPage> {
     if (!configProvider.get(Settings.autoBackupEnabled)) return;
 
     final overdue = autoBackupIsOverdue(
-      now: DateTime.now(),
+      now: WallClock.now(),
       lastRun: DateTime.tryParse(configProvider.get(Settings.lastAutoBackup)),
       interval: AutoBackupInterval.fromKey(
           configProvider.get(Settings.autoBackupInterval)),

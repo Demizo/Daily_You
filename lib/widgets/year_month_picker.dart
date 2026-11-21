@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:daily_you/time_manager.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/utils/year_month_range.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,16 +22,17 @@ Future<DateTime?> showYearMonthPicker(
       (index) => isJalali
           ? TimeManager.jalaliMonthName(index + 1, locale)
           : DateFormat.MMMM(locale).format(DateTime(2000, index + 1)));
+  final now = WallClock.now();
   return showAppDialog<DateTime>(
     context: context,
     builder: (context) => _YearMonthPickerDialog(
       range: YearMonthRange(
         isJalali: isJalali,
         earliestDate: TimeManager.minEntryDate,
-        latestDate: DateTime.now(),
+        latestDate: now,
       ),
       monthNames: monthNames,
-      initialDate: initialDate ?? DateTime.now(),
+      initialDate: initialDate ?? now,
     ),
   );
 }

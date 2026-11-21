@@ -29,6 +29,7 @@ import 'package:daily_you/providers/mood_scale_provider.dart';
 import 'package:daily_you/providers/stats_layout_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/providers/templates_provider.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
@@ -312,7 +313,7 @@ class AppDatabase {
       if (externalLocation == null) return;
 
       final exportName =
-          "$databaseFileName.export_${DateTime.now().millisecondsSinceEpoch}";
+          "$databaseFileName.export_${WallClock.now().millisecondsSinceEpoch}";
       final exportPath = join(dirname(_internalPath!), exportName);
 
       await externalSyncHealth.record("external database write", () async {
@@ -349,7 +350,7 @@ class AppDatabase {
       if (externalBytes == null) return false;
 
       final temporaryName =
-          "$databaseFileName.${DateTime.now().millisecondsSinceEpoch}.tmp";
+          "$databaseFileName.${WallClock.now().millisecondsSinceEpoch}.tmp";
       await internalStore.write(temporaryName, externalBytes);
 
       final temporaryPath = join(dirname(_internalPath!), temporaryName);
@@ -373,7 +374,7 @@ class AppDatabase {
   /// Return whether the external database is newer
   Future<bool> _isExternalDatabaseNewer(FileStore externalLocation) async {
     final internalModifiedTime =
-        await internalStore.modifiedTime(databaseFileName) ?? DateTime.now();
+        await internalStore.modifiedTime(databaseFileName) ?? WallClock.now();
 
     final externalModifiedTime =
         await externalLocation.modifiedTime(databaseFileName) ??
@@ -448,7 +449,7 @@ CREATE TABLE $attachmentsTable (
           : const Locale('en');
     }
     final l10n = await AppLocalizations.delegate.load(locale);
-    final now = DateTime.now();
+    final now = WallClock.now();
 
     final welcomeEntry = await EntriesProvider.instance.add(
       Entry(

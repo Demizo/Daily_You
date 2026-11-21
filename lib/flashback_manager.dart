@@ -11,6 +11,7 @@ import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/models/entry.dart';
 import 'package:daily_you/models/flashback.dart';
 import 'package:daily_you/models/mood.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
@@ -123,7 +124,7 @@ class FlashbackManager {
 
     final locale = TimeManager.currentLocale(context);
     final isJalali = TimeManager.isJalaliCalendar(context);
-    final now = DateTime.now();
+    final now = context.today;
 
     // Time based memories
     for (var entry in filteredEntries.reversed.toList()) {

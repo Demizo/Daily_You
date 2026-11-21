@@ -14,6 +14,7 @@ import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/models/tag_category.dart';
 import 'package:daily_you/models/tag_icon_type.dart';
 import 'package:daily_you/utils/generated/tag_icon_registry.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TagSection {
@@ -218,7 +219,7 @@ class TagsProvider with ChangeNotifier {
     final liveTagIds = tags.map((tag) => tag.id).toSet();
     final addedEntryTags = <EntryTag>[];
     final removedEntryTagIds = <int>{};
-    final now = DateTime.now();
+    final now = WallClock.now();
 
     await AppDatabase.instance.database!.transaction((transaction) async {
       for (final entryId in entryIds) {
@@ -271,7 +272,7 @@ class TagsProvider with ChangeNotifier {
       added.add(await TemplateTagDao.add(TemplateTag(
         templateId: templateId,
         tagId: tagId,
-        timeCreate: DateTime.now(),
+        timeCreate: WallClock.now(),
       )));
     }
 
@@ -382,7 +383,7 @@ class TagsProvider with ChangeNotifier {
           : const Locale('en');
     }
     final l10n = await AppLocalizations.delegate.load(locale);
-    final now = DateTime.now();
+    final now = WallClock.now();
     final existingTagCount = tags.length;
 
     final defaultTags = [

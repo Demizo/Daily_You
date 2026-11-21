@@ -48,7 +48,7 @@ class VideoThumbnailCache {
   final FileBytesCache _memoryCache =
       FileBytesCache(maxCacheSize: 5 * 1024 * 1024);
   final Map<String, Future<Uint8List?>> _inFlight = {};
-  final Map<String, DateTime> _failedAt = {};
+  final Map<String, Stopwatch> _failedAt = {};
   final Pool _generatePool = Pool(2);
 
   Uint8List? peek(String videoFileName) => _memoryCache.get(videoFileName);
@@ -81,7 +81,7 @@ class VideoThumbnailCache {
 
     final failedAt = _failedAt[videoFileName];
     if (failedAt != null) {
-      if (DateTime.now().difference(failedAt) < _failureRetryDelay) {
+      if (failedAt.elapsed < _failureRetryDelay) {
         return Future.value(null);
       }
       _failedAt.remove(videoFileName);
@@ -110,7 +110,7 @@ class VideoThumbnailCache {
       final bytes =
           await _generatePool.withResource(() => _generate(resolvePath));
       if (bytes == null) {
-        _failedAt[videoFileName] = DateTime.now();
+        _failedAt[videoFileName] = Stopwatch()..start();
         return null;
       }
 
@@ -119,7 +119,7 @@ class VideoThumbnailCache {
       return bytes;
     } catch (error, stackTrace) {
       _logger.warning('Thumbnail for $videoFileName failed', error, stackTrace);
-      _failedAt[videoFileName] = DateTime.now();
+      _failedAt[videoFileName] = Stopwatch()..start();
       return null;
     }
   }

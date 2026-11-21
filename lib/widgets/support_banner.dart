@@ -6,6 +6,7 @@ import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/utils/app_distribution.dart';
 import 'package:daily_you/utils/support_page.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -27,12 +28,11 @@ class SupportBanner extends StatelessWidget {
   static bool shouldShowBanner({
     required int entryCount,
     required String? lastDismissedIso,
-    DateTime? now,
+    required DateTime now,
   }) {
     if (entryCount < 30) return false;
 
-    final today = now ?? DateTime.now();
-    final reminderDate = mostRecentReminderDate(today);
+    final reminderDate = mostRecentReminderDate(now);
     if (reminderDate == null) return false;
 
     if (lastDismissedIso == null || lastDismissedIso.isEmpty) return true;
@@ -123,7 +123,7 @@ class SupportBanner extends StatelessWidget {
                 visualDensity: VisualDensity.compact,
                 onPressed: () => configProvider.set(
                   Settings.lastDismissedSupportBannerDate,
-                  DateTime.now().toIso8601String(),
+                  WallClock.now().toIso8601String(),
                 ),
               ),
             ),

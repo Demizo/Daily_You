@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
+import 'package:daily_you/utils/wall_clock.dart';
 import 'dart:io';
 
 import 'package:logging/logging.dart';
@@ -20,7 +21,7 @@ Future<void> deleteStaleRecordings({
   try {
     directory ??= await getTemporaryDirectory();
     if (!await directory.exists()) return;
-    final cutoff = (now ?? DateTime.now()).subtract(maxAge);
+    final cutoff = (now ?? WallClock.now()).subtract(maxAge);
     await for (final entity in directory.list()) {
       if (entity is! File ||
           !basename(entity.path).startsWith(recordingTemporaryPrefix)) {

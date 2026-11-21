@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:daily_you/storage/file_store.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 
 class InMemoryFileStore implements FileStore {
   InMemoryFileStore(
@@ -48,7 +49,7 @@ class InMemoryFileStore implements FileStore {
     final stops = limit != null && limit < bytes.length;
     _bytesByName[name] =
         Uint8List.fromList(stops ? bytes.sublist(0, limit) : bytes);
-    _modifiedTimeByName[name] = DateTime.now();
+    _modifiedTimeByName[name] = WallClock.now();
     if (stops) throw Exception('write of $name stopped after $limit bytes');
     return true;
   }
@@ -59,7 +60,7 @@ class InMemoryFileStore implements FileStore {
     if (bytes == null) return false;
     _bytesByName[newName] = bytes;
     _modifiedTimeByName[newName] =
-        _modifiedTimeByName.remove(name) ?? DateTime.now();
+        _modifiedTimeByName.remove(name) ?? WallClock.now();
     return true;
   }
 

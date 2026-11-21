@@ -9,6 +9,7 @@ import 'package:daily_you/database/app_database.dart';
 import 'package:daily_you/database/template_dao.dart';
 import 'package:daily_you/models/template.dart';
 import 'package:daily_you/providers/tags_provider.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TemplatesProvider with ChangeNotifier {
@@ -73,18 +74,18 @@ class TemplatesProvider with ChangeNotifier {
       Template(
           name: l10n.templateDefaultTimestampTitle,
           text: l10n.templateDefaultTimestampBody("{{date}}", "{{time}}"),
-          timeCreate: DateTime.now(),
-          timeModified: DateTime.now()),
+          timeCreate: WallClock.now(),
+          timeModified: WallClock.now()),
       Template(
           name: l10n.templateDefaultSummaryTitle,
           text: l10n.templateDefaultSummaryBody,
-          timeCreate: DateTime.now(),
-          timeModified: DateTime.now()),
+          timeCreate: WallClock.now(),
+          timeModified: WallClock.now()),
       Template(
           name: l10n.templateDefaultReflectionTitle,
           text: l10n.templateDefaultReflectionBody,
-          timeCreate: DateTime.now(),
-          timeModified: DateTime.now()),
+          timeCreate: WallClock.now(),
+          timeModified: WallClock.now()),
     ];
 
     for (final template in defaultTemplates) {

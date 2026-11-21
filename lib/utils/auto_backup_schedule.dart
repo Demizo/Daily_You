@@ -4,6 +4,7 @@
 
 import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum AutoBackupInterval {
@@ -59,7 +60,7 @@ bool autoBackupIsOverdue({
 
 DateTime nextAutoBackupTimeFromConfig(ConfigProvider configProvider) =>
     nextAutoBackupTime(
-      now: DateTime.now(),
+      now: WallClock.now(),
       lastRun: DateTime.tryParse(configProvider.get(Settings.lastAutoBackup)),
       interval: AutoBackupInterval.fromKey(
           configProvider.get(Settings.autoBackupInterval)),

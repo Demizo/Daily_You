@@ -6,6 +6,7 @@ import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/models/entry.dart';
 import 'package:daily_you/providers/entries_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:daily_you/stats/stats_analysis.dart';
 import 'package:daily_you/stats/stats_range.dart';
 import 'package:daily_you/stats/streaks.dart';
@@ -32,13 +33,18 @@ class WritingPage extends StatefulWidget {
 class _WritingPageState extends State<WritingPage> {
   List<Entry>? _summarizedEntries;
   StatsRange? _summarizedRange;
+  DateTime? _summarizedToday;
   late WritingSummary _summary;
 
-  WritingSummary _summaryOf(List<Entry> entries, StatsRange range) {
-    if (!identical(entries, _summarizedEntries) || range != _summarizedRange) {
+  WritingSummary _summaryOf(
+      List<Entry> entries, StatsRange range, DateTime today) {
+    if (!identical(entries, _summarizedEntries) ||
+        range != _summarizedRange ||
+        today != _summarizedToday) {
       _summarizedEntries = entries;
       _summarizedRange = range;
-      _summary = writingSummary(entries, range);
+      _summarizedToday = today;
+      _summary = writingSummary(entries, range, now: today);
     }
     return _summary;
   }
@@ -49,8 +55,9 @@ class _WritingPageState extends State<WritingPage> {
     final entries = context.watch<EntriesProvider>().entries;
     final statsRange = context
         .select<ConfigProvider, StatsRange>((config) => config.statsRange);
-    final summary = _summaryOf(entries, statsRange);
-    final streaks = calculateStreaks(entries);
+    final today = context.today;
+    final summary = _summaryOf(entries, statsRange, today);
+    final streaks = calculateStreaks(entries, now: today);
 
     return Scaffold(
       appBar: AppBar(
@@ -64,7 +71,7 @@ class _WritingPageState extends State<WritingPage> {
               StreakHeroCard(
                 currentStreak: streaks.current,
                 longestStreak: streaks.longest,
-                recentDaysWritten: recentDaysWritten(entries),
+                recentDaysWritten: recentDaysWritten(entries, now: today),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),

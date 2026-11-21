@@ -15,11 +15,13 @@ import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/mood_scale_provider.dart';
 import 'package:daily_you/providers/tags_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../support/config_provider_harness.dart';
+import '../support/test_clock.dart';
 
 void main() {
   useTemporaryConfig();
@@ -31,6 +33,7 @@ void main() {
   tearDown(() => DeviceInfoService().launchIntent.value = null);
 
   Future<void> pumpHome(WidgetTester tester) async {
+    final clock = TestClock(DateTime(2026, 11, 20, 12))..attach(tester);
     MoodScaleProvider.instance.levels = MoodScalePreset.emoji.levels;
     EntryAttachmentsProvider.instance.isLoaded = true;
     tester.view.physicalSize = const Size(1400, 2400);
@@ -43,6 +46,7 @@ void main() {
         ChangeNotifierProvider.value(value: TagsProvider.instance),
         ChangeNotifierProvider.value(value: MoodScaleProvider.instance),
         ChangeNotifierProvider.value(value: ConfigProvider.instance),
+        ChangeNotifierProvider<TodayProvider>.value(value: clock.provider),
       ],
       child: MaterialApp(
         localizationsDelegates: [

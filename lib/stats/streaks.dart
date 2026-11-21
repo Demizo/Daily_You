@@ -8,10 +8,10 @@ import 'package:daily_you/models/mood.dart';
 typedef Streaks = ({int current, int longest, int? daysSinceBadDay});
 
 /// Calculate streaks. [entries] must be in reverse chronological order
-Streaks calculateStreaks(List<Entry> entries, {DateTime? now}) {
+Streaks calculateStreaks(List<Entry> entries, {required DateTime now}) {
   if (entries.isEmpty) return (current: 0, longest: 0, daysSinceBadDay: null);
 
-  final today = _calendarDay(now ?? DateTime.now());
+  final today = _calendarDay(now);
   final mostRecentDay = _calendarDay(entries.first.timeCreate);
   final isCurrent = today.difference(mostRecentDay).inDays <= 1;
 

@@ -6,6 +6,7 @@ import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/models/tag_category.dart';
 import 'package:daily_you/models/tag_icon_type.dart';
 import 'package:daily_you/providers/tags_provider.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/color_picker_dialog.dart';
 import 'package:daily_you/widgets/connected_button_group.dart';
@@ -74,7 +75,7 @@ class _EditTagState extends State<EditTag> {
     final name = sanitizeTagName(_nameController.text);
     if (name.isEmpty) return;
 
-    final now = DateTime.now();
+    final now = WallClock.now();
 
     if (widget.tag == null) {
       await TagsProvider.instance.add(Tag(

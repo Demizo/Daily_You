@@ -19,6 +19,7 @@ import 'package:daily_you/providers/gallery_selection.dart';
 import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/utils/gallery_entry_actions.dart';
 import 'package:daily_you/utils/text_highlight.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/gallery_action_menu.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/drag_select_region.dart';
@@ -148,11 +149,13 @@ class _GalleryPageState extends State<GalleryPage>
   }
 
   Future<void> _writeNewLog() {
+    final createTime = WallClock.now();
     return Navigator.of(context).push(MaterialPageRoute(
         allowSnapshotting: false,
-        builder: (context) => const AddEditEntryPage(
+        builder: (context) => AddEditEntryPage(
               entry: null,
-              attachments: [],
+              createTime: createTime,
+              attachments: const [],
             )));
   }
 

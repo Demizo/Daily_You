@@ -4,6 +4,7 @@
 
 import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
+import 'package:daily_you/providers/today_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/utils/date_range_selection.dart';
 import 'package:daily_you/utils/year_month_range.dart';
@@ -321,7 +322,7 @@ class _DayCell extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final isEndpoint = isRangeStart || isRangeEnd;
     final isSingleDay = isRangeStart && isRangeEnd;
-    final isToday = TimeManager.isToday(day);
+    final isToday = TimeManager.isSameDay(day, context.today);
     final foreground = onTap == null
         ? colorScheme.onSurface.withValues(alpha: 0.38)
         : isEndpoint
