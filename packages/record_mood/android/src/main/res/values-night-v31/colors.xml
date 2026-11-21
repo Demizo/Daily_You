@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="record_mood_surface">@android:color/system_neutral1_900</color>
+</resources>

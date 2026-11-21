@@ -1258,6 +1258,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.1"
+  record_mood:
+    dependency: "direct main"
+    description:
+      path: "packages/record_mood"
+      relative: true
+    source: path
+    version: "0.0.1"
   record_platform_interface:
     dependency: transitive
     description:
