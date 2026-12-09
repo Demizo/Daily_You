@@ -15,6 +15,7 @@ import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/models/template.dart';
 import 'package:daily_you/providers/tags_provider.dart';
 import 'package:daily_you/providers/templates_provider.dart';
+import 'package:daily_you/template_renderer.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/utils/file_size_format.dart';
 import 'package:daily_you/widgets/attachment_type_presentation.dart';
@@ -105,7 +106,8 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
       final defaultTemplate = TemplatesProvider.instance.getDefaultTemplate();
       final defaultTagIds = <int>[];
       if (defaultTemplate != null) {
-        templateText = defaultTemplate.text ?? "";
+        templateText =
+            TemplateRenderer.populate(context, defaultTemplate.text ?? "");
         defaultTagIds.addAll(TagsProvider.instance
             .getTemplateTagsForTemplate(defaultTemplate.id!)
             .map((templateTag) => templateTag.tagId));
@@ -176,7 +178,14 @@ class _AddEditEntryPageState extends State<AddEditEntryPage>
     for (var attachment in widget.attachments) {
       _currentAttachments.add(attachment.copy());
     }
-    _initEntry();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The template renderer reads the app's locale, so initialize after initState, when inherited dependencies are available.
+    // Initialize only once so dependency changes preserve the user's edits.
+    if (_loadingEntry) _initEntry();
   }
 
   @override
