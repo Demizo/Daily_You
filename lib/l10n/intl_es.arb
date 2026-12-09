@@ -260,5 +260,15 @@
     "settingsOpenSourceLicenses": "Licencias de código abierto",
     "settingsAutoBackupRequireCharging": "Solo durante la carga",
     "encryptingBackupStatus": "Cifrando respaldo… {percent} %",
-    "decryptingBackupStatus": "Descifrando respaldo… {percent} %"
+    "decryptingBackupStatus": "Descifrando respaldo… {percent} %",
+    "actionTakeVideo": "Tomar video",
+    "actionRecordAudio": "Grabar audio",
+    "actionAddImage": "Agregar imagen",
+    "actionAddVideo": "Agregar video",
+    "actionAddAudio": "Agregar audio",
+    "chartInfluencesTitle": "Influencias {tag}",
+    "streakDayLabel": "Días en Racha",
+    "@streakDayLabel": {
+        "description": "Label shown under a large streak length, which is not part of this string"
+    }
 }
