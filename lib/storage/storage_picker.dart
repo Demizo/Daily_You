@@ -12,7 +12,6 @@ import 'package:path/path.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:saf_transfer/saf_transfer.dart';
 import 'package:saf_util/saf_util.dart';
-import 'package:shared_storage/shared_storage.dart' as saf;
 
 class PickedFile {
   const PickedFile(this.uri, {String? displayName, this.sizeBytes})
@@ -26,7 +25,7 @@ class PickedFile {
 
   Future<Uint8List?> readBytes() async {
     if (Platform.isAndroid) {
-      return saf.getDocumentContent(Uri.parse(uri));
+      return SafTransfer.readFromExternalLocation(uri);
     }
     final file = File(uri);
     return await file.exists() ? file.readAsBytes() : null;
