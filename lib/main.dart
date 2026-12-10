@@ -426,6 +426,7 @@ ThemeData _buildTheme(ColorScheme colorScheme,
     {Color? scaffoldBackgroundColor}) {
   return ThemeData(
     useMaterial3: true,
+    fontFamily: Platform.isAndroid ? 'sans-serif' : null,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     colorScheme: colorScheme,
     iconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
