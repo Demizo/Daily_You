@@ -48,7 +48,7 @@ abstract final class BackupRows {
   static Future<void> _setAutoBackup(BuildContext context, bool enabled) async {
     final hadLocation =
         ConfigProvider.instance.get(Settings.autoBackupLocationUri) != '';
-    final succeeded = await AutoBackupOptions.setEnabled(enabled);
+    final succeeded = await AutoBackupOptions.setEnabled(context, enabled);
     if (succeeded && enabled && !hadLocation && context.mounted) {
       await showSettingsDialog(
           context: context, builder: AutoBackupOptions.build);

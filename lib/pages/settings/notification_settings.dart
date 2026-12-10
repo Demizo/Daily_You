@@ -6,6 +6,7 @@ import 'package:app_settings/app_settings.dart';
 import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/notification_manager.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
+import 'package:daily_you/widgets/notification_permission_gate.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/widgets/segmented_group.dart';
 import 'package:daily_you/widgets/settings_rows.dart';
@@ -101,7 +102,11 @@ class NotificationSettings extends StatelessWidget {
     required Future<void> Function() start,
     required Future<void> Function() stop,
   }) async {
-    if (!await NotificationManager.instance.hasNotificationPermission()) return;
+    if (!await ensureNotificationPermission(context,
+        deniedMessage: AppLocalizations.of(context)!
+            .settingsRemindersNotificationsRequired)) {
+      return;
+    }
     if (value && context.mounted) await _requestExactAlarms(context);
     await (value ? start() : stop());
     await ConfigProvider.instance.set(setting, value);
