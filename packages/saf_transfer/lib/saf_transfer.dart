@@ -59,6 +59,16 @@ class SafTransfer {
     }
   }
 
+  static Future<Uint8List?> readFromExternalLocation(
+      String externalFileUri) async {
+    try {
+      return await _channel.invokeMethod<Uint8List>(
+          'readFromExternal', {'src': externalFileUri});
+    } catch (e) {
+      return null;
+    }
+  }
+
   static Future<String?> createInExternalLocation(String localFilePath,
       String treeUri, String fileName, String mimeType) async {
     _initListener();

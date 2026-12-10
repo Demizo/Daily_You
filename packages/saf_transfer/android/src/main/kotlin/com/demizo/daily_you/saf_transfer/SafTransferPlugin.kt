@@ -58,6 +58,19 @@ class SafTransferPlugin : FlutterPlugin, MethodCallHandler {
                 }
             }
 
+            "readFromExternal" -> {
+                CoroutineScope(Dispatchers.IO).launch {
+                    val bytes = try {
+                        val fileUri = call.argument<String>("src")!!.toUri()
+                        context.contentResolver.openInputStream(fileUri)?.use { it.readBytes() }
+                    } catch (err: Exception) {
+                        null
+                    }
+
+                    launch(Dispatchers.Main) { result.success(bytes) }
+                }
+            }
+
             "copyToExternal" -> {
                 CoroutineScope(Dispatchers.IO).launch {
                     try {

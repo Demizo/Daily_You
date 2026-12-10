@@ -71,10 +71,9 @@ class SafFileStore implements FileStore {
 
   @override
   Future<Uint8List?> read(String name) async {
-    final listed = await _listedDocument(name);
-    if (listed != null) return saf.getDocumentContent(listed);
-    final document = await _child(name);
-    return document != null ? await document.getContent() : null;
+    final uri = await _listedDocument(name) ?? (await _child(name))?.uri;
+    if (uri == null) return null;
+    return SafTransfer.readFromExternalLocation(uri.toString());
   }
 
   @override
