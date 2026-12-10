@@ -1384,6 +1384,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingRemindersDescription => '设置随机或定时提醒，记录你的一天。';
+
+  @override
+  String get permissionDeniedTitle => 'Permission needed';
+
+  @override
+  String get settingsAutoBackupNotificationsRequired =>
+      'Automatic backups need the notification permission so they can run in the background.';
+
+  @override
+  String get settingsRemindersNotificationsRequired =>
+      'Reminders need the notification permission.';
+
+  @override
+  String get storagePermissionDenied =>
+      'Choosing a folder needs the storage permission.';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

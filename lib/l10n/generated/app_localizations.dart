@@ -2395,6 +2395,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set random or scheduled reminders to capture your day.'**
   String get onboardingRemindersDescription;
+
+  /// Title of the dialog shown when a permission is denied
+  ///
+  /// In en, this message translates to:
+  /// **'Permission needed'**
+  String get permissionDeniedTitle;
+
+  /// Shown when turning on automatic backups without the notification permission
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backups need the notification permission so they can run in the background.'**
+  String get settingsAutoBackupNotificationsRequired;
+
+  /// Shown when turning on reminders without the notification permission
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders need the notification permission.'**
+  String get settingsRemindersNotificationsRequired;
+
+  /// Shown when choosing a sync folder without the storage permission
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a folder needs the storage permission.'**
+  String get storagePermissionDenied;
 }
 
 class _AppLocalizationsDelegate

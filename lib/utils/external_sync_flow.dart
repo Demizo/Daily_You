@@ -34,7 +34,7 @@ abstract final class ExternalSyncFlow {
       return;
     }
 
-    final uri = (await StoragePicker.pickDirectoryWithAccess())?.uri;
+    final uri = (await StoragePicker.pickDirectoryWithAccess(context))?.uri;
     if (uri == null || !context.mounted) return;
     if (!await confirmDatabaseOverwrite(context, uri)) return;
     if (!context.mounted) return;

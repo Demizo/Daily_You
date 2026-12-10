@@ -15,11 +15,11 @@ import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/audio_waveform_decoration.dart';
 import 'package:daily_you/widgets/expressive_icon_button.dart';
 import 'package:daily_you/widgets/failure_dialog.dart';
+import 'package:daily_you/widgets/permission_denied_dialog.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' show join;
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 
 class AudioRecorderPage extends StatefulWidget {
@@ -169,25 +169,8 @@ class _AudioRecorderPageState extends State<AudioRecorderPage>
   }
 
   Future<void> _showPermissionDeniedDialog() async {
-    final l10n = AppLocalizations.of(context)!;
-    final openSettings = await showAppDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.warningTitle),
-        content: Text(l10n.recorderPermissionDenied),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.pageSettingsTitle),
-          ),
-        ],
-      ),
-    );
-    if (openSettings == true) await openAppSettings();
+    await showPermissionDeniedDialog(context,
+        message: AppLocalizations.of(context)!.recorderPermissionDenied);
   }
 
   Future<void> _togglePause() async {

@@ -5,9 +5,12 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/storage/file_store.dart';
+import 'package:daily_you/widgets/permission_denied_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:saf_transfer/saf_transfer.dart';
@@ -85,8 +88,15 @@ class StoragePicker {
     return status.isGranted;
   }
 
-  static Future<PickedDirectory?> pickDirectoryWithAccess() async {
-    if (!await requestStoragePermission()) return null;
+  static Future<PickedDirectory?> pickDirectoryWithAccess(
+      BuildContext context) async {
+    if (!await requestStoragePermission()) {
+      if (context.mounted) {
+        await showPermissionDeniedDialog(context,
+            message: AppLocalizations.of(context)!.storagePermissionDenied);
+      }
+      return null;
+    }
     return pickDirectory();
   }
 

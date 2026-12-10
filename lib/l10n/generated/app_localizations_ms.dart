@@ -1353,4 +1353,19 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get onboardingRemindersDescription =>
       'Set random or scheduled reminders to capture your day.';
+
+  @override
+  String get permissionDeniedTitle => 'Permission needed';
+
+  @override
+  String get settingsAutoBackupNotificationsRequired =>
+      'Automatic backups need the notification permission so they can run in the background.';
+
+  @override
+  String get settingsRemindersNotificationsRequired =>
+      'Reminders need the notification permission.';
+
+  @override
+  String get storagePermissionDenied =>
+      'Choosing a folder needs the storage permission.';
 }

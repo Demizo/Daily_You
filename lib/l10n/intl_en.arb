@@ -885,5 +885,21 @@
   "onboardingRemindersDescription": "Set random or scheduled reminders to capture your day.",
   "@onboardingRemindersDescription": {
     "description": "Description under the title of the onboarding reminders step"
+  },
+  "permissionDeniedTitle": "Permission needed",
+  "@permissionDeniedTitle": {
+    "description": "Title of the dialog shown when a permission is denied"
+  },
+  "settingsAutoBackupNotificationsRequired": "Automatic backups need the notification permission so they can run in the background.",
+  "@settingsAutoBackupNotificationsRequired": {
+    "description": "Shown when turning on automatic backups without the notification permission"
+  },
+  "settingsRemindersNotificationsRequired": "Reminders need the notification permission.",
+  "@settingsRemindersNotificationsRequired": {
+    "description": "Shown when turning on reminders without the notification permission"
+  },
+  "storagePermissionDenied": "Choosing a folder needs the storage permission.",
+  "@storagePermissionDenied": {
+    "description": "Shown when choosing a sync folder without the storage permission"
   }
 }

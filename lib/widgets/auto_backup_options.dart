@@ -5,17 +5,19 @@
 import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/main.dart';
-import 'package:daily_you/notification_manager.dart';
 import 'package:daily_you/storage/storage_picker.dart';
 import 'package:daily_you/utils/auto_backup_schedule.dart';
+import 'package:daily_you/widgets/notification_permission_gate.dart';
 import 'package:daily_you/widgets/settings_rows.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AutoBackupOptions {
-  static Future<bool> setEnabled(bool enabled) async {
+  static Future<bool> setEnabled(BuildContext context, bool enabled) async {
     final configProvider = ConfigProvider.instance;
     if (enabled) {
-      if (!await NotificationManager.instance.hasNotificationPermission()) {
+      if (!await ensureNotificationPermission(context,
+          deniedMessage: AppLocalizations.of(context)!
+              .settingsAutoBackupNotificationsRequired)) {
         return false;
       }
       if (configProvider.get(Settings.autoBackupLocationUri) == '' &&

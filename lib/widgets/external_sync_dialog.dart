@@ -37,7 +37,7 @@ class _ExternalSyncDialogState extends State<ExternalSyncDialog> {
   Future<String?> _pickDirectory() async {
     final pick = widget.pickDirectory;
     if (pick != null) return pick();
-    return (await StoragePicker.pickDirectoryWithAccess())?.uri;
+    return (await StoragePicker.pickDirectoryWithAccess(context))?.uri;
   }
 
   Future<void> _change(SyncItem item, SyncChoice choice) async {
