@@ -138,5 +138,13 @@
     "settingsSourceCode": "소스 코드",
     "settingsMadeWithLove": "❤️을 담아 제작",
     "settingsConsiderSupporting": "앱을 후원해주세요",
-    "tagMoodTitle": "기분"
+    "tagMoodTitle": "기분",
+    "actionTakePhoto": "사진을 찍으세요",
+    "actionTakeVideo": "영상을 촬영하세요",
+    "actionRecordAudio": "음성을 녹음하세요",
+    "actionAddImage": "이미지를 추가하세요",
+    "actionAddVideo": "영상을 추가하세요",
+    "actionAddAudio": "음성파일을 추가하세요",
+    "actionToday": "오늘",
+    "actionOtherDay": "다른 날"
 }
