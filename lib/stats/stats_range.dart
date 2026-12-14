@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
+import 'dart:math' as math;
+
 import 'package:daily_you/models/entry.dart';
 
 enum StatsRange { month, sixMonths, year, allTime }
@@ -16,7 +18,13 @@ DateTime? statsRangeStart(StatsRange range, {DateTime? now}) {
   if (monthCount == 0) return null;
 
   final today = now ?? DateTime.now();
-  return DateTime(today.year, today.month - monthCount, today.day);
+  final firstOfMonth = DateTime(today.year, today.month - monthCount, 1);
+  final lastDay = DateTime(firstOfMonth.year, firstOfMonth.month + 1, 0).day;
+  return DateTime(
+    firstOfMonth.year,
+    firstOfMonth.month,
+    math.min(today.day, lastDay),
+  );
 }
 
 List<Entry> entriesInRange(

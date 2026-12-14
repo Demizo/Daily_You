@@ -68,6 +68,22 @@ void main() {
       expect(statsWindow([], StatsRange.year, now: now).dayCount, 366);
     });
 
+    test('clamps the start to the end of a shorter month', () {
+      final window =
+          statsWindow([], StatsRange.month, now: DateTime(2026, 3, 31, 12));
+
+      expect(window.start, DateTime(2026, 2, 28));
+      expect(window.dayCount, 32);
+      expect(
+        statsWindow([], StatsRange.sixMonths, now: DateTime(2026, 8, 31)).start,
+        DateTime(2026, 2, 28),
+      );
+      expect(
+        statsWindow([], StatsRange.year, now: DateTime(2028, 2, 29)).start,
+        DateTime(2027, 2, 28),
+      );
+    });
+
     test('starts all time at the first log day', () {
       final window = statsWindow(
         [
