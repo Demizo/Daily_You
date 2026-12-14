@@ -572,5 +572,21 @@
         "description": "Description under the title of the onboarding reminders step"
     },
     "supportBannerOpenSourceTitle": "Daily You 是開源的",
-    "supportBannerFeedbackPrompt": "分享您的回饋"
+    "supportBannerFeedbackPrompt": "分享您的回饋",
+    "permissionDeniedTitle": "需要權限",
+    "@permissionDeniedTitle": {
+        "description": "Title of the dialog shown when a permission is denied"
+    },
+    "settingsAutoBackupNotificationsRequired": "自動備份需要通知權限，才能在背景執行。",
+    "@settingsAutoBackupNotificationsRequired": {
+        "description": "Shown when turning on automatic backups without the notification permission"
+    },
+    "settingsRemindersNotificationsRequired": "提醒需要通知權限。",
+    "@settingsRemindersNotificationsRequired": {
+        "description": "Shown when turning on reminders without the notification permission"
+    },
+    "storagePermissionDenied": "選擇資料夾需要儲存權限。",
+    "@storagePermissionDenied": {
+        "description": "Shown when choosing a sync folder without the storage permission"
+    }
 }
