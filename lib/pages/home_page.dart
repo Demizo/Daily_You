@@ -54,13 +54,16 @@ class _HomePageState extends State<HomePage>
   @override
   void initState() {
     super.initState();
-    _checkForLaunchIntent();
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => _checkForLaunchIntent());
+    DeviceInfoService().launchIntent.addListener(_checkForLaunchIntent);
     _checkForNotificationLaunch();
     _listenForShares();
   }
 
   @override
   void dispose() {
+    DeviceInfoService().launchIntent.removeListener(_checkForLaunchIntent);
     _shareSubscription?.cancel();
     _scrollController.dispose();
     super.dispose();
@@ -114,13 +117,14 @@ class _HomePageState extends State<HomePage>
   }
 
   Future _checkForLaunchIntent() async {
-    final intent = DeviceInfoService().launchIntent;
-    if (intent != null) {
+    final intent = DeviceInfoService().launchIntent.value;
+    if (intent != null && mounted) {
       Entry? todayEntry = EntriesProvider.instance.getEntryForToday();
       List<EntryAttachment> todayAttachments = todayEntry != null
           ? EntryAttachmentsProvider.instance.getForEntry(todayEntry)
           : [];
-      DeviceInfoService().launchIntent = null;
+      DeviceInfoService().launchIntent.value = null;
+      Navigator.of(context).popUntil((route) => route.isFirst);
       if (intent is TakePhotoIntent) {
         await _openWithCapture(
             todayEntry, todayAttachments, CameraCapture.photo);
