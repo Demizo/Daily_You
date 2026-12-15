@@ -68,11 +68,11 @@ class _LaunchPageState extends State<LaunchPage> {
     final QuickActions quickActions = const QuickActions();
     await quickActions.initialize((shortcutType) {
       if (shortcutType == 'action_log_today') {
-        DeviceInfoService().launchIntent = LaunchIntent.logToday();
+        DeviceInfoService().launchIntent.value = LaunchIntent.logToday();
       } else if (shortcutType == 'action_take_photo') {
-        DeviceInfoService().launchIntent = LaunchIntent.takePhoto();
+        DeviceInfoService().launchIntent.value = LaunchIntent.takePhoto();
       } else if (shortcutType == 'action_take_video') {
-        DeviceInfoService().launchIntent = LaunchIntent.takeVideo();
+        DeviceInfoService().launchIntent.value = LaunchIntent.takeVideo();
       }
     });
 
