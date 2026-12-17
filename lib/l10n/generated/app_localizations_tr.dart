@@ -21,7 +21,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionTakePhoto => 'Fotoğraf çek';
 
   @override
-  String get actionTakeVideo => 'Take video';
+  String get actionTakeVideo => 'Video çek';
 
   @override
   String get actionRecordAudio => 'Record audio';

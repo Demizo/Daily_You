@@ -21,13 +21,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get actionTakePhoto => 'Зробити фото';
 
   @override
-  String get actionTakeVideo => 'Take video';
+  String get actionTakeVideo => 'Зняти відео';
 
   @override
-  String get actionRecordAudio => 'Record audio';
+  String get actionRecordAudio => 'Записати аудіо';
 
   @override
-  String get actionAddImage => 'Add image';
+  String get actionAddImage => 'Додати світлину';
 
   @override
   String get actionAddVideo => 'Add video';
