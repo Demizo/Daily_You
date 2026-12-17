@@ -164,7 +164,7 @@
     "actionAddImage": "Dodaj obraz",
     "actionAddVideo": "Dodaj wideo",
     "actionAddAudio": "Dodaj dźwięk",
-    "noResults": "Brak wyników",
+    "noResults": "Brak wyników…",
     "chartOverTimeTitle": "{tag} Po czasie",
     "chartSmoothingLabel": "Wygładzanie",
     "databaseMigrationErrorTitle": "Nie można przenieść danych",

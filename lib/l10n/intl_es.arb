@@ -260,5 +260,31 @@
     "settingsOpenSourceLicenses": "Licencias de código abierto",
     "settingsAutoBackupRequireCharging": "Solo durante la carga",
     "encryptingBackupStatus": "Cifrando respaldo… {percent} %",
-    "decryptingBackupStatus": "Descifrando respaldo… {percent} %"
+    "decryptingBackupStatus": "Descifrando respaldo… {percent} %",
+    "actionTakeVideo": "Tomar video",
+    "actionRecordAudio": "Grabar audio",
+    "actionAddImage": "Agregar imagen",
+    "actionAddVideo": "Agregar video",
+    "actionAddAudio": "Agregar audio",
+    "chartInfluencesTitle": "Influencias {tag}",
+    "streakDayLabel": "Días en Racha",
+    "@streakDayLabel": {
+        "description": "Label shown under a large streak length, which is not part of this string"
+    },
+    "statsLogsLabel": "{count, plural, one{Registro} other{Registros}}",
+    "@statsLogsLabel": {
+        "description": "Label shown under a large number of logs, which is not part of this string"
+    },
+    "statsWordsLabel": "{count, plural, one{Palabra} other{Palabras}}",
+    "@statsWordsLabel": {
+        "description": "Label shown next to or under a large number of words, which is not part of this string"
+    },
+    "statsDaysLabel": "{count, plural, one{Día} other{Días}}",
+    "@statsDaysLabel": {
+        "description": "Label shown under a large number of days, which is not part of this string"
+    },
+    "statsLongestStreakTitle": "Racha más larga",
+    "@statsLongestStreakTitle": {
+        "description": "Label shown next to or under a large number giving the longest run of consecutive days, which is not part of this string"
+    }
 }

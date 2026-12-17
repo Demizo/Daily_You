@@ -548,5 +548,21 @@
     "onboardingRemindersDescription": "Få en påminnelse om att skriva dagbok vid en slumpmässig tidpunkt eller på en tid som du själv väljer.",
     "@onboardingRemindersDescription": {
         "description": "Description under the title of the onboarding reminders step"
+    },
+    "permissionDeniedTitle": "Behörighet behövs",
+    "@permissionDeniedTitle": {
+        "description": "Title of the dialog shown when a permission is denied"
+    },
+    "settingsAutoBackupNotificationsRequired": "Automatiska säkerhetskopior kräver behörigheter för aviseringar för att kunna köras i bakgrunden.",
+    "@settingsAutoBackupNotificationsRequired": {
+        "description": "Shown when turning on automatic backups without the notification permission"
+    },
+    "settingsRemindersNotificationsRequired": "Påminnelser behöver aviseringsbehörighet.",
+    "@settingsRemindersNotificationsRequired": {
+        "description": "Shown when turning on reminders without the notification permission"
+    },
+    "storagePermissionDenied": "För att välja en mapp krävs behörighet till lagringsutrymmet.",
+    "@storagePermissionDenied": {
+        "description": "Shown when choosing a sync folder without the storage permission"
     }
 }
