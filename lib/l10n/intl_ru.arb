@@ -231,7 +231,7 @@
     "tagPickerSortUsageLabel": "Сортировка по использованию",
     "tagFavoriteName": "Закладки",
     "chartInfluencesTitle": "Влияния {tag}",
-    "statsLongestStreakTitle": "Дней подряд",
+    "statsLongestStreakTitle": "Максимум дней",
     "@statsLongestStreakTitle": {
         "description": "Label shown next to or under a large number giving the longest run of consecutive days, which is not part of this string"
     },
@@ -270,7 +270,7 @@
     },
     "moodVeryUnpleasant": "Очень неприятный",
     "moodUnpleasant": "Неприятный",
-    "moodNeutral": "Средний",
+    "moodNeutral": "Нейтральное",
     "moodPleasant": "Приятный",
     "moodVeryPleasant": "Очень приятный",
     "settingsExactAlarmsTitle": "Разрешить точные напоминания?",
@@ -344,7 +344,7 @@
     "settingsMediaQualityTitle": "Качество медиафайлов",
     "settingsExternalSyncTitle": "Синхронизировать с другой папкой",
     "chooseFolderHint": "Выберете папку",
-    "syncErrorDescription": "Синхронизация с выбранной папкой не успешна",
+    "syncErrorDescription": "Не удалось синхронизировать с внешним местоположением!",
     "settingsBackupPasswordProtect": "Защитить резервную копию паролем",
     "backupEncryptedTitle": "Зашифрованная резервная запись",
     "backupEncryptedContent": "Резервная запись защищена паролем.",
@@ -356,5 +356,9 @@
     "settingsAutoBackupIntervalMonthly": "Каждый месяц",
     "settingsAutoBackupMaxCount": "Резервные копии, которые следует сохранить",
     "settingsAutoBackupRequireCharging": "Только во время зарядки девйса",
-    "settingsBackupLast": "Время создания последней резервной копии {time}"
+    "settingsBackupLast": "Время создания последней резервной копии {time}",
+    "streakDayLabel": "{count, plural, one{день подряд} few{дня подряд} other{дней подряд}}",
+    "@streakDayLabel": {
+        "description": "Label shown under a large streak length, which is not part of this string"
+    }
 }
