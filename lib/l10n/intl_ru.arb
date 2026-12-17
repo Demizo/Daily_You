@@ -35,7 +35,7 @@
     "settingsDefaultTemplate": "Шаблон по умолчанию",
     "noTemplateTitle": "Нет",
     "noTemplatesDescription": "Нет созданных шаблонов…",
-    "settingsStorageTitle": "Хранилище",
+    "settingsStorageTitle": "Хранилище и синхронизация",
     "imageQualityLow": "Низкое",
     "imageQualityNoCompression": "Без сжатия",
     "settingsLogFolder": "Папка для записей",
@@ -70,7 +70,7 @@
     "settingsDeleteAllLogsDescription": "Вы уверены, что хотите удалить все свои записи?",
     "addTemplate": "Добавить шаблон",
     "settingsImageQuality": "Качество изображения",
-    "logFolderWarningDescription": "Если выбранная папка уже содержит файл 'daily_you.db', существующие записи будут перезаписаны!",
+    "logFolderWarningDescription": "Выбранная папка уже содержит файл 'daily_you.db', существующие записи будут перезаписаны!",
     "importLogs": "Импорт записей",
     "importImages": "Импорт изображений",
     "settingsAboutTitle": "О программе",
@@ -230,5 +230,131 @@
     "tagPickerSortManualLabel": "Ручной заказ",
     "tagPickerSortUsageLabel": "Сортировка по использованию",
     "tagFavoriteName": "Закладки",
-    "chartInfluencesTitle": "{tag}: влияния"
+    "chartInfluencesTitle": "Влияния {tag}",
+    "statsLongestStreakTitle": "Дней подряд",
+    "@statsLongestStreakTitle": {
+        "description": "Label shown next to or under a large number giving the longest run of consecutive days, which is not part of this string"
+    },
+    "statsWritingTitle": "Информация о письме",
+    "@statsWritingTitle": {
+        "description": "Title of the writing statistics tile and page"
+    },
+    "statsWordsPerLogTitle": "Слов за запись",
+    "@statsWordsPerLogTitle": {
+        "description": "Label for the average number of words in a log"
+    },
+    "statsLongestLogTitle": "Самая длинная запись",
+    "@statsLongestLogTitle": {
+        "description": "Title of the tile showing the log with the most words"
+    },
+    "statsAverageTitle": "Средний",
+    "@statsAverageTitle": {
+        "description": "Label shown under a large average value"
+    },
+    "statsHighestTitle": "Самый высокий",
+    "@statsHighestTitle": {
+        "description": "Label shown under a large number giving the highest recorded value of a tracker"
+    },
+    "statsLowestTitle": "Самый низкий",
+    "@statsLowestTitle": {
+        "description": "Label shown under a large number giving the lowest recorded value of a tracker"
+    },
+    "statsDaysLoggedTitle": "Дней с записью",
+    "statsOfDaysLabel": "Дней",
+    "@statsOfDaysLabel": {
+        "description": "Label shown after a percentage, e.g. '45% of Days'. The percentage is not part of this string"
+    },
+    "statsCustomizeTitle": "Изменить",
+    "@statsCustomizeTitle": {
+        "description": "Label of the button for choosing which tiles appear on the statistics page"
+    },
+    "moodVeryUnpleasant": "Очень неприятный",
+    "moodUnpleasant": "Неприятный",
+    "moodNeutral": "Средний",
+    "moodPleasant": "Приятный",
+    "moodVeryPleasant": "Очень приятный",
+    "settingsExactAlarmsTitle": "Разрешить точные напоминания?",
+    "@settingsExactAlarmsTitle": {
+        "description": "Title of the dialog asking whether to allow exact alarms for reminders"
+    },
+    "settingsExactAlarmsDescription": "Напоминания могут быть задерженны на несколько минут если не разрешить точные напоминания.",
+    "@settingsExactAlarmsDescription": {
+        "description": "Body of the exact alarms dialog explaining that reminders may be delayed without the permission"
+    },
+    "clearFilter": "Отчистить",
+    "@clearFilter": {
+        "description": "Label of the button that resets a single filter"
+    },
+    "filterPillAttachments": "Вложения",
+    "@filterPillAttachments": {
+        "description": "Label of the filter button for choosing attachment types"
+    },
+    "filterPillKeywords": "Ключевые слова",
+    "@filterPillKeywords": {
+        "description": "Label of the filter button for searching logs by keywords"
+    },
+    "noMoodFilterLabel": "Без настроения",
+    "@noMoodFilterLabel": {
+        "description": "Filter option for logs that have no mood"
+    },
+    "noAttachmentsFilterLabel": "Без вложений",
+    "@noAttachmentsFilterLabel": {
+        "description": "Filter option for logs that have no attachments"
+    },
+    "noTextFilterLabel": "Без текста",
+    "@noTextFilterLabel": {
+        "description": "Filter option for logs that have no text"
+    },
+    "dateFilterCustomRange": "Выбрать диапазон",
+    "@dateFilterCustomRange": {
+        "description": "Date filter option for choosing a custom start and end date"
+    },
+    "keywordFilterHint": "Добавьте ключевое слово…",
+    "@keywordFilterHint": {
+        "description": "Hint text of the field for adding a keyword to the filter"
+    },
+    "keywordFilterMatchAll": "Все ключевые слова",
+    "@keywordFilterMatchAll": {
+        "description": "Option to only match logs containing every keyword"
+    },
+    "keywordFilterMatchAny": "Любое ключевое слово",
+    "@keywordFilterMatchAny": {
+        "description": "Option to match logs containing at least one keyword"
+    },
+    "keywordFilterMatchCase": "Соответствие регистру",
+    "@keywordFilterMatchCase": {
+        "description": "Option to make keyword matching case sensitive"
+    },
+    "tagEnergyName": "Энергия",
+    "tagCategoryPeopleName": "Люди",
+    "tagCategoryActivitiesName": "Занятия",
+    "tagExerciseName": "Упражнения",
+    "tagSocializingName": "Общение",
+    "tagHobbyName": "Хобби",
+    "tagEntertainmentName": "Развлечение",
+    "tagChoresName": "Дела по дому",
+    "tagCategoryEmotionsName": "Эмоции",
+    "tagExcitedName": "В восторге",
+    "tagGratefulName": "Благодарен",
+    "tagCalmName": "Спокоен",
+    "tagTiredName": "Уставший(ая)",
+    "tagAnxiousName": "Беспокоюсь",
+    "tagAnnoyedName": "Раздраженн(ена)",
+    "welcomeLogBodyText": "## Добро пожаловать в Daily You\n\n> каждый день полон новых приключений, запомните их!\n\n**Daily You** ничего не стоит, [имеет открытую кодовую базу](https://github.com/Demizo/Daily_You), и поддержен сообществом. Построен вокруг веры что дневник должен быть вашим, и не является продуктом:\n\n- Без реклам\n- Без заблокированных функций\n- Без слежки или сбора данных пользователя\n\nНе важно ведёти вы журнал, размышляете, или просто пишете почему вы улыбнулись, **Daily You** даёт вам частное место которое _по настоящему ваше_.",
+    "settingsMediaQualityTitle": "Качество медиафайлов",
+    "settingsExternalSyncTitle": "Синхронизировать с другой папкой",
+    "chooseFolderHint": "Выберете папку",
+    "syncErrorDescription": "Синхронизация с выбранной папкой не успешна",
+    "settingsBackupPasswordProtect": "Защитить резервную копию паролем",
+    "backupEncryptedTitle": "Зашифрованная резервная запись",
+    "backupEncryptedContent": "Резервная запись защищена паролем.",
+    "settingsAutoBackup": "Автоматическое создание резервной копии",
+    "settingsAutoBackupLocation": "Локация резервной копии",
+    "settingsAutoBackupInterval": "Частота создания резервной копии",
+    "settingsAutoBackupIntervalDaily": "Каждый день",
+    "settingsAutoBackupIntervalWeekly": "Каждую неделю",
+    "settingsAutoBackupIntervalMonthly": "Каждый месяц",
+    "settingsAutoBackupMaxCount": "Резервные копии, которые следует сохранить",
+    "settingsAutoBackupRequireCharging": "Только во время зарядки девйса",
+    "settingsBackupLast": "Время создания последней резервной копии {time}"
 }
