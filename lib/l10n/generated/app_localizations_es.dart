@@ -21,19 +21,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get actionTakePhoto => 'Tomar foto';
 
   @override
-  String get actionTakeVideo => 'Take video';
+  String get actionTakeVideo => 'Tomar video';
 
   @override
-  String get actionRecordAudio => 'Record audio';
+  String get actionRecordAudio => 'Grabar audio';
 
   @override
-  String get actionAddImage => 'Add image';
+  String get actionAddImage => 'Agregar imagen';
 
   @override
-  String get actionAddVideo => 'Add video';
+  String get actionAddVideo => 'Agregar video';
 
   @override
-  String get actionAddAudio => 'Add audio';
+  String get actionAddAudio => 'Agregar audio';
 
   @override
   String get actionToday => 'Hoy';
@@ -190,7 +190,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String chartInfluencesTitle(Object tag) {
-    return 'Influences $tag';
+    return 'Influencias $tag';
   }
 
   @override
@@ -253,12 +253,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String streakDayLabel(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Day Streak',
-    );
-    return '$_temp0';
+    return 'Días en Racha';
   }
 
   @override
@@ -266,8 +261,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Logs',
-      one: 'Log',
+      other: 'Registros',
+      one: 'Registro',
     );
     return '$_temp0';
   }
@@ -277,8 +272,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Words',
-      one: 'Word',
+      other: 'Palabras',
+      one: 'Palabra',
     );
     return '$_temp0';
   }
@@ -288,14 +283,14 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Days',
-      one: 'Day',
+      other: 'Días',
+      one: 'Día',
     );
     return '$_temp0';
   }
 
   @override
-  String get statsLongestStreakTitle => 'Longest Streak';
+  String get statsLongestStreakTitle => 'Racha más larga';
 
   @override
   String get statsWritingTitle => 'Writing';

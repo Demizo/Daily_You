@@ -1417,17 +1417,17 @@ class AppLocalizationsSv extends AppLocalizations {
       'Få en påminnelse om att skriva dagbok vid en slumpmässig tidpunkt eller på en tid som du själv väljer.';
 
   @override
-  String get permissionDeniedTitle => 'Permission needed';
+  String get permissionDeniedTitle => 'Behörighet behövs';
 
   @override
   String get settingsAutoBackupNotificationsRequired =>
-      'Automatic backups need the notification permission so they can run in the background.';
+      'Automatiska säkerhetskopior kräver behörigheter för aviseringar för att kunna köras i bakgrunden.';
 
   @override
   String get settingsRemindersNotificationsRequired =>
-      'Reminders need the notification permission.';
+      'Påminnelser behöver aviseringsbehörighet.';
 
   @override
   String get storagePermissionDenied =>
-      'Choosing a folder needs the storage permission.';
+      'För att välja en mapp krävs behörighet till lagringsutrymmet.';
 }

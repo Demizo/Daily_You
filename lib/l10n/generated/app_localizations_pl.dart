@@ -144,7 +144,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get noLogs => 'Brak wpisu…';
 
   @override
-  String get noResults => 'Brak wyników';
+  String get noResults => 'Brak wyników…';
 
   @override
   String get sortDateTitle => 'Data';

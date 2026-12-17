@@ -18,28 +18,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dailyReminderDescription => '하루를 기록해보세요…';
 
   @override
-  String get actionTakePhoto => 'Take photo';
+  String get actionTakePhoto => '사진을 찍으세요';
 
   @override
-  String get actionTakeVideo => 'Take video';
+  String get actionTakeVideo => '영상을 촬영하세요';
 
   @override
-  String get actionRecordAudio => 'Record audio';
+  String get actionRecordAudio => '음성을 녹음하세요';
 
   @override
-  String get actionAddImage => 'Add image';
+  String get actionAddImage => '이미지를 추가하세요';
 
   @override
-  String get actionAddVideo => 'Add video';
+  String get actionAddVideo => '영상을 추가하세요';
 
   @override
-  String get actionAddAudio => 'Add audio';
+  String get actionAddAudio => '음성파일을 추가하세요';
 
   @override
-  String get actionToday => 'Today';
+  String get actionToday => '오늘';
 
   @override
-  String get actionOtherDay => 'Other day';
+  String get actionOtherDay => '다른 날';
 
   @override
   String get pageHomeTitle => '홈';

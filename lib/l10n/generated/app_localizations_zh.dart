@@ -1386,19 +1386,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingRemindersDescription => '设置随机或定时提醒，记录你的一天。';
 
   @override
-  String get permissionDeniedTitle => 'Permission needed';
+  String get permissionDeniedTitle => '需要权限';
 
   @override
-  String get settingsAutoBackupNotificationsRequired =>
-      'Automatic backups need the notification permission so they can run in the background.';
+  String get settingsAutoBackupNotificationsRequired => '自动备份需要通知权限才能在后台运行。';
 
   @override
-  String get settingsRemindersNotificationsRequired =>
-      'Reminders need the notification permission.';
+  String get settingsRemindersNotificationsRequired => '提醒功能需要通知权限。';
 
   @override
-  String get storagePermissionDenied =>
-      'Choosing a folder needs the storage permission.';
+  String get storagePermissionDenied => '选择文件夹需要存储权限。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2761,4 +2758,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get onboardingRemindersDescription => '設定隨機或排程提醒，記錄你的一天。';
+
+  @override
+  String get permissionDeniedTitle => '需要權限';
+
+  @override
+  String get settingsAutoBackupNotificationsRequired => '自動備份需要通知權限，才能在背景執行。';
+
+  @override
+  String get settingsRemindersNotificationsRequired => '提醒需要通知權限。';
+
+  @override
+  String get storagePermissionDenied => '選擇資料夾需要儲存權限。';
 }

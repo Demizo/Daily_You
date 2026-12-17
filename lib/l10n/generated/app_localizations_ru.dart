@@ -12,10 +12,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Daily You';
 
   @override
-  String get dailyReminderTitle => 'Напиши про день!';
+  String get dailyReminderTitle => 'Напиши про сегодняшний день!';
 
   @override
-  String get dailyReminderDescription => 'Заполни свой дневник сегодня…';
+  String get dailyReminderDescription => 'Заполнить свою ежедневную запись…';
 
   @override
   String get actionTakePhoto => 'Сделать фото';
@@ -42,7 +42,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionOtherDay => 'Другой день';
 
   @override
-  String get pageHomeTitle => 'Дом';
+  String get pageHomeTitle => 'Домашняя';
 
   @override
   String get jumpToMonthTitle => 'Выбрать месяц';
@@ -156,10 +156,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sortDateTitle => 'Дата';
 
   @override
-  String get sortOrderAscendingTitle => 'В порядке возрастания';
+  String get sortOrderAscendingTitle => 'По возрастанию';
 
   @override
-  String get sortOrderDescendingTitle => 'Убывание';
+  String get sortOrderDescendingTitle => 'По убыванию';
 
   @override
   String get pageStatisticsTitle => 'Статистика';
@@ -181,26 +181,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String chartSummaryTitle(Object tag) {
-    return '$tag Сводка';
+    return '$tag: сводка';
   }
 
   @override
   String chartByDayTitle(Object tag) {
-    return '$tag По дням';
+    return '$tag по дням';
   }
 
   @override
   String chartOverTimeTitle(Object tag) {
-    return '$tag С течением времени';
+    return '$tag с течением времени';
   }
 
   @override
   String chartInfluencesTitle(Object tag) {
-    return 'Influences $tag';
+    return '$tag: влияния';
   }
 
   @override
-  String get chartGroupingLabel => 'Сгруппировать по';
+  String get chartGroupingLabel => 'Группировка';
 
   @override
   String get chartGroupingDay => 'День';
@@ -839,7 +839,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addTagsTitle => 'Добавить теги';
 
   @override
-  String get addTagsSearchHint => 'Поиск тегов..';
+  String get addTagsSearchHint => 'Поиск тегов…';
 
   @override
   String get tagPickerSortManualLabel => 'Ручной заказ';
