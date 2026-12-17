@@ -167,5 +167,8 @@
     "settingsHideImages": "Сховати зображення",
     "pageCalendarTitle": "Календар",
     "templateVariableTime": "Час",
-    "templateDefaultSummaryTitle": "Підсумок дня"
+    "templateDefaultSummaryTitle": "Підсумок дня",
+    "actionTakeVideo": "Зняти відео",
+    "actionRecordAudio": "Записати аудіо",
+    "actionAddImage": "Додати світлину"
 }
