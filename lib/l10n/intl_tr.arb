@@ -226,5 +226,6 @@
     "tagPickerSortManualLabel": "Manuel sıralama",
     "tagPickerSortUsageLabel": "Kullanıma göre sırala",
     "noTagsFilterLabel": "Etiket Yok",
-    "migratingImagesStatus": "Fotoğraflar aktarılıyor… {current}/{total}"
+    "migratingImagesStatus": "Fotoğraflar aktarılıyor… {current}/{total}",
+    "actionTakeVideo": "Video çek"
 }
