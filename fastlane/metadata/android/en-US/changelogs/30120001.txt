@@ -1,0 +1,8 @@
+Daily You v3.12.0 has arrived! On the record:
+
+• Added an Android widget to quickly record mood
+• Mood options now appear in the daily reminder
+• Timestamps now populate when they are the default template
+• Fixed incorrect stats ranges
+• Many UI fixes and improvements
+• Updated translations
