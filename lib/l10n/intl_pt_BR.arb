@@ -167,5 +167,7 @@
     "actionRecordAudio": "Gravar áudio",
     "actionAddImage": "Adicionar imagem",
     "actionAddVideo": "Adicionar vídeo",
-    "actionAddAudio": "Adicionar áudio"
+    "actionAddAudio": "Adicionar áudio",
+    "actionTakeVideo": "Gravar vídeo",
+    "chartSmoothingLabel": "Suavização"
 }
