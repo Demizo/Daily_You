@@ -123,12 +123,14 @@ class WritingSummary {
   final int wordCount;
   final int daysWritten;
   final double averageWordsPerLog;
+  final double averageWordsPerDay;
   final ({int wordCount, DateTime date})? longestLog;
   final List<int> logsByWeekday;
   final List<int> busiestWeekdayIndexes;
   final List<double> wordSeries;
   final List<double> logSeries;
   final List<double?> wordsPerLogSeries;
+  final List<({DateTime date, double value})> dailyWordCounts;
   final Set<DateTime> writtenDays;
 
   const WritingSummary({
@@ -137,12 +139,14 @@ class WritingSummary {
     required this.wordCount,
     required this.daysWritten,
     required this.averageWordsPerLog,
+    required this.averageWordsPerDay,
     required this.longestLog,
     required this.logsByWeekday,
     required this.busiestWeekdayIndexes,
     required this.wordSeries,
     required this.logSeries,
     required this.wordsPerLogSeries,
+    required this.dailyWordCounts,
     required this.writtenDays,
   });
 }
@@ -366,6 +370,20 @@ WritingSummary writingSummary(
     }
   }
 
+  final wordCountByDay = {for (final day in days) day.date: day.wordCount};
+  final dailyWordCounts = <({DateTime date, double value})>[];
+  for (var offset = 0; offset < window.dayCount; offset++) {
+    final date = DateTime(
+      window.start.year,
+      window.start.month,
+      window.start.day + offset,
+    );
+    dailyWordCounts.add((
+      date: date,
+      value: (wordCountByDay[date] ?? 0).toDouble(),
+    ));
+  }
+
   final wordSeries = _bucketSums(
     days,
     window,
@@ -385,6 +403,7 @@ WritingSummary writingSummary(
     wordCount: wordCount,
     daysWritten: days.length,
     averageWordsPerLog: logCount == 0 ? 0 : wordCount / logCount,
+    averageWordsPerDay: days.isEmpty ? 0 : wordCount / days.length,
     longestLog: longestDay == null
         ? null
         : (wordCount: longestDay.longestLogWordCount, date: longestDay.date),
@@ -407,6 +426,7 @@ WritingSummary writingSummary(
             ? null
             : wordSeries[index] / sparklineLogCounts[index],
     ],
+    dailyWordCounts: dailyWordCounts,
     writtenDays: {for (final entry in entries) _calendarDayOf(entry)},
   );
 }

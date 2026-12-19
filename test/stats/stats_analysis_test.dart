@@ -214,6 +214,47 @@ void main() {
       expect(summary.wordCount, 60);
       expect(summary.daysWritten, 2);
       expect(summary.averageWordsPerLog, 20);
+      expect(summary.averageWordsPerDay, 30);
+    });
+
+    test('sums the words of every log on a day for words per day', () {
+      final summary = writingSummary(
+        [
+          entryAt(DateTime(2026, 10, 27, 20), text: words(100)),
+          entryAt(DateTime(2026, 10, 27, 12), text: words(200)),
+          entryAt(DateTime(2026, 10, 27, 8), text: words(300)),
+          entryAt(DateTime(2026, 10, 26, 8), text: words(200)),
+        ],
+        StatsRange.month,
+        now: now,
+      );
+
+      expect(summary.daysWritten, 2);
+      expect(summary.averageWordsPerLog, 200);
+      expect(summary.averageWordsPerDay, 400);
+    });
+
+    test('lists the summed words for every day in the window', () {
+      final summary = writingSummary(
+        [
+          entryAt(DateTime(2026, 10, 27, 20), text: words(100)),
+          entryAt(DateTime(2026, 10, 27, 8), text: words(200)),
+          entryAt(DateTime(2026, 10, 25, 8), text: words(50)),
+        ],
+        StatsRange.month,
+        now: now,
+      );
+
+      expect(summary.dailyWordCounts.length, summary.window.dayCount);
+      expect(summary.dailyWordCounts.first.date, summary.window.start);
+      expect(summary.dailyWordCounts.last.date, DateTime(2026, 10, 28));
+      expect(
+        {
+          for (final point in summary.dailyWordCounts)
+            if (point.value > 0) point.date: point.value,
+        },
+        {DateTime(2026, 10, 27): 300, DateTime(2026, 10, 25): 50},
+      );
     });
 
     test('counts a day once when it holds several logs', () {
@@ -254,12 +295,17 @@ void main() {
       expect(summary.wordCount, 0);
       expect(summary.daysWritten, 0);
       expect(summary.averageWordsPerLog, 0);
+      expect(summary.averageWordsPerDay, 0);
       expect(summary.longestLog, isNull);
       expect(summary.busiestWeekdayIndexes, isEmpty);
       expect(summary.writtenDays, isEmpty);
       expect(summary.wordSeries, everyElement(0));
       expect(summary.logSeries, everyElement(0));
       expect(summary.wordsPerLogSeries, everyElement(isNull));
+      expect(
+        summary.dailyWordCounts.map((point) => point.value),
+        everyElement(0),
+      );
     });
 
     test('collects every day with a log', () {
