@@ -33,5 +33,37 @@
     "date": "2026-01-02",
     "scores": [4],
     "notes": "Duplicate day"
+  },
+  {
+    "type": "MOOD",
+    "date": "2026-1-7",
+    "scores": [4],
+    "notes": "Uppercase type",
+    "tags": [
+      {
+        "type": "Emotions",
+        "entries": ["Calm", "Stressed"]
+      },
+      {
+        "type": "Custom Category",
+        "entries": ["Custom Tag"]
+      },
+      {
+        "type": "Emotions",
+        "entries": []
+      }
+    ]
+  },
+  {
+    "type": "MOOD",
+    "date": "2026-01-08",
+    "scores": [2],
+    "notes": "",
+    "tags": [
+      {
+        "type": "Emotions",
+        "entries": ["Calm"]
+      }
+    ]
   }
 ]

@@ -32,6 +32,8 @@ void main() {
           Mood.neutral,
           Mood.unpleasant,
           Mood.pleasant,
+          Mood.pleasant,
+          Mood.unpleasant,
         ]));
   });
 
@@ -53,7 +55,29 @@ void main() {
           '',
           'Scores are averaged and rounded down',
           '',
-          'Duplicate day'
+          'Duplicate day',
+          'Uppercase type',
+          ''
         ]));
+  });
+
+  test('reads tags grouped under their categories', () {
+    expect(bundle.categories.map((category) => category.name),
+        equals(['Emotions', 'Custom Category']));
+    expect(
+        bundle.tagDefinitions
+            .map((definition) => (definition.name, definition.categoryName)),
+        equals([
+          ('Calm', 'Emotions'),
+          ('Stressed', 'Emotions'),
+          ('Custom Tag', 'Custom Category'),
+        ]));
+    expect(
+        bundle.entries
+            .where((imported) => imported.entry.text == 'Uppercase type')
+            .single
+            .tags
+            .map((tag) => tag.name),
+        equals(['Calm', 'Stressed', 'Custom Tag']));
   });
 }

@@ -1,6 +1,47 @@
 {
-  "categories": [],
-  "tagDefinitions": [],
+  "categories": [
+    {
+      "name": "Emotions",
+      "color": null,
+      "icon": null,
+      "iconType": "character"
+    },
+    {
+      "name": "Custom Category",
+      "color": null,
+      "icon": null,
+      "iconType": "character"
+    }
+  ],
+  "tagDefinitions": [
+    {
+      "name": "Calm",
+      "type": "label",
+      "categoryName": "Emotions",
+      "color": null,
+      "icon": null,
+      "iconType": "character",
+      "timeCreate": null
+    },
+    {
+      "name": "Stressed",
+      "type": "label",
+      "categoryName": "Emotions",
+      "color": null,
+      "icon": null,
+      "iconType": "character",
+      "timeCreate": null
+    },
+    {
+      "name": "Custom Tag",
+      "type": "label",
+      "categoryName": "Custom Category",
+      "color": null,
+      "icon": null,
+      "iconType": "character",
+      "timeCreate": null
+    }
+  ],
   "entries": [
     {
       "text": "Worst day",
@@ -40,6 +81,44 @@
       "timeCreate": "2026-01-02T00:00:00.000",
       "timeModified": "2026-01-02T00:00:00.000",
       "tags": [],
+      "attachments": []
+    },
+    {
+      "text": "Uppercase type",
+      "mood": 4,
+      "timeCreate": "2026-01-07T00:00:00.000",
+      "timeModified": "2026-01-07T00:00:00.000",
+      "tags": [
+        {
+          "name": "Calm",
+          "type": "label",
+          "value": null
+        },
+        {
+          "name": "Stressed",
+          "type": "label",
+          "value": null
+        },
+        {
+          "name": "Custom Tag",
+          "type": "label",
+          "value": null
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "text": "",
+      "mood": 2,
+      "timeCreate": "2026-01-08T00:00:00.000",
+      "timeModified": "2026-01-08T00:00:00.000",
+      "tags": [
+        {
+          "name": "Calm",
+          "type": "label",
+          "value": null
+        }
+      ],
       "attachments": []
     }
   ]
