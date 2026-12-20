@@ -1399,6 +1399,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get storagePermissionDenied => '选择文件夹需要存储权限。';
+
+  @override
+  String get statsYearInPixelsTitle => 'Year in Pixels';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

@@ -1412,4 +1412,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get storagePermissionDenied =>
       'Choosing a folder needs the storage permission.';
+
+  @override
+  String get statsYearInPixelsTitle => 'Year in Pixels';
 }

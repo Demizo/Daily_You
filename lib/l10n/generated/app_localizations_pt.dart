@@ -1424,6 +1424,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get storagePermissionDenied =>
       'Choosing a folder needs the storage permission.';
+
+  @override
+  String get statsYearInPixelsTitle => 'Year in Pixels';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
