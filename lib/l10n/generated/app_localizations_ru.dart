@@ -310,6 +310,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statsWordsPerLogTitle => 'Слов за запись';
 
   @override
+  String get statsWordsPerDayTitle => 'Words per Day';
+
+  @override
   String get statsLongestLogTitle => 'Самая длинная запись';
 
   @override

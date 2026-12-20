@@ -304,6 +304,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get statsWordsPerLogTitle => 'Ord pr. Log';
 
   @override
+  String get statsWordsPerDayTitle => 'Words per Day';
+
+  @override
   String get statsLongestLogTitle => 'Længste Log';
 
   @override

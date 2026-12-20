@@ -11,15 +11,19 @@ import 'package:daily_you/stats/stats_analysis.dart';
 import 'package:daily_you/stats/stats_range.dart';
 import 'package:daily_you/stats/streaks.dart';
 import 'package:daily_you/time_manager.dart';
+import 'package:daily_you/utils/bucket_combiner.dart';
+import 'package:daily_you/utils/chart_y_range.dart';
 import 'package:daily_you/utils/count_format.dart';
 import 'package:daily_you/widgets/content_width_limit.dart';
 import 'package:daily_you/widgets/day_calendar.dart';
 import 'package:daily_you/widgets/frequency_bars.dart';
+import 'package:daily_you/widgets/inline_stat.dart';
 import 'package:daily_you/widgets/sparkline.dart';
 import 'package:daily_you/widgets/stat_progress_bar.dart';
-import 'package:daily_you/widgets/stat_range_selector.dart';
+import 'package:daily_you/widgets/sliver_stats_range_header.dart';
 import 'package:daily_you/widgets/stat_tile.dart';
 import 'package:daily_you/widgets/streak_hero_card.dart';
+import 'package:daily_you/widgets/value_over_time_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -61,30 +65,51 @@ class _WritingPageState extends State<WritingPage> {
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        scrolledUnderElevation: 0,
         title: Text(l10n.statsWritingTitle),
       ),
-      body: SingleChildScrollView(
-        child: ContentWidthLimit(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 0, 8, 32),
-            child: Column(children: [
-              StreakHeroCard(
-                currentStreak: streaks.current,
-                longestStreak: streaks.longest,
-                recentDaysWritten: recentDaysWritten(entries, now: today),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: StatsRangeSelector(
-                  statsRange: statsRange,
-                  onSelectionChanged: ConfigProvider.instance.setStatsRange,
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: ContentWidthLimit(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: StreakHeroCard(
+                  currentStreak: streaks.current,
+                  longestStreak: streaks.longest,
+                  recentDaysWritten: recentDaysWritten(entries, now: today),
                 ),
               ),
-              _DaysWrittenCard(summary: summary),
-              _WritingTiles(summary: summary),
-            ]),
+            ),
           ),
-        ),
+          SliverStatsRangeHeader(statsRange: statsRange),
+          SliverToBoxAdapter(
+            child: ContentWidthLimit(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 32),
+                child: Column(children: [
+                  _DaysWrittenCard(summary: summary),
+                  _WritingTiles(summary: summary),
+                  ValueOverTimeChart(
+                    dataPoints: summary.dailyWordCounts,
+                    hasData: hasEnoughChartData(summary.daysWritten),
+                    yRange: const DynamicYRange(),
+                    combine: combineBySum,
+                    title: l10n.chartOverTimeTitle(l10n.statsWordsLabel(2)),
+                    footer: InlineStat(
+                      label: l10n.statsWordsPerDayTitle,
+                      value: formatCount(
+                        summary.averageWordsPerDay.round(),
+                        l10n.localeName,
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

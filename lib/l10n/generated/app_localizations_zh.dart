@@ -304,6 +304,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsWordsPerLogTitle => '日迹平均字数';
 
   @override
+  String get statsWordsPerDayTitle => 'Words per Day';
+
+  @override
   String get statsLongestLogTitle => '最长日迹';
 
   @override

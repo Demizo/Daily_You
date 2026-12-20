@@ -305,6 +305,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get statsWordsPerLogTitle => 'Ord per anteckning';
 
   @override
+  String get statsWordsPerDayTitle => 'Words per Day';
+
+  @override
   String get statsLongestLogTitle => 'Längsta anteckningen';
 
   @override

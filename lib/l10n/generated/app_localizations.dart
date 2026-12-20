@@ -524,6 +524,12 @@ abstract class AppLocalizations {
   /// **'Words per Log'**
   String get statsWordsPerLogTitle;
 
+  /// Label for the average number of words written per day, summed across all logs on that day
+  ///
+  /// In en, this message translates to:
+  /// **'Words per Day'**
+  String get statsWordsPerDayTitle;
+
   /// Title of the tile showing the log with the most words
   ///
   /// In en, this message translates to:
