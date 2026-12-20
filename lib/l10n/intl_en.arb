@@ -133,6 +133,10 @@
   "@statsWordsPerLogTitle": {
     "description": "Label for the average number of words in a log"
   },
+  "statsWordsPerDayTitle": "Words per Day",
+  "@statsWordsPerDayTitle": {
+    "description": "Label for the average number of words written per day, summed across all logs on that day"
+  },
   "statsLongestLogTitle": "Longest Log",
   "@statsLongestLogTitle": {
     "description": "Title of the tile showing the log with the most words"
