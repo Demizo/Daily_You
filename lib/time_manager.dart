@@ -247,6 +247,14 @@ class TimeManager {
       _formatMonthName(date, currentLocale(context),
           isJalali: isJalaliCalendar(context));
 
+  static String formatShortMonthName(DateTime date, BuildContext context) =>
+      _formatShortMonthName(date, currentLocale(context),
+          isJalali: isJalaliCalendar(context));
+
+  static String formatNarrowMonthName(DateTime date, BuildContext context) =>
+      _formatNarrowMonthName(date, currentLocale(context),
+          isJalali: isJalaliCalendar(context));
+
   static String formatNarrowWeekday(int weekday, BuildContext context) =>
       DateFormat.EEEEE(currentLocale(context))
           .format(DateTime(2024, 1, weekday));
@@ -285,6 +293,23 @@ class TimeManager {
       {bool isJalali = false}) {
     if (!isJalali) return DateFormat.MMM(locale).format(date);
     return jalaliMonthName(Jalali.fromDateTime(date).month, locale);
+  }
+
+  static String _formatShortMonthName(DateTime date, String locale,
+      {bool isJalali = false}) {
+    if (!isJalali) return DateFormat.MMM(locale).format(date);
+    return jalaliMonthName(Jalali.fromDateTime(date).month, locale)
+        .characters
+        .take(3)
+        .toString();
+  }
+
+  static String _formatNarrowMonthName(DateTime date, String locale,
+      {bool isJalali = false}) {
+    if (!isJalali) return DateFormat('MMMMM', locale).format(date);
+    return jalaliMonthName(Jalali.fromDateTime(date).month, locale)
+        .characters
+        .first;
   }
 
   static String _formatYear(DateTime date, String locale,
