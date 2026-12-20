@@ -2425,6 +2425,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choosing a folder needs the storage permission.'**
   String get storagePermissionDenied;
+
+  /// Title of the statistics tile that colors every day of a year by its mood
+  ///
+  /// In en, this message translates to:
+  /// **'Year in Pixels'**
+  String get statsYearInPixelsTitle;
 }
 
 class _AppLocalizationsDelegate

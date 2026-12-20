@@ -1433,4 +1433,7 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get storagePermissionDenied =>
       'För att välja en mapp krävs behörighet till lagringsutrymmet.';
+
+  @override
+  String get statsYearInPixelsTitle => 'Year in Pixels';
 }

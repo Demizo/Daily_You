@@ -905,5 +905,9 @@
   "storagePermissionDenied": "Choosing a folder needs the storage permission.",
   "@storagePermissionDenied": {
     "description": "Shown when choosing a sync folder without the storage permission"
+  },
+  "statsYearInPixelsTitle": "Year in Pixels",
+  "@statsYearInPixelsTitle": {
+    "description": "Title of the statistics tile that colors every day of a year by its mood"
   }
 }
