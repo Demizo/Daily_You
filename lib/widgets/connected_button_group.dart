@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
+import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 import 'package:material_ui/material_ui.dart';
 
@@ -117,6 +118,23 @@ ShapeBorder _computeBorder({
 }
 
 class ConnectedButtonGroup extends StatefulWidget {
+  static double widthOf(BuildContext context, List<String> labels) {
+    final style = Theme.of(context).textTheme.labelLarge;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final textDirection = Directionality.of(context);
+    var width = 0.0;
+    for (final label in labels) {
+      final painter = TextPainter(
+        text: TextSpan(text: label, style: style),
+        textScaler: textScaler,
+        textDirection: textDirection,
+      )..layout();
+      width += math.max(_kMinButtonWidth, painter.width + 2 * _kHPad) + 2;
+      painter.dispose();
+    }
+    return width;
+  }
+
   final List<String> labels;
   final List<IconData>? icons;
   final int selectedIndex;
