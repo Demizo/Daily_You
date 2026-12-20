@@ -4,9 +4,11 @@
 
 import 'package:daily_you/markdown/markdown_blocks.dart';
 import 'package:daily_you/utils/color_utils.dart';
+import 'package:daily_you/utils/match_sequence.dart';
 import 'package:daily_you/utils/search_highlight.dart';
 import 'package:daily_you/utils/text_highlight.dart';
 import 'package:daily_you/widgets/markdown_highlight_syntax.dart';
+import 'package:daily_you/widgets/match_scroll_target.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
@@ -18,6 +20,8 @@ class ScaledMarkdown extends StatelessWidget {
   final double scaleFactor;
   final bool compact;
   final TextHighlight highlight;
+  final MatchFocus? focus;
+  final ValueChanged<int>? onMatchCountChanged;
 
   const ScaledMarkdown({
     super.key,
@@ -26,14 +30,29 @@ class ScaledMarkdown extends StatelessWidget {
     this.scaleFactor = 1,
     this.compact = false,
     this.highlight = TextHighlight.none,
+    this.focus,
+    this.onMatchCountChanged,
   });
 
-  InlineSpan _highlighted(InlineSpan span) {
-    if (highlight.isEmpty) return span;
-    final ranges = highlight.findRanges(
-      span.toPlainText(includeSemanticsLabels: false),
+  Widget _block(InlineSpan span, MatchSequence matches, TextScaler scaler) {
+    final block = matches.take(span.toPlainText(includeSemanticsLabels: false));
+    final focusedIndex = block.focusedIndex;
+    final text = Text.rich(
+      highlightSpan(
+        span,
+        block.ranges,
+        highlightBackgroundColor,
+        focusedIndex: focusedIndex,
+        focusedBackground: focusedHighlightBackgroundColor,
+      ),
+      textScaler: scaler,
     );
-    return highlightSpan(span, ranges, highlightBackgroundColor);
+    if (focusedIndex == null) return text;
+    return MatchScrollTarget(
+      focus: focus!,
+      range: block.ranges[focusedIndex],
+      child: text,
+    );
   }
 
   @override
@@ -65,13 +84,22 @@ class ScaledMarkdown extends StatelessWidget {
       ),
     ]);
 
+    final matches = MatchSequence(highlight, focusIndex: focus?.index);
+    final onMatchCountChanged = this.onMatchCountChanged;
+    if (onMatchCountChanged != null) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => onMatchCountChanged(matches.total),
+      );
+    }
+
     return MarkdownBlocks(
       data: text,
       config: config,
       inlineSyntaxes: [HighlightSyntax()],
       generators: [highlightGenerator(highlightBackgroundColor)],
-      richTextBuilder: (span) =>
-          Text.rich(_highlighted(span), textScaler: customScaler),
+      richTextBuilder: (span) => Builder(
+        builder: (_) => _block(span, matches, customScaler),
+      ),
       linesMargin:
           compact ? EdgeInsets.zero : const EdgeInsets.only(bottom: 8, top: 2),
     );
