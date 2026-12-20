@@ -3,13 +3,13 @@
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/storage/file_store.dart';
 import 'package:daily_you/widgets/permission_denied_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -67,6 +67,19 @@ class PickedDirectory {
 }
 
 class StoragePicker {
+  static const _mediaChannel = MethodChannel('daily_you/media_picker');
+
+  static Future<List<PickedFile>> pickMedia(String mimePattern) async {
+    final picked = await _mediaChannel.invokeListMethod<Map<Object?, Object?>>(
+        'pick', {'mimeType': mimePattern});
+    return [
+      for (final file in picked ?? const <Map<Object?, Object?>>[])
+        PickedFile(file['uri'] as String,
+            displayName: file['name'] as String?,
+            sizeBytes: file['size'] as int?)
+    ];
+  }
+
   static String displayName(String uri) {
     try {
       final lastSegment = Uri.decodeFull(uri).split('/').last;

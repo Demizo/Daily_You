@@ -62,10 +62,13 @@ class EntryAttachmentActions {
       };
 
   static Future<List<PendingAttachment>> pickFromGallery() async {
+    if (Platform.isAndroid) {
+      return _pickMedia(AttachmentType.image, _storeImagePath);
+    }
     final pickedFiles = await ImagePicker().pickMultiImage();
     return _pendingFromPaths([for (final file in pickedFiles) file.path],
         AttachmentType.image, _storeImagePath,
-        keepNames: true, deleteAfterwards: _pickerReturnsCopies);
+        keepNames: true, deleteAfterwards: false);
   }
 
   static Future<List<NewAttachment>> importSharedImages(List<String> paths) =>
@@ -129,10 +132,13 @@ class EntryAttachmentActions {
   }
 
   static Future<List<PendingAttachment>> pickVideosFromGallery() async {
+    if (Platform.isAndroid) {
+      return _pickMedia(AttachmentType.video, _storeVideo);
+    }
     final pickedFiles = await ImagePicker().pickMultiVideo();
     return _pendingFromPaths([for (final file in pickedFiles) file.path],
         AttachmentType.video, _storeVideo,
-        keepNames: true, deleteAfterwards: _pickerReturnsCopies);
+        keepNames: true, deleteAfterwards: false);
   }
 
   static Future<List<PendingAttachment>> pickAudioFile() =>
@@ -166,8 +172,20 @@ class EntryAttachmentActions {
     final picked = await StoragePicker.pickFile(
         mimeTypes: [type.mimePattern], type: fileType);
     if (picked == null) return const [];
+    return [_pendingFromPickedFile(picked, type, store)];
+  }
 
+  static Future<List<PendingAttachment>> _pickMedia(
+      AttachmentType type, _Store store) async {
+    final pickedFiles = await StoragePicker.pickMedia(type.mimePattern);
     return [
+      for (final picked in pickedFiles)
+        _pendingFromPickedFile(picked, type, store)
+    ];
+  }
+
+  static PendingAttachment _pendingFromPickedFile(
+          PickedFile picked, AttachmentType type, _Store store) =>
       PendingAttachment(
         type: type,
         name: picked.name,
@@ -178,9 +196,7 @@ class EntryAttachmentActions {
           return _storeThenDelete(
               temporaryPath, () => store(temporaryPath, picked.name), true);
         },
-      )
-    ];
-  }
+      );
 
   static Future<NewAttachment?> _storeThenDelete(String path,
       Future<NewAttachment?> Function() store, bool deleteAfterwards) async {
