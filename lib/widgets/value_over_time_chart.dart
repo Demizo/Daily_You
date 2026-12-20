@@ -33,6 +33,7 @@ class ValueOverTimeChart extends StatefulWidget {
   final ChartYRange yRange;
   final BucketCombiner combine;
   final String? title;
+  final Widget? footer;
   final LeftTitleBuilder? buildLeftTitle;
   final Color? color;
   final bool anchorAtZero;
@@ -54,6 +55,7 @@ class ValueOverTimeChart extends StatefulWidget {
     required String this.title,
     this.buildLeftTitle,
     this.color,
+    this.footer,
     this.anchorAtZero = false,
   })  : compact = false,
         leftAxisWidth = _fullLeftAxisWidth;
@@ -68,6 +70,7 @@ class ValueOverTimeChart extends StatefulWidget {
     this.buildLeftTitle,
     this.color,
   })  : title = null,
+        footer = null,
         anchorAtZero = false,
         compact = true;
 
@@ -399,6 +402,11 @@ class _ValueOverTimeChartState extends State<ValueOverTimeChart> {
             ),
           ),
           plot,
+          if (widget.footer case final footer?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: footer,
+            ),
         ],
       ),
     );
