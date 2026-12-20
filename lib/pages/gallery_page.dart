@@ -166,6 +166,7 @@ class _GalleryPageState extends State<GalleryPage>
         builder: (context) => EntriesListPage(
               index: index,
               getEntries: () => EntriesProvider.instance.getFilteredEntries(),
+              initialSearch: EntriesProvider.instance.searchText,
             )));
   }
 
