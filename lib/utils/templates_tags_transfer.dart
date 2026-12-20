@@ -167,9 +167,10 @@ class TemplatesTagsTransfer {
     }
   }
 
-  static Future<void> shareBytes(Uint8List bytes, String fileName) async {
+  static Future<void> shareBytes(Uint8List bytes, String fileName,
+      {String mimeType = "application/json"}) async {
     await SharePlus.instance.share(ShareParams(
-      files: [XFile.fromData(bytes, mimeType: "application/json")],
+      files: [XFile.fromData(bytes, mimeType: mimeType)],
       fileNameOverrides: [fileName],
     ));
   }
