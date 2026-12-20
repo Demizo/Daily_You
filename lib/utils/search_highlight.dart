@@ -8,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 InlineSpan highlightSpan(
   InlineSpan span,
   List<TextRange> ranges,
-  Color background,
-) {
+  Color background, {
+  int? focusedIndex,
+  Color? focusedBackground,
+}) {
   if (ranges.isEmpty) return span;
 
   return _SpanHighlighter(
@@ -18,14 +20,29 @@ InlineSpan highlightSpan(
       backgroundColor: background,
       color: contrastingTextColor(background),
     ),
+    focusedIndex: focusedIndex,
+    focusedStyle: focusedBackground == null
+        ? null
+        : TextStyle(
+            backgroundColor: focusedBackground,
+            color: contrastingTextColor(focusedBackground),
+            fontWeight: FontWeight.bold,
+          ),
   ).highlight(span);
 }
 
 class _SpanHighlighter {
-  _SpanHighlighter(this.matches, this.highlightStyle);
+  _SpanHighlighter(
+    this.matches,
+    this.highlightStyle, {
+    this.focusedIndex,
+    this.focusedStyle,
+  });
 
   final List<TextRange> matches;
   final TextStyle highlightStyle;
+  final int? focusedIndex;
+  final TextStyle? focusedStyle;
 
   int _offset = 0;
   int _matchIndex = 0;
@@ -63,15 +80,16 @@ class _SpanHighlighter {
     }
 
     final highlighted = (span.style ?? const TextStyle()).merge(highlightStyle);
+    final focused = highlighted.merge(focusedStyle);
     final segments = <TextSpan>[];
     var position = start;
 
-    void addSegment(int segmentEnd, bool isMatch) {
+    void addSegment(int segmentEnd, TextStyle? style) {
       if (segmentEnd <= position) return;
       segments.add(_copy(
         span,
         text: text.substring(position - start, segmentEnd - start),
-        style: isMatch ? highlighted : null,
+        style: style,
       ));
       position = segmentEnd;
     }
@@ -79,12 +97,13 @@ class _SpanHighlighter {
     var index = _matchIndex;
     while (index < matches.length && matches[index].start < end) {
       final match = matches[index];
-      addSegment(match.start, false);
-      addSegment(match.end < end ? match.end : end, true);
+      addSegment(match.start, null);
+      addSegment(match.end < end ? match.end : end,
+          index == focusedIndex ? focused : highlighted);
       if (match.end > end) break;
       index++;
     }
-    addSegment(end, false);
+    addSegment(end, null);
     _matchIndex = index;
     return segments;
   }

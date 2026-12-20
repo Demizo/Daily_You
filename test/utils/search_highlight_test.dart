@@ -156,6 +156,45 @@ void main() {
       expect(highlightedLeafTexts(result), ['el', 'wo']);
     });
 
+    test('styles the focused range differently and in bold', () {
+      const span = TextSpan(text: 'one two one');
+      const focusedBackground = Colors.orange;
+      final result = highlightSpan(
+        span,
+        const [TextRange(start: 0, end: 3), TextRange(start: 8, end: 11)],
+        background,
+        focusedIndex: 1,
+        focusedBackground: focusedBackground,
+      );
+
+      final pieces = leaves(result);
+      expect(pieces.map((leaf) => leaf.text), ['one', ' two ', 'one']);
+      expect(pieces[0].style?.backgroundColor, background);
+      expect(pieces[0].style?.fontWeight, isNull);
+      expect(pieces[2].style?.backgroundColor, focusedBackground);
+      expect(pieces[2].style?.fontWeight, FontWeight.bold);
+    });
+
+    test('styles every piece of a focused range split across spans', () {
+      const span = TextSpan(children: [
+        TextSpan(text: 'hel'),
+        TextSpan(text: 'lo', style: TextStyle(fontStyle: FontStyle.italic)),
+      ]);
+      const focusedBackground = Colors.orange;
+      final result = highlightSpan(
+        span,
+        const [TextRange(start: 0, end: 5)],
+        background,
+        focusedIndex: 0,
+        focusedBackground: focusedBackground,
+      );
+
+      for (final piece in leaves(result)) {
+        expect(piece.style?.backgroundColor, focusedBackground);
+        expect(piece.style?.fontWeight, FontWeight.bold);
+      }
+    });
+
     test('leaves the plain text unchanged', () {
       const span = TextSpan(text: 'one ', children: [
         TextSpan(text: 'two', style: TextStyle(fontStyle: FontStyle.italic)),
