@@ -13,6 +13,8 @@ import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/mood_scale_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/utils/entry_share.dart';
+import 'package:daily_you/utils/match_sequence.dart';
+import 'package:daily_you/utils/text_highlight.dart';
 import 'package:daily_you/widgets/attachment_tile_background.dart';
 import 'package:daily_you/widgets/content_width_limit.dart';
 import 'package:daily_you/widgets/entry_date_time_labels.dart';
@@ -30,10 +32,18 @@ class EntryViewPage extends StatefulWidget {
     super.key,
     required this.entryId,
     required this.onEntryEdited,
+    required this.searchQuery,
+    required this.searchFocus,
+    required this.onMatchCountChanged,
+    required this.onSearch,
   });
 
   final int entryId;
   final Function(int entryId) onEntryEdited;
+  final String? searchQuery;
+  final MatchFocus? searchFocus;
+  final ValueChanged<int>? onMatchCountChanged;
+  final VoidCallback onSearch;
 
   @override
   State<EntryViewPage> createState() => _EntryViewPageState();
@@ -58,6 +68,10 @@ class _EntryViewPageState extends State<EntryViewPage> {
     return Scaffold(
       appBar: AppBar(
         actions: [
+          IconButton(
+            icon: const Icon(Icons.search_rounded),
+            onPressed: widget.onSearch,
+          ),
           _shareButton(context, entry, attachments),
           _editButton(context, entry, attachments),
         ],
@@ -132,6 +146,10 @@ class _EntryViewPageState extends State<EntryViewPage> {
                                 left: 8, top: 4, bottom: 4, right: 8),
                             child: ScaledMarkdown(
                               data: entry.text,
+                              highlight: TextHighlight(
+                                  query: widget.searchQuery ?? ''),
+                              focus: widget.searchFocus,
+                              onMatchCountChanged: widget.onMatchCountChanged,
                             ))),
                   Padding(
                     padding: const EdgeInsets.only(
