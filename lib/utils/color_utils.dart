@@ -8,3 +8,5 @@ Color contrastingTextColor(Color background) =>
     background.computeLuminance() > 0.5 ? Colors.black : Colors.white;
 
 final Color highlightBackgroundColor = Colors.yellow.shade700;
+
+final Color focusedHighlightBackgroundColor = Colors.orange.shade800;
