@@ -98,6 +98,7 @@ class _EditTagState extends State<EditTag> {
         icon: _icon,
         iconType: _iconType,
         categoryId: _categoryId,
+        sortOrder: widget.tag!.sortOrder,
         timeCreate: widget.tag!.timeCreate,
         timeModified: now,
       ));
