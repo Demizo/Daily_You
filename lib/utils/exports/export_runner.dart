@@ -10,7 +10,7 @@ import 'package:daily_you/models/entry.dart';
 import 'package:daily_you/storage/local_file_store.dart';
 import 'package:daily_you/storage/storage_picker.dart';
 import 'package:daily_you/time_manager.dart';
-import 'package:daily_you/utils/exports/export_attachment_picker.dart';
+import 'package:daily_you/utils/exports/export_inclusion_picker.dart';
 import 'package:daily_you/utils/exports/export_registry.dart';
 import 'package:daily_you/utils/exports/export_snapshot.dart';
 import 'package:daily_you/utils/operation_outcome.dart';
@@ -21,7 +21,7 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
-typedef ExportAttachmentTypePicker = Future<Set<AttachmentType>?> Function(
+typedef ExportInclusionPicker = Future<Set<AttachmentType>?> Function(
     BuildContext context);
 
 typedef ExportDirectoryPicker = Future<PickedDirectory?> Function();
@@ -38,13 +38,13 @@ Future<OperationOutcome> runExport(
   required ExportFormatOption option,
   List<Entry>? entries,
   ExportDestination destination = ExportDestination.folder,
-  ExportAttachmentTypePicker pickAttachmentTypes = pickExportAttachmentTypes,
+  ExportInclusionPicker pickInclusion = pickExportInclusion,
   ExportDirectoryPicker pickDirectory = StoragePicker.pickDirectory,
 }) async {
   final localizations = AppLocalizations.of(context)!;
   final locale = TimeManager.currentLocale(context);
 
-  final includedTypes = await pickAttachmentTypes(context);
+  final includedTypes = await pickInclusion(context);
   if (includedTypes == null) return const OperationOutcome.cancelled();
 
   updateStatus("(1/2) 0%");
