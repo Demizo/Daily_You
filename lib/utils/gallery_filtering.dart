@@ -78,9 +78,7 @@ bool Function(Entry) _tagMatcher(
 
 bool Function(Entry) _dateMatcher(GalleryFilter filter, DateTime today) {
   final range = dayRangeOf(filter.date, today)!;
-  return (entry) =>
-      !entry.timeCreate.isBefore(range.start) &&
-      entry.timeCreate.isBefore(range.endExclusive);
+  return (entry) => range.contains(entry.timeCreate);
 }
 
 bool Function(Entry) _attachmentMatcher(

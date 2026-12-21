@@ -10,6 +10,11 @@ import 'package:shamsi_date/shamsi_date.dart';
 
 typedef DayRange = ({DateTime start, DateTime endExclusive});
 
+extension DayRangeContains on DayRange {
+  bool contains(DateTime time) =>
+      !time.isBefore(start) && time.isBefore(endExclusive);
+}
+
 DateTime _dayOf(DateTime date) => DateTime(date.year, date.month, date.day);
 
 DateTime _nextDayOf(DateTime date) =>
