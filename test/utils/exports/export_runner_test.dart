@@ -6,7 +6,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:daily_you/models/attachment.dart';
+import 'package:daily_you/models/entry.dart';
+import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/storage/storage_picker.dart';
+import 'package:daily_you/utils/exports/export_inclusion_picker.dart';
 import 'package:daily_you/utils/exports/export_registry.dart';
 import 'package:daily_you/utils/exports/export_runner.dart';
 import 'package:daily_you/utils/operation_outcome.dart';
@@ -26,6 +29,15 @@ void main() {
 
   final allTypes = {...AttachmentType.values};
 
+  ExportInclusionPicker including({
+    Set<AttachmentType>? attachmentTypes,
+    List<Entry>? entries,
+  }) =>
+      (_, {required offerDateRange}) async => (
+            attachmentTypes: attachmentTypes ?? allTypes,
+            entries: entries,
+          );
+
   Future<OperationOutcome> run(
     BuildContext context,
     ExportFormatOption option, {
@@ -33,7 +45,7 @@ void main() {
   }) =>
       runExport(context, (_) {},
           option: option,
-          pickInclusion: (_) async => includedTypes ?? allTypes,
+          pickInclusion: including(attachmentTypes: includedTypes),
           pickDirectory: () async =>
               PickedDirectory(harness.destinationDirectory.path));
 
@@ -198,7 +210,7 @@ void main() {
     await tester.runAsync(() async {
       final outcome = await runExport(context, (_) {},
           option: ExportRegistry.instance.optionFor(ExportFormat.markdown),
-          pickInclusion: (_) async => allTypes,
+          pickInclusion: including(),
           pickDirectory: () => throw Exception('picker failed'));
 
       expect(outcome.failed, isTrue);
@@ -213,15 +225,64 @@ void main() {
 
     await tester.runAsync(() async {
       final noChoice = await runExport(context, (_) {},
-          option: option, pickInclusion: (_) async => null);
+          option: option,
+          pickInclusion: (_, {required offerDateRange}) async => null);
       final noFolder = await runExport(context, (_) {},
           option: option,
-          pickInclusion: (_) async => allTypes,
+          pickInclusion: including(),
           pickDirectory: () async => null);
 
       expect(noChoice.status, OperationStatus.cancelled);
       expect(noFolder.status, OperationStatus.cancelled);
       expect(harness.temporaryDirectory.listSync(), isEmpty);
+    });
+  });
+
+  testWidgets('offers a date range only when no logs were chosen beforehand',
+      (tester) async {
+    final context = await harness.pumpContext(tester);
+    final option = ExportRegistry.instance.optionFor(ExportFormat.markdown);
+    final offered = <bool>[];
+    Future<ExportInclusion?> decline(BuildContext context,
+        {required bool offerDateRange}) async {
+      offered.add(offerDateRange);
+      return null;
+    }
+
+    await tester.runAsync(() async {
+      final entry = await harness.addEntry(DateTime(2026, 3, 4));
+
+      await runExport(context, (_) {}, option: option, pickInclusion: decline);
+      await runExport(context, (_) {},
+          option: option, entries: [entry], pickInclusion: decline);
+
+      expect(offered, [true, false]);
+    });
+  });
+
+  testWidgets('exports only the logs chosen for inclusion and their tags',
+      (tester) async {
+    final context = await harness.pumpContext(tester);
+
+    await tester.runAsync(() async {
+      final walk = await harness.addTag('Walk', TagType.label);
+      final swim = await harness.addTag('Swim', TagType.label);
+      final chosen = await harness.addEntry(DateTime(2026, 3, 4),
+          text: 'chosen', tags: [SeededTag(walk)]);
+      await harness.addEntry(DateTime(2026, 5, 4),
+          text: 'left out', tags: [SeededTag(swim)]);
+
+      await runExport(context, (_) {},
+          option: ExportRegistry.instance.optionFor(ExportFormat.json),
+          pickInclusion: including(attachmentTypes: {}, entries: [chosen]),
+          pickDirectory: () async =>
+              PickedDirectory(harness.destinationDirectory.path));
+
+      final exported = harness.destinationDirectory.listSync().single as File;
+      final document = jsonDecode(exported.readAsStringSync()) as Map;
+      expect(
+          [for (final entry in document['entries']) entry['text']], ['chosen']);
+      expect([for (final tag in document['tags']) tag['name']], ['Walk']);
     });
   });
 
