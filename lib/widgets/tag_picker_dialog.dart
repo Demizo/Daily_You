@@ -76,7 +76,8 @@ class _TagPickerDialogState extends State<TagPickerDialog> {
     _noTagsOnly = widget.initialNoTagsOnly;
     _sortMode = ConfigProvider.instance.get(Settings.tagPickerSortMode);
     _searchController.addListener(() {
-      setState(() => _searchText = _searchController.text.toLowerCase());
+      setState(() =>
+          _searchText = sanitizeTagName(_searchController.text).toLowerCase());
     });
   }
 
