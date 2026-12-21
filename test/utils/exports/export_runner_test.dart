@@ -33,7 +33,7 @@ void main() {
   }) =>
       runExport(context, (_) {},
           option: option,
-          pickAttachmentTypes: (_) async => includedTypes ?? allTypes,
+          pickInclusion: (_) async => includedTypes ?? allTypes,
           pickDirectory: () async =>
               PickedDirectory(harness.destinationDirectory.path));
 
@@ -198,7 +198,7 @@ void main() {
     await tester.runAsync(() async {
       final outcome = await runExport(context, (_) {},
           option: ExportRegistry.instance.optionFor(ExportFormat.markdown),
-          pickAttachmentTypes: (_) async => allTypes,
+          pickInclusion: (_) async => allTypes,
           pickDirectory: () => throw Exception('picker failed'));
 
       expect(outcome.failed, isTrue);
@@ -213,10 +213,10 @@ void main() {
 
     await tester.runAsync(() async {
       final noChoice = await runExport(context, (_) {},
-          option: option, pickAttachmentTypes: (_) async => null);
+          option: option, pickInclusion: (_) async => null);
       final noFolder = await runExport(context, (_) {},
           option: option,
-          pickAttachmentTypes: (_) async => allTypes,
+          pickInclusion: (_) async => allTypes,
           pickDirectory: () async => null);
 
       expect(noChoice.status, OperationStatus.cancelled);

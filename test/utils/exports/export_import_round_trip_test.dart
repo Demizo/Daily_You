@@ -141,7 +141,7 @@ void main() {
 
       final exportOutcome = await runExport(context, (_) {},
           option: ExportRegistry.instance.optionFor(ExportFormat.json),
-          pickAttachmentTypes: (_) async => {...AttachmentType.values},
+          pickInclusion: (_) async => {...AttachmentType.values},
           pickDirectory: () async =>
               PickedDirectory(harness.destinationDirectory.path));
       final archive = harness.destinationDirectory.listSync().single.path;

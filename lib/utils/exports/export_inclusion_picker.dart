@@ -8,7 +8,7 @@ import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/attachment_type_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<Set<AttachmentType>?> pickExportAttachmentTypes(BuildContext context) {
+Future<Set<AttachmentType>?> pickExportInclusion(BuildContext context) {
   final included = {...AttachmentType.values};
   return showAppDialog<Set<AttachmentType>>(
     context: context,
