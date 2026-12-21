@@ -7,10 +7,9 @@ import 'package:daily_you/models/gallery_filter.dart';
 import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/utils/gallery_date_range.dart';
-import 'package:daily_you/utils/wall_clock.dart';
-import 'package:daily_you/widgets/date_range_dialog.dart';
 import 'package:daily_you/widgets/date_selection_label.dart';
 import 'package:daily_you/widgets/gallery_filter_dialog.dart';
+import 'package:daily_you/widgets/log_date_range_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -40,28 +39,13 @@ class DateFilterDialog extends StatelessWidget {
     BuildContext context,
     EntriesProvider provider,
   ) async {
-    final today = WallClock.now();
-    final selection = provider.filter.date;
-    final dates = [
-      for (final entry in provider.entries) entry.timeCreate,
-      if (selection is CustomRangeSelection) ...[
-        selection.start,
-        selection.end
-      ],
-    ];
-    final picked = await showDateRangeDialog(
+    final picked = await showLogDateRangeDialog(
       context,
-      initialRange: selection is CustomRangeSelection
-          ? DateTimeRange(start: selection.start, end: selection.end)
-          : null,
-      firstDate:
-          dates.isEmpty ? today : dates.reduce((a, b) => a.isBefore(b) ? a : b),
-      lastDate: dates.fold(today, (a, b) => a.isAfter(b) ? a : b),
+      entries: provider.entries,
+      initialSelection: provider.filter.date,
     );
     if (picked == null) return;
-    provider.filter = provider.filter.copyWith(
-      date: CustomRangeSelection(picked.start, picked.end),
-    );
+    provider.filter = provider.filter.copyWith(date: picked);
   }
 
   @override
