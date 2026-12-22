@@ -564,5 +564,13 @@
     "storagePermissionDenied": "För att välja en mapp krävs behörighet till lagringsutrymmet.",
     "@storagePermissionDenied": {
         "description": "Shown when choosing a sync folder without the storage permission"
+    },
+    "statsWordsPerDayTitle": "Ord per dag",
+    "@statsWordsPerDayTitle": {
+        "description": "Label for the average number of words written per day, summed across all logs on that day"
+    },
+    "statsYearInPixelsTitle": "År i pixlar",
+    "@statsYearInPixelsTitle": {
+        "description": "Title of the statistics tile that colors every day of a year by its mood"
     }
 }
