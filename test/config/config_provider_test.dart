@@ -69,12 +69,12 @@ void main() {
   });
 
   test('a setting round-trips with its declared type', () async {
-    await configProvider.set(Settings.theme, 'amoled');
+    await configProvider.set(Settings.theme, 'light');
     await configProvider.set(Settings.accentColor, 0xff112233);
     await configProvider.set(Settings.showFlashbacks, false);
     await configProvider.set(Settings.calendarTagOverlay, 7);
 
-    expect(configProvider.get(Settings.theme), 'amoled');
+    expect(configProvider.get(Settings.theme), 'light');
     expect(configProvider.get(Settings.accentColor), 0xff112233);
     expect(configProvider.get(Settings.showFlashbacks), isFalse);
     expect(configProvider.get(Settings.calendarTagOverlay), 7);
@@ -310,11 +310,11 @@ void main() {
     test('does not touch other settings', () async {
       await upgradeFrom({
         ...logAndImageFolders(),
-        'theme': 'amoled',
+        'theme': 'light',
         'accentColor': 0xff112233,
       });
 
-      expect(configProvider.get(Settings.theme), 'amoled');
+      expect(configProvider.get(Settings.theme), 'light');
       expect(configProvider.get(Settings.accentColor), 0xff112233);
     });
 
@@ -365,13 +365,23 @@ void main() {
       test('drops the retired stats subject and keeps the other settings',
           () async {
         await configFile.writeAsString(
-            json.encode({'statsSubject': 'label:3', 'theme': 'amoled'}));
+            json.encode({'statsSubject': 'label:3', 'theme': 'light'}));
 
         final stored = await storedConfigAfterStartup();
 
         expect(stored.keys, isNot(contains('statsSubject')));
-        expect(stored['theme'], 'amoled');
-        expect(configProvider.get(Settings.theme), 'amoled');
+        expect(stored['theme'], 'light');
+        expect(configProvider.get(Settings.theme), 'light');
+      });
+
+      test('splits the AMOLED theme into dark with pure black', () async {
+        await configFile.writeAsString(json.encode({'theme': 'amoled'}));
+
+        final stored = await storedConfigAfterStartup();
+
+        expect(stored['theme'], 'dark');
+        expect(stored['pureBlack'], isTrue);
+        expect(configProvider.get(Settings.pureBlack), isTrue);
       });
 
       test('a second launch changes nothing', () async {

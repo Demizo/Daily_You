@@ -752,6 +752,12 @@ abstract class AppLocalizations {
   /// **'AMOLED'**
   String get themeAmoled;
 
+  /// Appearance setting toggle that makes the background pure black whenever the dark theme is shown
+  ///
+  /// In en, this message translates to:
+  /// **'Pure black dark mode'**
+  String get settingsPureBlack;
+
   /// No description provided for @settingsFirstDayOfWeek.
   ///
   /// In en, this message translates to:

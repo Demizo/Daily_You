@@ -443,6 +443,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get themeAmoled => 'امولد';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'روز اول هفته';
 
   @override

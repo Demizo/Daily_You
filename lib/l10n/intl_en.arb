@@ -242,6 +242,10 @@
   "@themeDark": {},
   "themeAmoled": "AMOLED",
   "@themeAmoled": {},
+  "settingsPureBlack": "Pure black dark mode",
+  "@settingsPureBlack": {
+    "description": "Appearance setting toggle that makes the background pure black whenever the dark theme is shown"
+  },
   "settingsFirstDayOfWeek": "First Day Of Week",
   "@settingsFirstDayOfWeek": {},
   "settingsCalendarSystem": "Calendar System",

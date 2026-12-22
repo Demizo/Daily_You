@@ -448,6 +448,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get themeAmoled => 'AMOLED';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'Erster Tag der Woche';
 
   @override

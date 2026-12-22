@@ -453,6 +453,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeAmoled => 'أموليد';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'أول يوم في الأسبوع';
 
   @override
