@@ -24,7 +24,7 @@ class ThemeModeProvider with ChangeNotifier {
 
   static ThemeMode modeFor(String theme) => switch (theme) {
         'light' => ThemeMode.light,
-        'dark' || 'amoled' => ThemeMode.dark,
+        'dark' => ThemeMode.dark,
         _ => ThemeMode.system,
       };
 

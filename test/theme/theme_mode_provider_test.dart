@@ -17,7 +17,6 @@ void main() {
     expect(ThemeModeProvider.modeFor('system'), ThemeMode.system);
     expect(ThemeModeProvider.modeFor('light'), ThemeMode.light);
     expect(ThemeModeProvider.modeFor('dark'), ThemeMode.dark);
-    expect(ThemeModeProvider.modeFor('amoled'), ThemeMode.dark);
   });
 
   test('setTheme switches the mode and stores the theme', () async {

@@ -448,6 +448,9 @@ class AppLocalizationsOc extends AppLocalizations {
   String get themeAmoled => 'AMOLED';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'Primièr jorn de la setmana';
 
   @override

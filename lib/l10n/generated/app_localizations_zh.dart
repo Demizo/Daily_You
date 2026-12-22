@@ -444,6 +444,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeAmoled => '纯黑主题';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => '一周开始日';
 
   @override

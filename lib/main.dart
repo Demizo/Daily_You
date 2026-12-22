@@ -469,8 +469,7 @@ class _MainAppState extends State<MainApp> {
             brightness: Brightness.dark));
       }
 
-      // amoled override
-      if (ConfigProvider.instance.get(Settings.theme) == 'amoled') {
+      if (ConfigProvider.instance.get(Settings.pureBlack)) {
         darkTheme = _buildTheme(
             ColorScheme.fromSeed(
               seedColor: themeModeProvider.accentColor,

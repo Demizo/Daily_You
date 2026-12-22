@@ -453,6 +453,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get themeAmoled => 'Я бачу вас цікавить пітьма (OLED)';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'Перший день тижня';
 
   @override
