@@ -5,7 +5,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-final RegExp bannedTagNameCharacters = RegExp(r'''[\\/"'`#\[\]{},:]''');
+final RegExp bannedTagNameCharacters = RegExp(r'''[\\/"`#\[\]{},:]''');
 
 String sanitizeTagName(String input) {
   final withoutBannedCharacters = input.replaceAll(bannedTagNameCharacters, '');

@@ -99,6 +99,8 @@ void main() {
     final work = await harness.addTag('Work', TagType.label,
         categoryId: life.id, color: 0xFF112233);
     final gym = await harness.addTag('Gym', TagType.label);
+    final cooking =
+        await harness.addTag("Mom's cooking", TagType.label, sortOrder: 2);
     final water =
         await harness.addTag('Water', TagType.tracker, categoryId: health.id);
     final sleep = await harness.addTag('Sleep', TagType.tracker, sortOrder: 1);
@@ -121,7 +123,8 @@ void main() {
     await harness.addEntry(DateTime(2026, 3, 4, 20, 15),
         text: 'second entry of the day',
         tags: [
-          SeededTag(gym)
+          SeededTag(gym),
+          SeededTag(cooking),
         ],
         attachments: [
           const SeededAttachment(AttachmentType.image, 'b.png', [7, 8]),

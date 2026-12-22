@@ -167,6 +167,21 @@ void main() {
       expect(frontMatter['trackers'], {'Water': 3, 'Sleep': 7.5});
     });
 
+    test('keeps apostrophes in tag names', () async {
+      await write(snapshotOf([
+        exportEntry(DateTime(2026, 3, 4), tags: const [
+          ExportEntryTag(name: "Mom's cooking", tagType: TagType.label),
+          ExportEntryTag(
+              name: "Dad's miles", tagType: TagType.tracker, value: 2),
+        ]),
+      ]));
+
+      final frontMatter = await frontMatterOf('log_2026-03-04.md');
+
+      expect(frontMatter['tags'], ["Mom's cooking"]);
+      expect(frontMatter['trackers'], {"Dad's miles": 2});
+    });
+
     test('survives a mood label with a colon, quotes and a line break',
         () async {
       const label = 'He said: "fine"\nthen # left';

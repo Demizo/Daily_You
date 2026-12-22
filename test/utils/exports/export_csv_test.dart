@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:csv/csv.dart';
 import 'package:daily_you/models/attachment.dart';
+import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/storage/in_memory_file_store.dart';
 import 'package:daily_you/utils/exports/export_csv.dart';
 import 'package:daily_you/utils/exports/export_snapshot.dart';
@@ -113,6 +114,25 @@ void main() {
 
     expect(rows[0]['tags'], 'Work, Gym');
     expect(rows[1]['tags'], '');
+  });
+
+  test('keeps apostrophes in label and tracker names', () async {
+    final rows = await rowsOf(snapshotOf(
+      [
+        exportEntry(DateTime(2026, 3, 4), tags: const [
+          ExportEntryTag(name: "Mom's cooking", tagType: TagType.label),
+          ExportEntryTag(name: "Sam O'Brien", tagType: TagType.label),
+          ExportEntryTag(
+              name: "Dad's miles", tagType: TagType.tracker, value: 2),
+        ]),
+      ],
+      tagDefinitions: const [
+        ExportTagDefinition(name: "Dad's miles", tagType: TagType.tracker),
+      ],
+    ));
+
+    expect(rows.single['tags'], "Mom's cooking, Sam O'Brien");
+    expect(rows.single["tracker:Dad's miles"], '2');
   });
 
   test('puts each tracker value in its own numeric column', () async {
