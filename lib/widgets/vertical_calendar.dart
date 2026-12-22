@@ -24,6 +24,7 @@ import 'package:daily_you/widgets/entry_day_cell.dart';
 import 'package:daily_you/widgets/hide_semantics_while_dragging.dart';
 import 'package:daily_you/widgets/snapshot_while_scrolling.dart';
 import 'package:daily_you/widgets/year_month_picker.dart';
+import 'package:daily_you/utils/surface_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -480,7 +481,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
           child: Card(
             elevation: 1,
             margin: EdgeInsets.all(0),
-            color: Theme.of(context).colorScheme.primaryContainer,
+            color: SurfaceColors.of(context).toolbar,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(80))),
             child: Row(
@@ -574,8 +575,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
                     style: IconButton.styleFrom(
                         elevation: 1,
                         shadowColor: theme.shadowColor,
-                        backgroundColor:
-                            Theme.of(context).colorScheme.primaryContainer),
+                        backgroundColor: SurfaceColors.of(context).toolbar),
                   )
                 : const SizedBox.shrink(key: ValueKey('noBtn')),
           ),

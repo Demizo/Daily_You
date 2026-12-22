@@ -36,6 +36,7 @@ import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/layouts/mobile_scaffold.dart';
 import 'package:daily_you/theme_mode_provider.dart';
 import 'package:daily_you/widgets/system_navigation_bar_style.dart';
+import 'package:daily_you/utils/surface_colors.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
@@ -404,20 +405,22 @@ class MainApp extends StatefulWidget {
   State<MainApp> createState() => _MainAppState();
 }
 
-ThemeData _buildTheme(ColorScheme colorScheme,
-    {Color? scaffoldBackgroundColor}) {
+ThemeData _buildTheme(ColorScheme colorScheme) {
   return ThemeData(
     useMaterial3: true,
     fontFamily: Platform.isAndroid ? 'sans-serif' : null,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     colorScheme: colorScheme,
     iconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
-    scaffoldBackgroundColor: scaffoldBackgroundColor,
     listTileTheme: const ListTileThemeData(
       contentPadding: EdgeInsets.symmetric(horizontal: 16),
       minVerticalPadding: 10,
     ),
     switchTheme: const SwitchThemeData(padding: EdgeInsets.zero),
+    searchBarTheme: SearchBarThemeData(
+      backgroundColor: WidgetStatePropertyAll(colorScheme.secondaryContainer),
+    ),
+    extensions: [SurfaceColors.fromScheme(colorScheme)],
   );
 }
 
@@ -470,28 +473,8 @@ class _MainAppState extends State<MainApp> {
       }
 
       if (ConfigProvider.instance.get(Settings.pureBlack)) {
-        darkTheme = _buildTheme(
-            ColorScheme.fromSeed(
-              seedColor: themeModeProvider.accentColor,
-              brightness: Brightness.dark,
-              surfaceContainerLowest: Colors.black,
-              surfaceContainerLow: Colors.black,
-              surfaceContainerHighest: Colors.black,
-              surfaceContainerHigh: Colors.black,
-              surfaceBright: Colors.black,
-              surfaceDim: Colors.black,
-              surface: Colors.black,
-              surfaceContainer: Colors.black,
-              onSurface: Colors.white,
-              surfaceTint: Colors.black,
-              primaryContainer: Colors.black,
-              secondaryContainer: Colors.black,
-              tertiaryContainer: Colors.black,
-              inverseSurface: Colors.black,
-              inversePrimary: Colors.black,
-              scrim: Colors.black,
-            ),
-            scaffoldBackgroundColor: Colors.black);
+        darkTheme = pureBlackOverrides(
+            _buildTheme(pureBlackScheme(darkTheme.colorScheme)));
       }
 
       return StatsFl(

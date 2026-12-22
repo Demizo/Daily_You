@@ -125,9 +125,6 @@ class GalleryHeader extends StatelessWidget {
                         builder: (context, _, __) => SearchBar(
                           controller: searchController,
                           elevation: const WidgetStatePropertyAll(0),
-                          backgroundColor: WidgetStatePropertyAll(
-                            colorScheme.secondaryContainer,
-                          ),
                           constraints:
                               const BoxConstraints(minHeight: _controlHeight),
                           padding: WidgetStateProperty.all(

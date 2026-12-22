@@ -6,6 +6,7 @@ import 'package:daily_you/layouts/window_size_class.dart';
 import 'package:daily_you/widgets/editor_action_bar.dart';
 import 'package:daily_you/widgets/entry_text_field.dart';
 import 'package:daily_you/widgets/markdown_preview_controller.dart';
+import 'package:daily_you/utils/surface_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EntryTextEditor extends StatefulWidget {
@@ -55,7 +56,7 @@ class _EntryTextEditorState extends State<EntryTextEditor> {
     return Stack(
       children: [
         Card.filled(
-          color: Theme.of(context).colorScheme.surfaceContainer,
+          color: SurfaceColors.of(context).writing,
           child: Padding(
             padding: const EdgeInsets.only(top: 2),
             child: EntryTextField(
