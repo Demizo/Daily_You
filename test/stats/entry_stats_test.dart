@@ -111,4 +111,11 @@ void main() {
         entriesInRange(entries, StatsRange.sixMonths, now: now), hasLength(2));
     expect(entriesInRange(entries, StatsRange.allTime, now: now), hasLength(3));
   });
+
+  test('keeps an entry at midnight on the first day of the range', () {
+    final entries = [entryAt(DateTime(2025, 5, 15))];
+    final now = DateTime(2025, 6, 15);
+
+    expect(entriesInRange(entries, StatsRange.month, now: now), hasLength(1));
+  });
 }

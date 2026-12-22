@@ -33,5 +33,5 @@ List<Entry> entriesInRange(
 }) {
   final start = statsRangeStart(range, now: now);
   if (start == null) return entries.toList();
-  return entries.where((entry) => entry.timeCreate.isAfter(start)).toList();
+  return entries.where((entry) => !entry.timeCreate.isBefore(start)).toList();
 }
