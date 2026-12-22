@@ -40,7 +40,8 @@ class _SparklinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final present = values.whereType<double>().toList();
     if (present.length < 2) return;
-    final low = minimum ?? present.reduce(math.min);
+    final lowestPresent = present.reduce(math.min);
+    final low = math.min(minimum ?? lowestPresent, lowestPresent);
     final high = present.reduce(math.max);
     final span = high - low == 0 ? 1 : high - low;
 
