@@ -21,6 +21,7 @@ import 'package:daily_you/widgets/mood_icon.dart';
 import 'package:daily_you/widgets/scaled_markdown.dart';
 import 'package:daily_you/widgets/entry_tag_chips.dart';
 import 'package:daily_you/widgets/tag_chip.dart';
+import 'package:daily_you/utils/surface_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -125,7 +126,7 @@ class _EntryViewPageState extends State<EntryViewPage> {
                   ),
                   if (entry.text.isNotEmpty)
                     Card.filled(
-                        color: Theme.of(context).colorScheme.surfaceContainer,
+                        color: SurfaceColors.of(context).writing,
                         child: Padding(
                             padding: const EdgeInsets.only(
                                 left: 8, top: 4, bottom: 4, right: 8),

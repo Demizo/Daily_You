@@ -8,6 +8,7 @@ import 'package:daily_you/widgets/editor_action_bar/dock_metrics.dart';
 import 'package:daily_you/widgets/editor_action_bar/scrollable_toolbar_actions.dart';
 import 'package:daily_you/widgets/editor_action_bar/toolbar_entry.dart';
 import 'package:daily_you/widgets/editor_action_bar/toolbar_morph.dart';
+import 'package:daily_you/utils/surface_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ActionBarPill extends StatelessWidget {
@@ -33,14 +34,14 @@ class ActionBarPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final surfaces = SurfaceColors.of(context);
     final iconTint =
-        metrics.progress < _iconTintHandoff ? theme.colorScheme.primary : null;
+        metrics.progress < _iconTintHandoff ? surfaces.toolbarIcon : null;
 
     return Material(
       // Animated frame by frame
       animationDuration: Duration.zero,
-      color: theme.colorScheme.primaryContainer
-          .withValues(alpha: 1 - metrics.progress),
+      color: surfaces.toolbar.withValues(alpha: 1 - metrics.progress),
       shape: RoundedRectangleBorder(borderRadius: metrics.borderRadius),
       elevation: metrics.pillElevation,
       shadowColor: theme.shadowColor.withValues(alpha: 0.4),
@@ -148,6 +149,7 @@ class ToolbarIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final surfaces = SurfaceColors.of(context);
     return SizedBox(
       width: size,
       height: size,
@@ -158,11 +160,11 @@ class ToolbarIconButton extends StatelessWidget {
           shape: const CircleBorder(),
           backgroundColor: selected
               ? Color.lerp(
-                  colorScheme.primary, colorScheme.secondary, dockProgress)
+                  surfaces.toolbarSelected, colorScheme.secondary, dockProgress)
               : null,
           foregroundColor: selected
-              ? Color.lerp(
-                  colorScheme.onPrimary, colorScheme.onSecondary, dockProgress)
+              ? Color.lerp(surfaces.onToolbarSelected, colorScheme.onSecondary,
+                  dockProgress)
               : null,
         ),
         icon: icon,
