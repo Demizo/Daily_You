@@ -630,7 +630,7 @@ class _ValueOverTimeChartState extends State<ValueOverTimeChart> {
         color: color,
         barWidth: 4,
         isStrokeCapRound: true,
-        dotData: const FlDotData(show: false),
+        dotData: FlDotData(show: spots.length == 1),
         belowBarData: BarAreaData(
           show: true,
           gradient: LinearGradient(
@@ -656,7 +656,7 @@ class _ValueOverTimeChartState extends State<ValueOverTimeChart> {
       color: color,
       barWidth: 4,
       isStrokeCapRound: true,
-      dotData: const FlDotData(show: false),
+      dotData: FlDotData(show: spots.length == 1),
       belowBarData: BarAreaData(
         show: true,
         applyCutOffY: true,
