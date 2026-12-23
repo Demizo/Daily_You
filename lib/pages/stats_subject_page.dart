@@ -91,7 +91,8 @@ class _StatsSubjectPageState extends State<StatsSubjectPage> {
           SliverToBoxAdapter(
             child: ContentWidthLimit(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 32),
+                padding: EdgeInsets.fromLTRB(
+                    8, 0, 8, 32 + MediaQuery.paddingOf(context).bottom),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

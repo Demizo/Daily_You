@@ -87,7 +87,8 @@ class _WritingPageState extends State<WritingPage> {
           SliverToBoxAdapter(
             child: ContentWidthLimit(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 32),
+                padding: EdgeInsets.fromLTRB(
+                    8, 0, 8, 32 + MediaQuery.paddingOf(context).bottom),
                 child: Column(children: [
                   _DaysWrittenCard(summary: summary),
                   _WritingTiles(summary: summary),
