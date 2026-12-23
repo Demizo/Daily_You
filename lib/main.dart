@@ -35,6 +35,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/layouts/mobile_scaffold.dart';
 import 'package:daily_you/theme_mode_provider.dart';
+import 'package:daily_you/widgets/system_navigation_bar_style.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
@@ -531,6 +532,8 @@ class _MainAppState extends State<MainApp> {
 
                   return const Locale('en');
                 },
+                builder: (context, child) =>
+                    SystemNavigationBarStyle(child: child!),
                 theme: lightTheme,
                 darkTheme: darkTheme,
                 home: LaunchPage(nextPage: MobileScaffold()))),

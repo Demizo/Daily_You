@@ -77,7 +77,8 @@ class _EntryTimelinePageState extends State<EntryTimelinePage> {
         actions: [_sortButton(context, sortOrder)],
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.only(top: 8, bottom: 16),
+        padding: EdgeInsets.only(
+            top: 8, bottom: 16 + MediaQuery.paddingOf(context).bottom),
         itemCount: entries.length,
         itemBuilder: (context, index) {
           final entry = entries[index];
