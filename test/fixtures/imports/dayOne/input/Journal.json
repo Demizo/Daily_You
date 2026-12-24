@@ -27,7 +27,7 @@
         { "identifier": "CCCC3333CCCC3333", "md5": "cccc3333", "type": "mov", "orderInEntry": 1 }
       ],
       "audios": [
-        { "identifier": "DDDD4444DDDD4444", "md5": "dddd4444", "type": "m4a", "orderInEntry": 0 }
+        { "identifier": "DDDD4444DDDD4444", "md5": "dddd4444", "format": "aac", "orderInEntry": 0 }
       ]
     },
     {
