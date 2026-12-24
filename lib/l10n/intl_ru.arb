@@ -178,7 +178,7 @@
     "actionAddVideo": "Добавить видео",
     "actionAddAudio": "Добавить аудио",
     "noResults": "Результаты отсутствуют…",
-    "chartOverTimeTitle": "{tag} с течением времени",
+    "chartOverTimeTitle": "{tag} по времени",
     "streakGreatDays": "{count, plural, other{Несколько дней {count}}}",
     "databaseMigrationErrorDescription": "Ваши записи в безопасности, но их не удалось переместить в хранилище приложения.\n\nПопробуйте еще раз и сообщите о проблеме, если она повторится.",
     "databaseNewerErrorTitle": "Требуется обновление",
@@ -235,7 +235,7 @@
     "@statsLongestStreakTitle": {
         "description": "Label shown next to or under a large number giving the longest run of consecutive days, which is not part of this string"
     },
-    "statsWritingTitle": "Информация о письме",
+    "statsWritingTitle": "Журналирование",
     "@statsWritingTitle": {
         "description": "Title of the writing statistics tile and page"
     },
@@ -243,7 +243,7 @@
     "@statsWordsPerLogTitle": {
         "description": "Label for the average number of words in a log"
     },
-    "statsLongestLogTitle": "Самая длинная запись",
+    "statsLongestLogTitle": "Наибольшая запись",
     "@statsLongestLogTitle": {
         "description": "Title of the tile showing the log with the most words"
     },
