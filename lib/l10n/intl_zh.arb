@@ -587,5 +587,13 @@
     "storagePermissionDenied": "选择文件夹需要存储权限。",
     "@storagePermissionDenied": {
         "description": "Shown when choosing a sync folder without the storage permission"
+    },
+    "statsWordsPerDayTitle": "每日字数",
+    "@statsWordsPerDayTitle": {
+        "description": "Label for the average number of words written per day, summed across all logs on that day"
+    },
+    "statsYearInPixelsTitle": "全年心情热力图",
+    "@statsYearInPixelsTitle": {
+        "description": "Title of the statistics tile that colors every day of a year by its mood"
     }
 }
