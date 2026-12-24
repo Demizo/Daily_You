@@ -43,9 +43,11 @@ Future<ImportBundle> parseDayOne(ImportSource source,
     }
     if (root is! Map || root['entries'] is! List) continue;
 
+    final mediaPath = dirname(file.path);
+    final audioFiles = await _audioFilesByChecksum(mediaPath);
     final entries = <ImportedEntry>[];
     for (final entry in root['entries']) {
-      entries.add(await _parseEntry(entry, dirname(file.path),
+      entries.add(await _parseEntry(entry, mediaPath, audioFiles,
           favoriteTagName: favoriteTagName));
     }
     journals
@@ -77,7 +79,20 @@ ImportedEntry _withLabel(ImportedEntry imported, String name) => ImportedEntry(
       attachments: imported.attachments,
     );
 
-Future<ImportedEntry> _parseEntry(Map entry, String mediaPath,
+/// Day One lists the codec of a recording but not its file extension, so
+/// recordings are found by the checksum in their file name.
+Future<Map<String, File>> _audioFilesByChecksum(String mediaPath) async {
+  final audioFolder = Directory(join(mediaPath, 'audios'));
+  if (!await audioFolder.exists()) return {};
+
+  return {
+    for (final file in await audioFolder.list().toList())
+      if (file is File) basenameWithoutExtension(file.path): file,
+  };
+}
+
+Future<ImportedEntry> _parseEntry(
+    Map entry, String mediaPath, Map<String, File> audioFiles,
     {required String favoriteTagName}) async {
   final timeZoneName = entry['timeZone'] as String?;
   final timeCreate =
@@ -103,17 +118,20 @@ Future<ImportedEntry> _parseEntry(Map entry, String mediaPath,
       for (final name in tagNames)
         ImportedEntryTag(name: name, tagType: TagType.label),
     ],
-    attachments: await _parseAttachments(entry, mediaPath, timeCreate),
+    attachments:
+        await _parseAttachments(entry, mediaPath, audioFiles, timeCreate),
   );
 }
 
-Future<List<ImportedAttachment>> _parseAttachments(
-    Map entry, String mediaPath, DateTime timeCreate) async {
+Future<List<ImportedAttachment>> _parseAttachments(Map entry, String mediaPath,
+    Map<String, File> audioFiles, DateTime timeCreate) async {
   final media = <({int order, int position, AttachmentType type, File file})>[];
   for (final kind in _mediaKinds) {
     for (final item in entry[kind.name] as List? ?? const []) {
-      final file =
-          File(join(mediaPath, kind.name, '${item['md5']}.${item['type']}'));
+      final file = kind.type == AttachmentType.audio
+          ? audioFiles[item['md5']]
+          : File(join(mediaPath, kind.name, '${item['md5']}.${item['type']}'));
+      if (file == null) continue;
       if (!isWithin(join(mediaPath, kind.name), normalize(file.path))) {
         throw FormatException('Media path leaves the export', file.path);
       }
