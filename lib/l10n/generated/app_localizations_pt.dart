@@ -1446,6 +1446,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get actionTakePhoto => 'Tirar uma foto';
 
   @override
+  String get actionTakeVideo => 'Gravar vídeo';
+
+  @override
   String get actionRecordAudio => 'Gravar áudio';
 
   @override
@@ -1608,6 +1611,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get chartGroupingYear => 'Ano';
+
+  @override
+  String get chartSmoothingLabel => 'Suavização';
 
   @override
   String streakCurrent(num count) {

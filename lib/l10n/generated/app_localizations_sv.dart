@@ -305,7 +305,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get statsWordsPerLogTitle => 'Ord per anteckning';
 
   @override
-  String get statsWordsPerDayTitle => 'Words per Day';
+  String get statsWordsPerDayTitle => 'Ord per dag';
 
   @override
   String get statsLongestLogTitle => 'Längsta anteckningen';
@@ -1438,5 +1438,5 @@ class AppLocalizationsSv extends AppLocalizations {
       'För att välja en mapp krävs behörighet till lagringsutrymmet.';
 
   @override
-  String get statsYearInPixelsTitle => 'Year in Pixels';
+  String get statsYearInPixelsTitle => 'År i pixlar';
 }

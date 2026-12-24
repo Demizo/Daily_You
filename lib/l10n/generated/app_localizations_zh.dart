@@ -304,7 +304,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsWordsPerLogTitle => '日迹平均字数';
 
   @override
-  String get statsWordsPerDayTitle => 'Words per Day';
+  String get statsWordsPerDayTitle => '每日字数';
 
   @override
   String get statsLongestLogTitle => '最长日迹';
@@ -1404,7 +1404,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storagePermissionDenied => '选择文件夹需要存储权限。';
 
   @override
-  String get statsYearInPixelsTitle => 'Year in Pixels';
+  String get statsYearInPixelsTitle => '全年心情热力图';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
