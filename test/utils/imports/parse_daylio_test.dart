@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:daily_you/l10n/generated/app_localizations_en.dart';
+import 'package:daily_you/models/attachment.dart';
 import 'package:daily_you/models/mood.dart';
 import 'package:daily_you/models/tag.dart';
 import 'package:daily_you/utils/imports/import_bundle.dart';
@@ -59,7 +60,7 @@ void main() {
           DateTime(2026, 1, 2, 4),
           DateTime(2026, 1, 2, 5),
           DateTime(2026, 1, 3, 3),
-          DateTime(2026, 1, 3, 3),
+          DateTime(2026, 1, 3, 3, 0, 1),
           DateTime(2026, 1, 3, 2),
         ]));
     expect(times.every((time) => !time.isUtc), isTrue);
@@ -79,7 +80,7 @@ void main() {
 
   test('orders categories and tags by their recorded order', () {
     expect(bundle.categories.map((category) => category.name),
-        equals(['Feelings', 'Activities']));
+        equals(['Feelings', 'Activities', 'Emotions']));
     expect(
         bundle.tagDefinitions.map((definition) =>
             (definition.name, definition.categoryName, definition.tagType)),
@@ -89,6 +90,9 @@ void main() {
           ('Orphan', null, TagType.label),
           ('exercise', 'Activities', TagType.label),
           ('BadName', null, TagType.label),
+          ('Content', 'Emotions', TagType.label),
+          ('Stress', null, TagType.tracker),
+          ('Weight', null, TagType.tracker),
         ]));
   });
 
@@ -97,21 +101,42 @@ void main() {
         bundle.entries
             .map((imported) => imported.tags.map((tag) => tag.name).toList()),
         equals([
-          ['Exercise', 'Calm'],
+          ['Exercise', 'Calm', 'Stress', 'Weight'],
           ['Orphan', 'exercise'],
           ['BadName'],
-          [],
-          [],
+          ['calm', 'Stress', 'Weight'],
+          ['Content'],
         ]));
   });
 
-  test('ranks photos with the first listed photo highest', () {
-    final photos = bundle.entries[2].attachments;
+  test('records scales as trackers holding the number or level position', () {
+    expect(
+        bundle.entries
+            .expand((imported) => imported.tags)
+            .where((tag) => tag.tagType == TagType.tracker)
+            .map((tag) => (tag.name, tag.value)),
+        equals([
+          ('Stress', '3'),
+          ('Weight', '72.5'),
+          ('Stress', '1'),
+          ('Weight', '80'),
+        ]));
+  });
+
+  test('ranks attachments with the first listed one highest', () {
+    final attachments = bundle.entries[2].attachments;
 
     expect(
-        photos.map((photo) => basename((photo.media as FileMedia).file.path)),
-        equals(['aaa111.jpg', 'bbb222.jpg']));
-    expect(photos.map((photo) => photo.rank), equals([1, 0]));
+        attachments.map((attachment) => (
+              attachment.type,
+              basename((attachment.media as FileMedia).file.path),
+              attachment.rank,
+            )),
+        equals([
+          (AttachmentType.image, 'aaa111.jpg', 2),
+          (AttachmentType.image, 'bbb222.jpg', 1),
+          (AttachmentType.audio, 'ccc333', 0),
+        ]));
   });
 
   test('rejects an archive without a backup', () async {

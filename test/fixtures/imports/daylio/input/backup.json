@@ -1,5 +1,25 @@
 {
   "version": 15,
+  "customMoods": [
+    {"id": 1, "custom_name": "", "mood_group_id": 1, "predefined_name_id": 1},
+    {"id": 2, "custom_name": "fine", "mood_group_id": 2, "predefined_name_id": 2},
+    {"id": 3, "custom_name": "", "mood_group_id": 3, "predefined_name_id": 3},
+    {"id": 5, "custom_name": "", "mood_group_id": 5, "predefined_name_id": 5},
+    {"id": 6, "custom_name": "Content", "mood_group_id": 2, "predefined_name_id": -1},
+    {"id": 7, "custom_name": "Unused", "mood_group_id": 4, "predefined_name_id": -1},
+    {"id": 8, "custom_name": "calm", "mood_group_id": 3, "predefined_name_id": -1}
+  ],
+  "scales": [
+    {"id": 1, "type": 0, "name": "Stress", "order": 1, "created_at": 1767322800000,
+      "text_scale": {"values": [
+        {"id": 22, "order": 2, "name": "Medium"},
+        {"id": 21, "order": 1, "name": "Low"},
+        {"id": 23, "order": 3, "name": "High"}
+      ]}},
+    {"id": 2, "type": 1, "name": "Weight", "order": 2,
+      "text_scale": {"values": [{"id": 31, "order": 1, "name": "Light"}]},
+      "number_scale": {"min": 0, "max": 200}}
+  ],
   "tag_groups": [
     {"id": 1, "name": "Activities", "order": 2},
     {"id": 2, "name": "Feelings", "order": 1},
@@ -17,6 +37,7 @@
     {"id": 100, "type": 1, "checksum": "aaa111"},
     {"id": 101, "type": 1, "checksum": "bbb222"},
     {"id": 102, "type": 2, "checksum": "ccc333"},
+    {"id": 104, "type": 9, "checksum": "ddd444"},
     {"id": 103, "type": 1, "checksum": "missing"}
   ],
   "dayEntries": [
@@ -25,7 +46,12 @@
       "timeZoneOffset": 3600000,
       "note_title": "",
       "note": "<p>First <b>entry</b></p>",
-      "tags": [10, 11]
+      "tags": [10, 11],
+      "scaleValues": [
+        {"id_scale": 1, "id_text_scale_value": 23},
+        {"id_scale": 2, "number_value": 72.5},
+        {"id_scale": 99, "id_text_scale_value": 21}
+      ]
     },
     {
       "datetime": 1767330000000,
@@ -40,20 +66,24 @@
       "mood": 5,
       "note_title": "Worst mood",
       "note": "<p>Offset missing</p>",
-      "assets": [100, 101, 102, 103],
+      "assets": [100, 101, 102, 103, 104],
       "tags": [14]
     },
     {
       "datetime": 1767409200000,
       "timeZoneOffset": 0,
-      "mood": 3,
+      "mood": 8,
       "note_title": "",
-      "note": "<p>Duplicate time</p>"
+      "note": "<p>Duplicate time</p>",
+      "scaleValues": [
+        {"id_scale": 1, "id_text_scale_value": 21},
+        {"id_scale": 2, "number_value": 80}
+      ]
     },
     {
       "datetime": 1767412800000,
       "timeZoneOffset": -7200000,
-      "mood": 2,
+      "mood": 6,
       "note_title": "Evening",
       "note": "<p>Same day as the entry above</p>"
     }

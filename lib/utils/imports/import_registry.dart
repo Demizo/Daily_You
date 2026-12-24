@@ -76,7 +76,8 @@ class ImportRegistry {
     ImportFormatOption(
       ImportFormat.daylio,
       (localizations) => localizations.formatDaylio,
-      (source, _) => daylio.parseDaylio(source),
+      (source, localizations) => daylio.parseDaylio(source,
+          moodCategoryName: localizations.tagCategoryEmotionsName),
       kind: ImportSourceKind.archive,
     ),
     ImportFormatOption(
