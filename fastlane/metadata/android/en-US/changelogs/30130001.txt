@@ -1,0 +1,8 @@
+Daily You v3.13.0 has arrived! Look back at the year:
+
+• Added a year in pixels chart to the mood stats
+• Revamped the pure black theme
+• View word counts over time
+• Support exporting custom time ranges
+• Various bug fixes and improvements
+• Updated translations
