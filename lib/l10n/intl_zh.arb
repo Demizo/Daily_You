@@ -595,5 +595,9 @@
     "statsYearInPixelsTitle": "全年心情热力图",
     "@statsYearInPixelsTitle": {
         "description": "Title of the statistics tile that colors every day of a year by its mood"
+    },
+    "settingsPureBlack": "纯黑深色模式",
+    "@settingsPureBlack": {
+        "description": "Appearance setting toggle that makes the background pure black whenever the dark theme is shown"
     }
 }
