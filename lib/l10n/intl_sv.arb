@@ -572,5 +572,9 @@
     "statsYearInPixelsTitle": "År i pixlar",
     "@statsYearInPixelsTitle": {
         "description": "Title of the statistics tile that colors every day of a year by its mood"
+    },
+    "settingsPureBlack": "Rent svart mörkt läge",
+    "@settingsPureBlack": {
+        "description": "Appearance setting toggle that makes the background pure black whenever the dark theme is shown"
     }
 }
