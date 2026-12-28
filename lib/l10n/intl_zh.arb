@@ -592,7 +592,7 @@
     "@statsWordsPerDayTitle": {
         "description": "Label for the average number of words written per day, summed across all logs on that day"
     },
-    "statsYearInPixelsTitle": "全年心情热力图",
+    "statsYearInPixelsTitle": "年度心情热力图",
     "@statsYearInPixelsTitle": {
         "description": "Title of the statistics tile that colors every day of a year by its mood"
     },
