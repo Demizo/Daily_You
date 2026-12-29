@@ -469,6 +469,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsCustomAccentColor => 'Culoare De Accent Personalizată';
 
   @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
+
+  @override
   String get settingsShowMarkdownToolbar => 'Show Markdown Toolbar';
 
   @override

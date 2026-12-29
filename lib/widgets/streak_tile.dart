@@ -55,7 +55,8 @@ class StreakTile extends StatelessWidget {
       final fullWidth = (TextPainter(
         text: TextSpan(
           text: numberText,
-          style: TextStyle(fontSize: fullSize, fontWeight: FontWeight.bold),
+          style: DefaultTextStyle.of(context).style.merge(
+              TextStyle(fontSize: fullSize, fontWeight: FontWeight.bold)),
         ),
         textDirection: TextDirection.ltr,
         textScaler: TextScaler.noScaling,

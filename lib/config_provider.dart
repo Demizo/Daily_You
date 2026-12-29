@@ -50,6 +50,7 @@ class Settings {
   static const neutralIcon = Setting<String>("neutralIcon", "😐");
   static const sadIcon = Setting<String>("sadIcon", "😕");
   static const verySadIcon = Setting<String>("verySadIcon", "😔");
+  static const customFont = Setting<String>("customFont", "");
   static const followSystemColor = Setting<bool>("followSystemColor", true);
   static const accentColor = Setting<int>("accentColor", 0xff62A0EA);
   static const dailyReminders = Setting<bool>("dailyReminders", false);
@@ -162,6 +163,7 @@ class Settings {
     neutralIcon,
     sadIcon,
     verySadIcon,
+    customFont,
     followSystemColor,
     accentColor,
     dailyReminders,

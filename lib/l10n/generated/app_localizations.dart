@@ -794,6 +794,24 @@ abstract class AppLocalizations {
   /// **'Custom Accent Color'**
   String get settingsCustomAccentColor;
 
+  /// Title of the appearance setting that selects the font used throughout the app
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get settingsFont;
+
+  /// Label of the last row in the font dialog, which opens a file picker to add a font file to the list
+  ///
+  /// In en, this message translates to:
+  /// **'Add font'**
+  String get settingsAddFont;
+
+  /// Message of the error dialog shown when the file picked as a font cannot be read or is not a font
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be used as a font.'**
+  String get settingsFontInvalid;
+
   /// No description provided for @settingsShowMarkdownToolbar.
   ///
   /// In en, this message translates to:

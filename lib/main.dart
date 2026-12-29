@@ -408,10 +408,10 @@ class MainApp extends StatefulWidget {
   State<MainApp> createState() => _MainAppState();
 }
 
-ThemeData _buildTheme(ColorScheme colorScheme) {
+ThemeData _buildTheme(ColorScheme colorScheme, String? fontFamily) {
   return ThemeData(
     useMaterial3: true,
-    fontFamily: Platform.isAndroid ? 'sans-serif' : null,
+    fontFamily: fontFamily ?? (Platform.isAndroid ? 'sans-serif' : null),
     materialTapTargetSize: MaterialTapTargetSize.padded,
     colorScheme: colorScheme,
     iconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
@@ -432,6 +432,8 @@ class _MainAppState extends State<MainApp> {
   Widget build(BuildContext context) {
     final themeModeProvider = Provider.of<ThemeModeProvider>(context);
     final configProvider = Provider.of<ConfigProvider>(context);
+    ThemeData buildTheme(ColorScheme colorScheme) =>
+        _buildTheme(colorScheme, themeModeProvider.fontFamily);
     return DynamicColorBuilder(
         builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
       ThemeData lightTheme;
@@ -442,7 +444,7 @@ class _MainAppState extends State<MainApp> {
         // Use dynamic theme for seed color but do not inject chroma
         bool noChroma = (lightDynamic.primary.r == lightDynamic.primary.b) &&
             (lightDynamic.primary.b == lightDynamic.primary.g);
-        lightTheme = _buildTheme(ColorScheme.fromSeed(
+        lightTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: lightDynamic.primary,
             primaryContainer: lightDynamic.primaryContainer,
             onPrimaryContainer: lightDynamic.onPrimaryContainer,
@@ -451,7 +453,7 @@ class _MainAppState extends State<MainApp> {
                 : DynamicSchemeVariant.tonalSpot,
             brightness: Brightness.light));
       } else {
-        lightTheme = _buildTheme(ColorScheme.fromSeed(
+        lightTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: themeModeProvider.accentColor,
             brightness: Brightness.light));
       }
@@ -461,7 +463,7 @@ class _MainAppState extends State<MainApp> {
         // Use dynamic theme for seed color but do not inject chroma
         bool noChroma = (darkDynamic.primary.r == darkDynamic.primary.b) &&
             (darkDynamic.primary.b == darkDynamic.primary.g);
-        darkTheme = _buildTheme(ColorScheme.fromSeed(
+        darkTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: darkDynamic.primary,
             primaryContainer: darkDynamic.primaryContainer,
             onPrimaryContainer: darkDynamic.onPrimaryContainer,
@@ -470,14 +472,14 @@ class _MainAppState extends State<MainApp> {
                 : DynamicSchemeVariant.tonalSpot,
             brightness: Brightness.dark));
       } else {
-        darkTheme = _buildTheme(ColorScheme.fromSeed(
+        darkTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: themeModeProvider.accentColor,
             brightness: Brightness.dark));
       }
 
       if (ConfigProvider.instance.get(Settings.pureBlack)) {
         darkTheme = pureBlackOverrides(
-            _buildTheme(pureBlackScheme(darkTheme.colorScheme)));
+            buildTheme(pureBlackScheme(darkTheme.colorScheme)));
       }
 
       return StatsFl(

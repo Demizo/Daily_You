@@ -475,6 +475,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsCustomAccentColor => 'Обрати свій колір акценту';
 
   @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
+
+  @override
   String get settingsShowMarkdownToolbar =>
       'Відображати панель форматування тексту';
 

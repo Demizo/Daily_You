@@ -20,6 +20,7 @@ class CachedText extends StatelessWidget {
       text: text,
       fontSize: MediaQuery.textScalerOf(context).scale(size),
       fontWeight: fontWeight,
+      fontFamily: DefaultTextStyle.of(context).style.fontFamily,
     );
     final painter = GlyphLayouts.of(spec, color);
     return SizedBox(

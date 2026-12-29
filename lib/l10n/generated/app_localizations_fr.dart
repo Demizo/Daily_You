@@ -472,6 +472,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsCustomAccentColor => 'Couleur d\'appui personnalisée';
 
   @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
+
+  @override
   String get settingsShowMarkdownToolbar =>
       'Afficher la barre d\'outils Markdown';
 
