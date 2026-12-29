@@ -258,6 +258,18 @@
   "@settingsUseSystemAccentColor": {},
   "settingsCustomAccentColor": "Custom Accent Color",
   "@settingsCustomAccentColor": {},
+  "settingsFont": "Font",
+  "@settingsFont": {
+    "description": "Title of the appearance setting that selects the font used throughout the app"
+  },
+  "settingsAddFont": "Add font",
+  "@settingsAddFont": {
+    "description": "Label of the last row in the font dialog, which opens a file picker to add a font file to the list"
+  },
+  "settingsFontInvalid": "This file could not be used as a font.",
+  "@settingsFontInvalid": {
+    "description": "Message of the error dialog shown when the file picked as a font cannot be read or is not a font"
+  },
   "settingsShowMarkdownToolbar": "Show Markdown Toolbar",
   "@settingsShowMarkdownToolbar": {},
   "settingsShowFlashbacks": "Show Flashbacks",

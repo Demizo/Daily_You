@@ -477,6 +477,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsCustomAccentColor => 'Пользовательский акцентный цвет';
 
   @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
+
+  @override
   String get settingsShowMarkdownToolbar =>
       'Показать панель инструментов Markdown';
 

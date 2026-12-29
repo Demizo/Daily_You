@@ -8,6 +8,7 @@ import 'package:daily_you/theme_mode_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/color_picker_dialog.dart';
+import 'package:daily_you/widgets/font_setting.dart';
 import 'package:daily_you/widgets/mood_scale_setting.dart';
 import 'package:daily_you/widgets/segmented_group.dart';
 import 'package:daily_you/widgets/settings_page_scaffold.dart';
@@ -67,6 +68,7 @@ class AppearanceSettings extends StatelessWidget {
               title: l10n.settingsCustomAccentColor,
               onTap: () => _showAccentColorPopup(context, themeProvider),
             ),
+          const FontSetting(),
         ]),
         SegmentedGroup(children: [
           SettingsChoiceRow<String>(

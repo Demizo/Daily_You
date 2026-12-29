@@ -469,6 +469,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsCustomAccentColor => 'Warna aksen khusus';
 
   @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
+
+  @override
   String get settingsShowMarkdownToolbar => 'Tampilkan Markdown Toolbar';
 
   @override

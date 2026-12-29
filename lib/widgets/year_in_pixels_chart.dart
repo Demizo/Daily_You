@@ -189,6 +189,7 @@ class _GridLabels {
       isJalali: TimeManager.isJalaliCalendar(context),
     );
     final style = TextStyle(
+      fontFamily: DefaultTextStyle.of(context).style.fontFamily,
       fontSize: compact ? 11 : 10,
       color: colorScheme.onSurfaceVariant,
     );

@@ -465,6 +465,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsCustomAccentColor => '自定义强调色';
 
   @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
+
+  @override
   String get settingsShowMarkdownToolbar => '显示 Markdown 工具栏';
 
   @override

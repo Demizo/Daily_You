@@ -197,24 +197,10 @@ class SettingsChoiceRow<T> extends StatelessWidget {
             onChanged: (option) => select(option as T),
             child: Column(children: [
               for (final option in options.keys)
-                MergeSemantics(
-                  child: ListTile(
-                    leading: ExcludeFocus(
-                      child: IgnorePointer(
-                        child: Radio<T>(
-                          value: option,
-                          materialTapTargetSize:
-                              MaterialTapTargetSize.shrinkWrap,
-                          visualDensity: const VisualDensity(
-                            horizontal: VisualDensity.minimumDensity,
-                            vertical: VisualDensity.minimumDensity,
-                          ),
-                        ),
-                      ),
-                    ),
-                    title: _labelOf(option),
-                    onTap: () => select(option),
-                  ),
+                SettingsRadioRow<T>(
+                  value: option,
+                  title: _labelOf(option),
+                  onTap: () => select(option),
                 ),
             ]),
           ),
@@ -231,6 +217,50 @@ class SettingsChoiceRow<T> extends StatelessWidget {
       subtitle: _labelOf(value),
       onTap: () => _choose(context),
     );
+  }
+}
+
+class SettingsRadioRow<T> extends StatelessWidget {
+  const SettingsRadioRow({
+    super.key,
+    required this.value,
+    required this.title,
+    required this.onTap,
+    this.trailing,
+  });
+
+  final T value;
+  final Widget? title;
+  final VoidCallback onTap;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final row = MergeSemantics(
+      child: ListTile(
+        leading: ExcludeFocus(
+          child: IgnorePointer(
+            child: Radio<T>(
+              value: value,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              visualDensity: const VisualDensity(
+                horizontal: VisualDensity.minimumDensity,
+                vertical: VisualDensity.minimumDensity,
+              ),
+            ),
+          ),
+        ),
+        title: title,
+        onTap: onTap,
+      ),
+    );
+    final trailing = this.trailing;
+    if (trailing == null) return row;
+    return Row(children: [
+      Expanded(child: row),
+      trailing,
+      const SizedBox(width: 8),
+    ]);
   }
 }
 

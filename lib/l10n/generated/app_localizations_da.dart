@@ -467,6 +467,15 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsCustomAccentColor => 'Brugerdefineret accentfarve';
 
   @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
+
+  @override
   String get settingsShowMarkdownToolbar => 'Vis markdown-værktøjslinje';
 
   @override

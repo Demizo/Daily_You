@@ -71,6 +71,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
   Map<int, ui.Image> _dayNumberCache = {};
   double? _lastDevicePixelRatio;
   double _lastWeekRowHeight = 0.0;
+  String? _lastFontFamily;
   Timer? _dayNumberRebakeTimer;
   int _cacheGeneration = 0;
 
@@ -157,6 +158,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
       text: TextSpan(
         text: text,
         style: TextStyle(
+          fontFamily: _lastFontFamily,
           fontSize: 18,
           color: Colors.white,
           shadows: [
@@ -357,8 +359,11 @@ class _VerticalCalendarState extends State<VerticalCalendar>
         }
 
         final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+        final fontFamily = DefaultTextStyle.of(context).style.fontFamily;
         if (_lastDevicePixelRatio != devicePixelRatio ||
-            _lastWeekRowHeight != _weekRowHeight) {
+            _lastWeekRowHeight != _weekRowHeight ||
+            _lastFontFamily != fontFamily) {
+          _lastFontFamily = fontFamily;
           _lastDevicePixelRatio = devicePixelRatio;
           _lastWeekRowHeight = _weekRowHeight;
           _scheduleDayNumberCache(devicePixelRatio);

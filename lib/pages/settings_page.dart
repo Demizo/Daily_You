@@ -182,9 +182,9 @@ class _SupportFooterState extends State<_SupportFooter> {
     final showSupportLink =
         !isPlayStoreBuild && entriesProvider.entries.length > 30;
     return Center(
-      child: RichText(
+      child: Text.rich(
         textAlign: TextAlign.center,
-        text: TextSpan(
+        TextSpan(
           children: [
             TextSpan(
                 text: AppLocalizations.of(context)!.settingsMadeWithLove,
