@@ -46,11 +46,12 @@ void main() {
     });
   });
 
-  test('showReminder sends the text and the icon name', () async {
+  test('showReminder sends the text, the icon name and the date', () async {
     await RecordMood.instance.showReminder(
       title: 'Log Today!',
       body: 'How was your day?',
       smallIconName: 'ic_notification',
+      date: DateTime(2026, 3, 14, 21, 30),
     );
 
     expect(calls.single.method, 'showReminder');
@@ -58,6 +59,7 @@ void main() {
       'title': 'Log Today!',
       'body': 'How was your day?',
       'smallIconName': 'ic_notification',
+      'date': '2026-03-14T21:30:00.000',
     });
   });
 
@@ -75,5 +77,14 @@ void main() {
     final tap = await RecordMood.instance.taps.first;
 
     expect(tap.mood, isNull);
+    expect(tap.date, isNull);
+  });
+
+  test('taps emits the date of a tapped reminder', () async {
+    pendingTap = {'mood': null, 'date': '2026-03-14T21:30:00.000'};
+
+    final tap = await RecordMood.instance.taps.first;
+
+    expect(tap.date, DateTime(2026, 3, 14, 21, 30));
   });
 }

@@ -19,7 +19,7 @@ class RecordMoodPlugin : FlutterPlugin, ActivityAware, NewIntentListener, Method
     private lateinit var channel: MethodChannel
     private lateinit var context: Context
     private var activityBinding: ActivityPluginBinding? = null
-    private var pendingTap: Map<String, Int?>? = null
+    private var pendingTap: Map<String, Any?>? = null
 
     override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
         context = flutterPluginBinding.applicationContext
@@ -79,6 +79,7 @@ class RecordMoodPlugin : FlutterPlugin, ActivityAware, NewIntentListener, Method
                     title = call.argument<String>("title")!!,
                     body = call.argument<String>("body")!!,
                     smallIconName = call.argument<String>("smallIconName")!!,
+                    date = call.argument<String>("date")!!,
                 )
                 result.success(null)
             }
@@ -92,14 +93,15 @@ class RecordMoodPlugin : FlutterPlugin, ActivityAware, NewIntentListener, Method
         }
     }
 
-    private fun tapFor(intent: Intent): Map<String, Int?>? {
+    private fun tapFor(intent: Intent): Map<String, Any?>? {
         if (intent.action != ACTION_RECORD_MOOD) return null
         val mood = if (intent.hasExtra(EXTRA_MOOD)) intent.getIntExtra(EXTRA_MOOD, 0) else null
-        return mapOf("mood" to mood)
+        return mapOf("mood" to mood, "date" to intent.getStringExtra(EXTRA_DATE))
     }
 
     companion object {
         const val ACTION_RECORD_MOOD = "com.demizo.daily_you.record_mood.RECORD_MOOD"
         const val EXTRA_MOOD = "mood"
+        const val EXTRA_DATE = "date"
     }
 }
