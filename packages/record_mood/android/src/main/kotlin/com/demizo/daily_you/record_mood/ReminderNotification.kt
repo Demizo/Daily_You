@@ -15,7 +15,7 @@ internal object ReminderNotification {
     private const val CHANNEL_ID = "daily_you_reminder"
     private const val NOTIFICATION_ID = 0
 
-    fun show(context: Context, title: String, body: String, smallIconName: String) {
+    fun show(context: Context, title: String, body: String, smallIconName: String, date: String) {
         val manager = NotificationManagerCompat.from(context)
         if (!manager.areNotificationsEnabled()) return
 
@@ -28,10 +28,10 @@ internal object ReminderNotification {
         val smallIcon = context.resources.getIdentifier(smallIconName, "drawable", context.packageName)
         val withButtons = RecordMoodTiles.canRecordMood(context)
         try {
-            manager.notify(NOTIFICATION_ID, build(context, title, body, smallIcon, withButtons))
+            manager.notify(NOTIFICATION_ID, build(context, title, body, smallIcon, date, withButtons))
         } catch (exception: RuntimeException) {
             if (!withButtons) throw exception
-            manager.notify(NOTIFICATION_ID, build(context, title, body, smallIcon, withButtons = false))
+            manager.notify(NOTIFICATION_ID, build(context, title, body, smallIcon, date, withButtons = false))
         }
     }
 
@@ -44,20 +44,21 @@ internal object ReminderNotification {
         title: String,
         body: String,
         smallIcon: Int,
+        date: String,
         withButtons: Boolean,
     ): Notification {
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(smallIcon)
             .setContentTitle(title)
             .setContentText(body)
-            .setContentIntent(RecordMoodTiles.pendingIntent(context, null))
+            .setContentIntent(RecordMoodTiles.pendingIntent(context, mood = null, date))
             .setAutoCancel(true)
 
         if (withButtons) {
             val expandedView = RemoteViews(context.packageName, R.layout.record_mood_notification)
             expandedView.setTextViewText(R.id.reminder_title, title)
             expandedView.setTextViewText(R.id.reminder_body, body)
-            RecordMoodTiles.bindButtons(context, expandedView)
+            RecordMoodTiles.bindButtons(context, expandedView, date)
             builder
                 .setStyle(NotificationCompat.DecoratedCustomViewStyle())
                 .setCustomBigContentView(expandedView)

@@ -88,12 +88,12 @@ class _HomePageState extends State<HomePage>
     ));
   }
 
-  Future<void> _addNewEntryForToday() async {
-    final createTime = WallClock.now();
+  Future<void> _addNewEntry(DateTime date, {int? mood}) async {
+    final createTime = TimeManager.currentTimeOnDate(date);
     await Navigator.of(context).push(MaterialPageRoute(
       allowSnapshotting: false,
       builder: (context) => AddEditEntryPage(
-          entry: null, createTime: createTime, attachments: const []),
+          entry: null, createTime: createTime, initialMood: mood),
     ));
   }
 
@@ -115,15 +115,7 @@ class _HomePageState extends State<HomePage>
       lastDate: now,
     );
     if (picked == null || !mounted) return;
-    final createTime = TimeManager.currentTimeOnDate(picked);
-    await Navigator.of(context).push(MaterialPageRoute(
-      allowSnapshotting: false,
-      builder: (context) => AddEditEntryPage(
-        entry: null,
-        attachments: const [],
-        createTime: createTime,
-      ),
-    ));
+    await _addNewEntry(picked);
   }
 
   Future _checkForLaunchIntent() async {
@@ -145,7 +137,7 @@ class _HomePageState extends State<HomePage>
       } else if (todayEntry != null) {
         await _editEntry(todayEntry, todayAttachments);
       } else {
-        await _addNewEntryForToday();
+        await _addNewEntry(WallClock.now());
       }
     }
   }
@@ -164,31 +156,19 @@ class _HomePageState extends State<HomePage>
   Future<void> _handleRecordMoodTap(RecordMoodTap tap) async {
     if (!mounted) return;
     Navigator.of(context).popUntil((route) => route.isFirst);
+    final date = tap.date ?? WallClock.now();
     final mood = tap.mood;
-    if (mood == null) {
-      await _openTodayEntry();
+    if (mood != null) {
+      await _addNewEntry(date, mood: mood);
       return;
     }
-    final createTime = WallClock.now();
-    await Navigator.of(context).push(MaterialPageRoute(
-      allowSnapshotting: false,
-      builder: (context) => AddEditEntryPage(
-        entry: null,
-        createTime: createTime,
-        initialMood: mood,
-      ),
-    ));
-  }
-
-  Future<void> _openTodayEntry() async {
-    final todayEntry =
-        EntriesProvider.instance.getEntryForDate(WallClock.now());
-    if (todayEntry == null) {
-      await _addNewEntryForToday();
+    final entry = EntriesProvider.instance.getEntryForDate(date);
+    if (entry == null) {
+      await _addNewEntry(date);
       return;
     }
     await _editEntry(
-        todayEntry, EntryAttachmentsProvider.instance.getForEntry(todayEntry));
+        entry, EntryAttachmentsProvider.instance.getForEntry(entry));
   }
 
   Future<void> _handleShare(SharePayload payload) async {
@@ -346,7 +326,7 @@ class _HomePageState extends State<HomePage>
             ExpressiveFabMenuItem(
                 icon: Icons.schedule_rounded,
                 label: AppLocalizations.of(context)!.actionToday,
-                onTap: () async => await _addNewEntryForToday(),
+                onTap: () async => await _addNewEntry(WallClock.now()),
                 secondaryIcon: todayEntry != null ? Icons.edit_rounded : null,
                 secondaryOnTap: todayEntry != null
                     ? () async => await _editEntry(todayEntry, todayAttachments)

@@ -189,7 +189,10 @@ void callbackDispatcher() async {
 
       if (title != null && description != null) {
         await RecordMood.instance.showReminder(
-            title: title, body: description, smallIconName: 'ic_notification');
+            title: title,
+            body: description,
+            smallIconName: 'ic_notification',
+            date: WallClock.now());
       }
     }
     AppDatabase.instance.close();

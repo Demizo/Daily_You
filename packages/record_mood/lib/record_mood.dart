@@ -8,8 +8,9 @@ import 'package:flutter/services.dart';
 
 class RecordMoodTap {
   final int? mood;
+  final DateTime? date;
 
-  const RecordMoodTap({this.mood});
+  const RecordMoodTap({this.mood, this.date});
 }
 
 class RecordMood {
@@ -31,11 +32,13 @@ class RecordMood {
     required String title,
     required String body,
     required String smallIconName,
+    required DateTime date,
   }) {
     return _channel.invokeMethod<void>('showReminder', {
       'title': title,
       'body': body,
       'smallIconName': smallIconName,
+      'date': date.toIso8601String(),
     });
   }
 
@@ -52,7 +55,10 @@ class RecordMood {
     final result =
         await _channel.invokeMapMethod<String, Object?>('consumeTap');
     if (result != null) {
-      _controller.add(RecordMoodTap(mood: result['mood'] as int?));
+      _controller.add(RecordMoodTap(
+        mood: result['mood'] as int?,
+        date: DateTime.tryParse(result['date'] as String? ?? ''),
+      ));
     }
   }
 }
