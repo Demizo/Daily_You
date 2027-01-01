@@ -576,5 +576,17 @@
     "settingsPureBlack": "Rent svart mörkt läge",
     "@settingsPureBlack": {
         "description": "Appearance setting toggle that makes the background pure black whenever the dark theme is shown"
+    },
+    "settingsFont": "Teckensnitt",
+    "@settingsFont": {
+        "description": "Title of the appearance setting that selects the font used throughout the app"
+    },
+    "settingsAddFont": "Lägg till teckensnitt",
+    "@settingsAddFont": {
+        "description": "Label of the last row in the font dialog, which opens a file picker to add a font file to the list"
+    },
+    "settingsFontInvalid": "Den här filen kunde inte användas som ett teckensnitt.",
+    "@settingsFontInvalid": {
+        "description": "Message of the error dialog shown when the file picked as a font cannot be read or is not a font"
     }
 }
