@@ -17,6 +17,7 @@ import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/audio_waveform_decoration.dart';
 import 'package:daily_you/widgets/expressive_icon_button.dart';
 import 'package:daily_you/widgets/failure_dialog.dart';
+import 'package:daily_you/widgets/keep_screen_on.dart';
 import 'package:daily_you/widgets/permission_denied_dialog.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
@@ -317,83 +318,87 @@ class _AudioRecorderPageState extends State<AudioRecorderPage>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) _requestDiscard();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.close_rounded),
-            onPressed: _busy ? null : _requestDiscard,
+    return KeepScreenOn(
+      enabled: _isRecording && !_busy,
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) _requestDiscard();
+        },
+        child: Scaffold(
+          appBar: AppBar(
+            leading: IconButton(
+              icon: const Icon(Icons.close_rounded),
+              onPressed: _busy ? null : _requestDiscard,
+            ),
           ),
-        ),
-        body: Column(
-          children: [
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints:
-                        BoxConstraints(minHeight: constraints.maxHeight),
-                    child: Center(
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            ExcludeSemantics(
-                              child: SizedBox(
-                                height: _waveformHeight,
-                                child: Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    AudioWaveformDecoration(
-                                      seed: _waveformSeed,
-                                      active: _isRecording,
-                                      color: theme.colorScheme.primary
-                                          .withValues(alpha: _waveformOpacity),
-                                      sideInset:
-                                          AudioWaveformDecoration.pageSideInset,
-                                    ),
-                                    Icon(
-                                      Icons.mic_rounded,
-                                      size: 96,
-                                      color: _isRecording
-                                          ? theme.colorScheme.primary
-                                          : theme.colorScheme.secondary,
-                                    ),
-                                  ],
+          body: Column(
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints:
+                          BoxConstraints(minHeight: constraints.maxHeight),
+                      child: Center(
+                        child: SafeArea(
+                          top: false,
+                          bottom: false,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              ExcludeSemantics(
+                                child: SizedBox(
+                                  height: _waveformHeight,
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      AudioWaveformDecoration(
+                                        seed: _waveformSeed,
+                                        active: _isRecording,
+                                        color: theme.colorScheme.primary
+                                            .withValues(
+                                                alpha: _waveformOpacity),
+                                        sideInset: AudioWaveformDecoration
+                                            .pageSideInset,
+                                      ),
+                                      Icon(
+                                        Icons.mic_rounded,
+                                        size: 96,
+                                        color: _isRecording
+                                            ? theme.colorScheme.primary
+                                            : theme.colorScheme.secondary,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 24),
-                            ValueListenableBuilder<Duration>(
-                              valueListenable: _elapsedSeconds,
-                              builder: (context, elapsed, _) => Text(
-                                formatDuration(elapsed),
-                                style: theme.textTheme.headlineMedium
-                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              const SizedBox(height: 24),
+                              ValueListenableBuilder<Duration>(
+                                valueListenable: _elapsedSeconds,
+                                builder: (context, elapsed, _) => Text(
+                                  formatDuration(elapsed),
+                                  style: theme.textTheme.headlineMedium
+                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-            SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 32),
-                child: _buildControls(theme),
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 32),
+                  child: _buildControls(theme),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
