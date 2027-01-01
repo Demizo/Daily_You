@@ -15,20 +15,34 @@ export 'package:daily_you/utils/exports/export_format.dart';
 typedef ExportWriter = Future<Map<String, String>> Function(
     ExportSnapshot snapshot, FileStore store);
 
-class ExportFormatOption {
-  const ExportFormatOption(
-    this.format,
+/// Something to export to: a built-in format or a plugin.
+class ExportOption {
+  const ExportOption(
+    this.id,
     this.name,
     this.write, {
     this.documentName,
     this.documentMimeType,
   });
 
-  final ExportFormat format;
+  /// Part of the name of the exported file.
+  final String id;
   final String Function(AppLocalizations localizations) name;
   final ExportWriter write;
   final String? documentName;
   final String? documentMimeType;
+}
+
+class ExportFormatOption extends ExportOption {
+  ExportFormatOption(
+    this.format,
+    String Function(AppLocalizations localizations) name,
+    ExportWriter write, {
+    super.documentName,
+    super.documentMimeType,
+  }) : super(format.name, name, write);
+
+  final ExportFormat format;
 }
 
 class ExportRegistry {

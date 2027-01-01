@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1,
+  "id": "com.example.html-exporter",
+  "name": "Web page",
+  "version": "1.0.0",
+  "author": "Daily You contributors",
+  "description": "Exports logs and photos as one web page.",
+  "exporter": {
+    "document": { "name": "journal.html", "mimeType": "text/html" }
+  }
+}

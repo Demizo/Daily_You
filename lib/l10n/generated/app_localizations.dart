@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -110,8 +110,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -119,9 +118,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2455,6 +2452,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Year in Pixels'**
   String get statsYearInPixelsTitle;
+
+  /// Title of the settings page that manages third-party plugins
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins'**
+  String get settingsPluginsTitle;
+
+  /// No description provided for @pluginsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins add more formats to import from and export to. They can\'t connect to the internet.'**
+  String get pluginsDescription;
+
+  /// Button that lets the user choose a plugin file to install
+  ///
+  /// In en, this message translates to:
+  /// **'Install Plugin'**
+  String get pluginInstall;
+
+  /// No description provided for @pluginInstallErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to install plugin!'**
+  String get pluginInstallErrorDescription;
+
+  /// No description provided for @pluginInstallWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Only install plugins you trust. An import plugin can read the file you choose, and an export plugin can read the logs you export.'**
+  String get pluginInstallWarning;
+
+  /// Button that confirms installing the plugin shown in the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get pluginInstallConfirm;
+
+  /// No description provided for @pluginRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to remove {name}?'**
+  String pluginRemoveDescription(String name);
 }
 
 class _AppLocalizationsDelegate

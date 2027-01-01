@@ -73,7 +73,7 @@ Join a community that believes _everyone should have access to a journal!_ Don't
 </div>
 
 ### Coming From Another App?
-Daily You lets you import your existing journal. You can also export in a variety of formats so your data stays portable. If your prior app is not yet supported, feel free to request an import option! **Note:** Imports from some apps may not be one-to-one since Daily You may have different features.
+Daily You lets you import your existing journal. You can also export in a variety of formats so your data stays portable. If your prior app is not yet supported, feel free to request an import option, or add it yourself with a [plugin](docs/plugins/README.md)! **Note:** Imports from some apps may not be one-to-one since Daily You may have different features.
 
 ### Development
 The full development environment is defined using [Nix](https://nixos.org/). Simply, install the [Nix Package Manager](https://nixos.org/download/), clone the repository, enter the project directory, and run `nix develop`, that's it! Alternatively, **Daily You** is built using Flutter. You can directly [install Flutter](https://docs.flutter.dev/get-started/install), clone the repository, enter the project directory, and run `flutter pub get`.

@@ -116,6 +116,8 @@ class Settings {
   static const statsRange = Setting<String>("statsRange", "allTime");
   static const statsPinnedTagIds =
       Setting<List<dynamic>?>("statsPinnedTagIds", null);
+  static const disabledPluginIds =
+      Setting<List<dynamic>>("disabledPluginIds", []);
   static const tagPickerSortMode =
       Setting<String>("tagPickerSortMode", "manual");
   static const timelineSortOrder =
@@ -204,6 +206,7 @@ class Settings {
     moodOverTimeSmoothing,
     statsRange,
     statsPinnedTagIds,
+    disabledPluginIds,
     tagPickerSortMode,
     timelineSortOrder,
     requirePassword,

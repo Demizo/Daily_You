@@ -1386,4 +1386,29 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get statsYearInPixelsTitle => 'Year in Pixels';
+
+  @override
+  String get settingsPluginsTitle => 'Plugins';
+
+  @override
+  String get pluginsDescription =>
+      'Plugins add more formats to import from and export to. They can\'t connect to the internet.';
+
+  @override
+  String get pluginInstall => 'Install Plugin';
+
+  @override
+  String get pluginInstallErrorDescription => 'Failed to install plugin!';
+
+  @override
+  String get pluginInstallWarning =>
+      'Only install plugins you trust. An import plugin can read the file you choose, and an export plugin can read the logs you export.';
+
+  @override
+  String get pluginInstallConfirm => 'Install';
+
+  @override
+  String pluginRemoveDescription(String name) {
+    return 'Do you want to remove $name?';
+  }
 }

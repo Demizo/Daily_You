@@ -925,5 +925,32 @@
   "statsYearInPixelsTitle": "Year in Pixels",
   "@statsYearInPixelsTitle": {
     "description": "Title of the statistics tile that colors every day of a year by its mood"
+  },
+  "settingsPluginsTitle": "Plugins",
+  "@settingsPluginsTitle": {
+    "description": "Title of the settings page that manages third-party plugins"
+  },
+  "pluginsDescription": "Plugins add more formats to import from and export to. They can't connect to the internet.",
+  "@pluginsDescription": {},
+  "pluginInstall": "Install Plugin",
+  "@pluginInstall": {
+    "description": "Button that lets the user choose a plugin file to install"
+  },
+  "pluginInstallErrorDescription": "Failed to install plugin!",
+  "@pluginInstallErrorDescription": {},
+  "pluginInstallWarning": "Only install plugins you trust. An import plugin can read the file you choose, and an export plugin can read the logs you export.",
+  "@pluginInstallWarning": {},
+  "pluginInstallConfirm": "Install",
+  "@pluginInstallConfirm": {
+    "description": "Button that confirms installing the plugin shown in the dialog"
+  },
+  "pluginRemoveDescription": "Do you want to remove {name}?",
+  "@pluginRemoveDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "CSV Importer"
+      }
+    }
   }
 }

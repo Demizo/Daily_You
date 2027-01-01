@@ -26,9 +26,9 @@ const _jsonMimeTypes = ['application/json'];
 const _jsonAndZipExtensions = ['json', 'zip'];
 const _jsonAndZipMimeTypes = ['application/json', 'application/zip'];
 
-class ImportFormatOption {
-  const ImportFormatOption(
-    this.format,
+/// Something to import from: a built-in format or a plugin.
+class ImportOption {
+  const ImportOption(
     this.name,
     this.parse, {
     this.kind = ImportSourceKind.file,
@@ -36,7 +36,6 @@ class ImportFormatOption {
     this.pickerMimeTypes,
   });
 
-  final ImportFormat format;
   final String Function(AppLocalizations localizations) name;
   final ImportParser parse;
   final ImportSourceKind kind;
@@ -54,6 +53,19 @@ class ImportFormatOption {
           pickerExtensions: pickerExtensions,
           pickerMimeTypes: pickerMimeTypes,
           pickFile: pickFile);
+}
+
+class ImportFormatOption extends ImportOption {
+  const ImportFormatOption(
+    this.format,
+    super.name,
+    super.parse, {
+    super.kind,
+    super.pickerExtensions,
+    super.pickerMimeTypes,
+  });
+
+  final ImportFormat format;
 }
 
 class ImportRegistry {
