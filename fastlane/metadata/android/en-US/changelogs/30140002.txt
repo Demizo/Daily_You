@@ -1,0 +1,9 @@
+Daily You v3.14.0 has arrived! Find your words:
+
+• Added the ability to search within a log
+• You can now add your own fonts
+• Daylio imports now include scales and custom moods
+• Restored the option to browse the gallery when picking media
+• Fixed daily reminders not opening the day they were sent for
+• Fixed Day One imports missing audio recordings
+• Updated translations
