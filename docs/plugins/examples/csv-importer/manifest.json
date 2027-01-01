@@ -1,0 +1,13 @@
+{
+  "apiVersion": 1,
+  "id": "com.example.csv-importer",
+  "name": "Simple CSV",
+  "version": "1.0.0",
+  "author": "Daily You contributors",
+  "description": "Imports CSV files with the columns date, mood, tags and text.",
+  "importer": {
+    "source": "file",
+    "extensions": ["csv"],
+    "mimeTypes": ["text/csv", "text/comma-separated-values"]
+  }
+}

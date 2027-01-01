@@ -1,0 +1,16 @@
+name: plugin_engine
+description: Sandboxed JavaScript engine that runs Daily You plugins
+version: 0.0.1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  code_assets: ^2.0.0
+  ffi: ^2.1.0
+  hooks: ^2.0.0
+  native_toolchain_c: ^0.19.0
+
+dev_dependencies:
+  test: any

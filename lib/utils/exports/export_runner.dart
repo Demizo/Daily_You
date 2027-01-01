@@ -34,7 +34,7 @@ const _zipMimeType = 'application/zip';
 Future<OperationOutcome> runExport(
   BuildContext context,
   void Function(String) updateStatus, {
-  required ExportFormatOption option,
+  required ExportOption option,
   List<Entry>? entries,
   ExportDestination destination = ExportDestination.folder,
   ExportInclusionPicker pickInclusion = pickExportInclusion,
@@ -80,7 +80,7 @@ Future<OperationOutcome> runExport(
     final singleDocumentName =
         attachmentSources.isEmpty ? option.documentName : null;
     final exportName = _exportName(
-        option.format,
+        option.id,
         singleDocumentName == null
             ? _zipExtension
             : extension(singleDocumentName));
@@ -123,5 +123,5 @@ Future<OperationOutcome> runExport(
   }
 }
 
-String _exportName(ExportFormat format, String extension) =>
-    'daily_you_${format.name}_export_${WallClock.now().toIso8601String().replaceAll(':', '-')}$extension';
+String _exportName(String formatId, String extension) =>
+    'daily_you_${formatId}_export_${WallClock.now().toIso8601String().replaceAll(':', '-')}$extension';

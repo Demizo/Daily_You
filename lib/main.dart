@@ -14,6 +14,7 @@ import 'package:daily_you/device_info_service.dart';
 import 'package:daily_you/flashback_manager.dart';
 import 'package:daily_you/notification_manager.dart';
 import 'package:daily_you/pages/launch_page.dart';
+import 'package:daily_you/plugins/plugins_provider.dart';
 import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/providers/entry_attachments_provider.dart';
 import 'package:daily_you/providers/gallery_selection.dart';
@@ -217,6 +218,8 @@ void main() async {
   // Create the config file if it doesn't exist
   await ConfigProvider.instance.init();
 
+  await PluginsProvider.instance.load();
+
   // Load any cached flashbacks
   await FlashbackManager.init();
 
@@ -263,6 +266,9 @@ void main() async {
     ),
     ChangeNotifierProvider<StatsLayoutProvider>(
       create: (_) => StatsLayoutProvider.instance,
+    ),
+    ChangeNotifierProvider<PluginsProvider>(
+      create: (_) => PluginsProvider.instance,
     ),
     ChangeNotifierProvider<ConfigProvider>(
       create: (_) => ConfigProvider.instance,

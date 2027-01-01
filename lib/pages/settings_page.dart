@@ -10,6 +10,7 @@ import 'package:daily_you/pages/settings/backup_restore_settings.dart';
 import 'package:daily_you/pages/settings/flashback_settings.dart';
 import 'package:daily_you/pages/settings/language_settings.dart';
 import 'package:daily_you/pages/settings/notification_settings.dart';
+import 'package:daily_you/pages/settings/plugins_settings.dart';
 import 'package:daily_you/pages/settings/security_settings.dart';
 import 'package:daily_you/pages/settings/storage_settings.dart';
 import 'package:daily_you/pages/settings/tags_settings.dart';
@@ -79,6 +80,11 @@ class _SettingsPageState extends State<SettingsPage> {
             title: l10n.settingsBackupRestoreTitle,
             icon: Icons.settings_backup_restore_rounded,
             page: const BackupRestoreSettings(),
+          ),
+          (
+            title: l10n.settingsPluginsTitle,
+            icon: Icons.extension_rounded,
+            page: const PluginsSettings(),
           ),
           (
             title: l10n.settingsStorageTitle,
