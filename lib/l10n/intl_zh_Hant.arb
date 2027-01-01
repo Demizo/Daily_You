@@ -588,5 +588,17 @@
     "storagePermissionDenied": "選擇資料夾需要儲存權限。",
     "@storagePermissionDenied": {
         "description": "Shown when choosing a sync folder without the storage permission"
+    },
+    "statsWordsPerDayTitle": "每日字數",
+    "@statsWordsPerDayTitle": {
+        "description": "Label for the average number of words written per day, summed across all logs on that day"
+    },
+    "settingsPureBlack": "純黑深色模式",
+    "@settingsPureBlack": {
+        "description": "Appearance setting toggle that makes the background pure black whenever the dark theme is shown"
+    },
+    "statsYearInPixelsTitle": "年度心情熱力圖",
+    "@statsYearInPixelsTitle": {
+        "description": "Title of the statistics tile that colors every day of a year by its mood"
     }
 }

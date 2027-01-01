@@ -296,5 +296,260 @@
     "moodVeryPleasant": "Très agréable",
     "formatCsv": "CSV",
     "formatJson": "JSON",
-    "chartInfluencesTitle": "Influence {tag}"
+    "chartInfluencesTitle": "Influence {tag}",
+    "statsWritingTitle": "Rédaction",
+    "@statsWritingTitle": {
+        "description": "Title of the writing statistics tile and page"
+    },
+    "statsWordsPerLogTitle": "Mots par enregistrement",
+    "@statsWordsPerLogTitle": {
+        "description": "Label for the average number of words in a log"
+    },
+    "statsWordsPerDayTitle": "Mots par jour",
+    "@statsWordsPerDayTitle": {
+        "description": "Label for the average number of words written per day, summed across all logs on that day"
+    },
+    "statsLongestLogTitle": "Enregistrement le plus long",
+    "@statsLongestLogTitle": {
+        "description": "Title of the tile showing the log with the most words"
+    },
+    "statsAverageTitle": "Moyenne",
+    "@statsAverageTitle": {
+        "description": "Label shown under a large average value"
+    },
+    "statsHighestTitle": "Plus grand",
+    "@statsHighestTitle": {
+        "description": "Label shown under a large number giving the highest recorded value of a tracker"
+    },
+    "statsLowestTitle": "Plus bas",
+    "@statsLowestTitle": {
+        "description": "Label shown under a large number giving the lowest recorded value of a tracker"
+    },
+    "statsDaysLoggedTitle": "Jours enregistrés",
+    "statsOfDaysLabel": "des jours",
+    "@statsOfDaysLabel": {
+        "description": "Label shown after a percentage, e.g. '45% of Days'. The percentage is not part of this string"
+    },
+    "statsCustomizeTitle": "Personnaliser",
+    "@statsCustomizeTitle": {
+        "description": "Label of the button for choosing which tiles appear on the statistics page"
+    },
+    "settingsPureBlack": "Mode sombre noir pure",
+    "@settingsPureBlack": {
+        "description": "Appearance setting toggle that makes the background pure black whenever the dark theme is shown"
+    },
+    "settingsExactAlarmsTitle": "Permettre les alarmes exactes ?",
+    "@settingsExactAlarmsTitle": {
+        "description": "Title of the dialog asking whether to allow exact alarms for reminders"
+    },
+    "clearFilter": "Effacer",
+    "@clearFilter": {
+        "description": "Label of the button that resets a single filter"
+    },
+    "filterPillAttachments": "Pièces-jointes",
+    "@filterPillAttachments": {
+        "description": "Label of the filter button for choosing attachment types"
+    },
+    "filterPillKeywords": "Mots-clés",
+    "@filterPillKeywords": {
+        "description": "Label of the filter button for searching logs by keywords"
+    },
+    "noMoodFilterLabel": "Aucune humeur",
+    "@noMoodFilterLabel": {
+        "description": "Filter option for logs that have no mood"
+    },
+    "noAttachmentsFilterLabel": "Aucune pièce-jointe",
+    "@noAttachmentsFilterLabel": {
+        "description": "Filter option for logs that have no attachments"
+    },
+    "noTextFilterLabel": "Aucun texte",
+    "@noTextFilterLabel": {
+        "description": "Filter option for logs that have no text"
+    },
+    "dateFilterCustomRange": "Personnaliser l'interval",
+    "@dateFilterCustomRange": {
+        "description": "Date filter option for choosing a custom start and end date"
+    },
+    "keywordFilterHint": "Ajouter un mot-clef…",
+    "@keywordFilterHint": {
+        "description": "Hint text of the field for adding a keyword to the filter"
+    },
+    "keywordFilterMatchAll": "Tous les mots-clefs",
+    "@keywordFilterMatchAll": {
+        "description": "Option to only match logs containing every keyword"
+    },
+    "dateFilterRange": "{start} – {end}",
+    "@dateFilterRange": {
+        "description": "Selected date range shown on the date filter",
+        "placeholders": {
+            "start": {
+                "type": "String"
+            },
+            "end": {
+                "type": "String"
+            }
+        }
+    },
+    "tagCategoryPeopleName": "Personne",
+    "supportBannerOpenSourceTitle": "Daily You est open-source",
+    "supportBannerFeedbackPrompt": "Partagez vos retours",
+    "gallerySelectAll": "Tout sélectionner",
+    "@gallerySelectAll": {
+        "description": "Label of the action that selects every log in the gallery"
+    },
+    "gallerySelectAction": "Sélectionner",
+    "@gallerySelectAction": {
+        "description": "Label of the action that starts selecting logs in the gallery"
+    },
+    "galleryOpenAction": "Ouvrir",
+    "@galleryOpenAction": {
+        "description": "Label of the action that opens a log from the gallery"
+    },
+    "applyButtonLabel": "Appliquer",
+    "@applyButtonLabel": {
+        "description": "Label of the button that applies the chosen changes"
+    },
+    "selectIncludingPartialMatches": "Inclure",
+    "@selectIncludingPartialMatches": {
+        "description": "Button choosing to also select logs that partially match the text"
+    },
+    "onboardingSkip": "Ignorer",
+    "@onboardingSkip": {
+        "description": "Label of the button that skips the rest of the onboarding flow"
+    },
+    "onboardingContinue": "Continuer",
+    "@onboardingContinue": {
+        "description": "Label of the button that moves to the next onboarding step"
+    },
+    "onboardingWelcomeTitle": "Bienvenue dans Daily You",
+    "@onboardingWelcomeTitle": {
+        "description": "Title of the first onboarding step"
+    },
+    "streakDayLabel": "Suite de jours",
+    "@streakDayLabel": {
+        "description": "Label shown under a large streak length, which is not part of this string"
+    },
+    "statsLogsLabel": "{count, plural, one{Enregistrement} other{Enregistrements}}",
+    "@statsLogsLabel": {
+        "description": "Label shown under a large number of logs, which is not part of this string"
+    },
+    "statsWordsLabel": "{count, plural, one{Mot} other{Mots}}",
+    "@statsWordsLabel": {
+        "description": "Label shown next to or under a large number of words, which is not part of this string"
+    },
+    "statsDaysLabel": "{count, plural, one{Jour} other{Jours}}",
+    "@statsDaysLabel": {
+        "description": "Label shown under a large number of days, which is not part of this string"
+    },
+    "statsLongestStreakTitle": "Suite la plus longue",
+    "@statsLongestStreakTitle": {
+        "description": "Label shown next to or under a large number giving the longest run of consecutive days, which is not part of this string"
+    },
+    "statsMostActiveTitle": "{count, plural, one{Jour le plus actif} other{Jours les plus actifs}}",
+    "@statsMostActiveTitle": {
+        "description": "Title of the tile showing the weekday or weekdays with the most logs. The count is the number of weekdays tied for most logs",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "statsDaysOfRange": "{written} sur {total, plural, one{{total} jour} other{{total} jours}}",
+    "@statsDaysOfRange": {
+        "description": "Number of days with a log out of the number of days in the selected time range, e.g. '12 of 30 Days'",
+        "placeholders": {
+            "written": {
+                "type": "int",
+                "format": "decimalPattern"
+            },
+            "total": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
+    "settingsExactAlarmsDescription": "Les rappels peuvent être décalés de plusieurs minutes à moins que vous autorisiez les alarmes exactes.",
+    "@settingsExactAlarmsDescription": {
+        "description": "Body of the exact alarms dialog explaining that reminders may be delayed without the permission"
+    },
+    "showLogsCount": "{count, plural, one{Afficher {count} enregistrament} other{Afficher {count} enregistraments}}",
+    "@showLogsCount": {
+        "description": "Label of the button that applies the filters and shows the matching logs"
+    },
+    "tagCount": "{count, plural, one{{count} étiquette} other{{count} étiquettes}}",
+    "@tagCount": {
+        "description": "Number of tags selected in the tag filter"
+    },
+    "dateFilterLastMonths": "{count, plural, one{Mois dernier} other{{count} mois derniers}}",
+    "@dateFilterLastMonths": {
+        "description": "Date filter option covering the most recent months"
+    },
+    "keywordFilterMatchAny": "Tout mot-clef",
+    "@keywordFilterMatchAny": {
+        "description": "Option to match logs containing at least one keyword"
+    },
+    "keywordFilterMatchCase": "Respecter la case",
+    "@keywordFilterMatchCase": {
+        "description": "Option to make keyword matching case sensitive"
+    },
+    "keywordCount": "{count, plural, one{{count} mot-clef} other{{count} mots-clefs}}",
+    "@keywordCount": {
+        "description": "Number of keywords in the keyword filter"
+    },
+    "settingsSecurityPasswordWarning": "Si vous l’oubliez, vous ne pourrez pas ouvrir Daily You.",
+    "@settingsSecurityPasswordWarning": {
+        "description": "Warning shown above the password fields when setting a password, explaining that a forgotten password locks the user out"
+    },
+    "newLogAction": "Nouvel enregistrement",
+    "@newLogAction": {
+        "description": "Label of the action that creates a new log"
+    },
+    "removeTagsTitle": "Supprimer les étiquettes",
+    "@removeTagsTitle": {
+        "description": "Title of the dialog for removing tags from the selected logs"
+    },
+    "discardChangesTitle": "Ignorer les modificacions ?",
+    "@discardChangesTitle": {
+        "description": "Title of the dialog confirming whether to discard unsaved changes"
+    },
+    "discardChangesDescription": "Vos modifications seront perdues.",
+    "@discardChangesDescription": {
+        "description": "Body of the discard changes dialog"
+    },
+    "onboardingFinish": "Commencer à consigner",
+    "@onboardingFinish": {
+        "description": "Label of the button on the last onboarding step that finishes onboarding and opens the app"
+    },
+    "onboardingImportTitle": "Vous venez d’une autre app ?",
+    "@onboardingImportTitle": {
+        "description": "Title of the onboarding step offering to import logs from another app"
+    },
+    "onboardingStorageNote": "Vous pouvez changer ceci dans les paramètres.",
+    "@onboardingStorageNote": {
+        "description": "Description under the title of the onboarding storage step, noting the choices can be changed later in settings"
+    },
+    "onboardingRemindersTitle": "Prenez l’habitude",
+    "@onboardingRemindersTitle": {
+        "description": "Title of the onboarding step for turning on daily reminders"
+    },
+    "onboardingStorageTitle": "Gardez vos enregistrement en sécurité",
+    "@onboardingStorageTitle": {
+        "description": "Title of the onboarding step for password, sync, and backup options"
+    },
+    "onboardingRestore": "Restaurer d’une sauvegarde",
+    "@onboardingRestore": {
+        "description": "Label of the button that restores logs from a backup during onboarding"
+    },
+    "onboardingMoodsCustomize": "Personnaliser les humeurs",
+    "@onboardingMoodsCustomize": {
+        "description": "Label of the button that opens the mood editor"
+    },
+    "permissionDeniedTitle": "Autorisation nécessaires",
+    "@permissionDeniedTitle": {
+        "description": "Title of the dialog shown when a permission is denied"
+    },
+    "statsYearInPixelsTitle": "Année en pixels",
+    "@statsYearInPixelsTitle": {
+        "description": "Title of the statistics tile that colors every day of a year by its mood"
+    }
 }
