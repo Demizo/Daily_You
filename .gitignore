@@ -60,5 +60,8 @@ android/app/.cxx/
 # Gradle caches for local Flutter packages
 /packages/*/android/.gradle/
 
+# Test output of local packages
+/packages/*/build/
+
 # Current changelog
 changelog.txt
