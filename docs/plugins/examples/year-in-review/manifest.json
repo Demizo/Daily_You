@@ -1,0 +1,9 @@
+{
+  "apiVersion": 1,
+  "id": "com.example.year-in-review",
+  "name": "Year in review video",
+  "version": "1.0.0",
+  "author": "Daily You contributors",
+  "description": "Turns a year of photos, videos, moods and tags into a highlight reel. Open year-in-review.html from the exported zip file in a browser, then choose that zip file to watch the reel or save it as a video.",
+  "exporter": {}
+}

@@ -159,4 +159,52 @@ void main() {
       expect(File(join(extracted, source)).readAsBytesSync(), [1, 2, 3]);
     });
   });
+
+  testWidgets('the year in review exports highlights of the latest year',
+      (tester) async {
+    final context = await harness.pumpContext(tester);
+    await tester.runAsync(() async {
+      final plugin =
+          await installInto(plugins(), examplePackage('year-in-review'));
+      final tag = await harness.addTag('</script>walk', TagType.label);
+      final year = DateTime.now().year - 1;
+      await harness.addEntry(DateTime(year - 1, 5, 4), attachments: const [
+        SeededAttachment(AttachmentType.image, 'old.jpg', [9])
+      ]);
+      await harness
+          .addEntry(DateTime(year, 3, 4), text: 'secret', mood: 4, tags: [
+        SeededTag(tag)
+      ], attachments: const [
+        SeededAttachment(AttachmentType.image, 'a.jpg', [1, 2, 3]),
+        SeededAttachment(AttachmentType.audio, 'b.mp3', [4]),
+      ]);
+
+      final outcome = await runExport(context, (_) {},
+          option: plugin.exportOption!,
+          pickInclusion: (_, {required offerDateRange}) async =>
+              (attachmentTypes: AttachmentType.values.toSet(), entries: null),
+          pickDirectory: () async =>
+              PickedDirectory(harness.destinationDirectory.path));
+      expect(outcome.error, isNull);
+
+      final extracted = join(harness.workDirectory.path, 'extracted');
+      await ZipUtils.extract(
+          harness.destinationDirectory.listSync().single.path, extracted);
+      final files = Directory(extracted)
+          .listSync(recursive: true)
+          .whereType<File>()
+          .toList();
+      expect(files, hasLength(2));
+      final page =
+          File(join(extracted, 'year-in-review.html')).readAsStringSync();
+      expect(
+          page,
+          allOf(contains('<title>$year in review</title>'),
+              contains(r'\u003c/script>walk'), isNot(contains('secret'))));
+      expect('</script>'.allMatches(page), hasLength(1));
+      final photo = files.singleWhere((file) => !file.path.endsWith('.html'));
+      expect(photo.readAsBytesSync(), [1, 2, 3]);
+      expect(page, contains(basename(photo.path)));
+    });
+  });
 }

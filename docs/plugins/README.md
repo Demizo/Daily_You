@@ -13,8 +13,10 @@ This page describes **plugin API version 1**. The exact shape of all data is in
 
 ## Quick start
 
-1. Copy one of the examples: [`csv-importer`](examples/csv-importer) or
-   [`html-exporter`](examples/html-exporter).
+1. Copy one of the examples: [`csv-importer`](examples/csv-importer),
+   [`html-exporter`](examples/html-exporter) or, for something bigger,
+   [`year-in-review`](examples/year-in-review), which exports a page that turns
+   photos, moods and tags into a highlight video.
 2. Change `id` and `name` in `manifest.json`, then edit `main.js`.
 3. Zip the two files, not the folder around them:
 
@@ -123,6 +125,9 @@ export function exportEntries(input) {
 
 - The input only has the logs and the types of attachments that the user chose
   to export.
+- On Android, and when opened from inside a zip on Windows, a web page can't
+  load the files next to it. `year-in-review` lets the user choose the exported
+  zip and reads the files from that.
 - Files are text, saved as UTF-8. Attachments are copied by the app; leave one
   out of the result to leave it out of the export.
 - Paths are relative, use `/`, and must be valid on every platform: no `..`, no
