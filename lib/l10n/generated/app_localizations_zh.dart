@@ -444,7 +444,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeAmoled => '纯黑主题';
 
   @override
-  String get settingsPureBlack => 'Pure black dark mode';
+  String get settingsPureBlack => '纯黑深色模式';
 
   @override
   String get settingsFirstDayOfWeek => '一周开始日';
@@ -1413,7 +1413,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storagePermissionDenied => '选择文件夹需要存储权限。';
 
   @override
-  String get statsYearInPixelsTitle => '全年心情热力图';
+  String get statsYearInPixelsTitle => '年度心情热力图';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1716,6 +1716,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get statsWordsPerLogTitle => '平均紀錄字數';
 
   @override
+  String get statsWordsPerDayTitle => '每日字數';
+
+  @override
   String get statsLongestLogTitle => '最長的紀錄';
 
   @override
@@ -1851,6 +1854,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get themeAmoled => '純黑';
+
+  @override
+  String get settingsPureBlack => '純黑深色模式';
 
   @override
   String get settingsFirstDayOfWeek => '一週的起始日';
@@ -2788,4 +2794,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get storagePermissionDenied => '選擇資料夾需要儲存權限。';
+
+  @override
+  String get statsYearInPixelsTitle => '年度心情熱力圖';
 }

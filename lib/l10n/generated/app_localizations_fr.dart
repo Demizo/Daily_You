@@ -254,12 +254,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String streakDayLabel(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Day Streak',
-    );
-    return '$_temp0';
+    return 'Suite de jours';
   }
 
   @override
@@ -267,8 +262,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Logs',
-      one: 'Log',
+      other: 'Enregistrements',
+      one: 'Enregistrement',
     );
     return '$_temp0';
   }
@@ -278,8 +273,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Words',
-      one: 'Word',
+      other: 'Mots',
+      one: 'Mot',
     );
     return '$_temp0';
   }
@@ -289,34 +284,34 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Days',
-      one: 'Day',
+      other: 'Jours',
+      one: 'Jour',
     );
     return '$_temp0';
   }
 
   @override
-  String get statsLongestStreakTitle => 'Longest Streak';
+  String get statsLongestStreakTitle => 'Suite la plus longue';
 
   @override
-  String get statsWritingTitle => 'Writing';
+  String get statsWritingTitle => 'Rédaction';
 
   @override
-  String get statsWordsPerLogTitle => 'Words per Log';
+  String get statsWordsPerLogTitle => 'Mots par enregistrement';
 
   @override
-  String get statsWordsPerDayTitle => 'Words per Day';
+  String get statsWordsPerDayTitle => 'Mots par jour';
 
   @override
-  String get statsLongestLogTitle => 'Longest Log';
+  String get statsLongestLogTitle => 'Enregistrement le plus long';
 
   @override
   String statsMostActiveTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Most Active Days',
-      one: 'Most Active Day',
+      other: 'Jours les plus actifs',
+      one: 'Jour le plus actif',
     );
     return '$_temp0';
   }
@@ -333,29 +328,29 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
-      other: '$totalString Days',
-      one: '$totalString Day',
+      other: '$totalString jours',
+      one: '$totalString jour',
     );
-    return '$writtenString of $_temp0';
+    return '$writtenString sur $_temp0';
   }
 
   @override
-  String get statsAverageTitle => 'Average';
+  String get statsAverageTitle => 'Moyenne';
 
   @override
-  String get statsHighestTitle => 'Highest';
+  String get statsHighestTitle => 'Plus grand';
 
   @override
-  String get statsLowestTitle => 'Lowest';
+  String get statsLowestTitle => 'Plus bas';
 
   @override
-  String get statsDaysLoggedTitle => 'Days Logged';
+  String get statsDaysLoggedTitle => 'Jours enregistrés';
 
   @override
-  String get statsOfDaysLabel => 'of Days';
+  String get statsOfDaysLabel => 'des jours';
 
   @override
-  String get statsCustomizeTitle => 'Customize';
+  String get statsCustomizeTitle => 'Personnaliser';
 
   @override
   String get errorExternalStorageAccessTitle =>
@@ -450,7 +445,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themeAmoled => 'AMOLED';
 
   @override
-  String get settingsPureBlack => 'Pure black dark mode';
+  String get settingsPureBlack => 'Mode sombre noir pure';
 
   @override
   String get settingsFirstDayOfWeek => '1er jour de la semaine';
@@ -562,11 +557,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisir une heure fixe pour le rappel';
 
   @override
-  String get settingsExactAlarmsTitle => 'Allow exact alarms?';
+  String get settingsExactAlarmsTitle => 'Permettre les alarmes exactes ?';
 
   @override
   String get settingsExactAlarmsDescription =>
-      'Alarms may be delayed by several minutes unless you allow exact alarms.';
+      'Les rappels peuvent être décalés de plusieurs minutes à moins que vous autorisiez les alarmes exactes.';
 
   @override
   String get settingsAlwaysSendReminderTitle => 'Toujours envoyer un rappel';
@@ -756,33 +751,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noTagsFilterLabel => 'Aucune étiquette';
 
   @override
-  String get clearFilter => 'Clear';
+  String get clearFilter => 'Effacer';
 
   @override
   String showLogsCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Show $count logs',
-      one: 'Show $count log',
+      other: 'Afficher $count enregistraments',
+      one: 'Afficher $count enregistrament',
     );
     return '$_temp0';
   }
 
   @override
-  String get filterPillAttachments => 'Attachments';
+  String get filterPillAttachments => 'Pièces-jointes';
 
   @override
-  String get filterPillKeywords => 'Keywords';
+  String get filterPillKeywords => 'Mots-clés';
 
   @override
-  String get noMoodFilterLabel => 'No Mood';
+  String get noMoodFilterLabel => 'Aucune humeur';
 
   @override
-  String get noAttachmentsFilterLabel => 'No Attachments';
+  String get noAttachmentsFilterLabel => 'Aucune pièce-jointe';
 
   @override
-  String get noTextFilterLabel => 'No Text';
+  String get noTextFilterLabel => 'Aucun texte';
 
   @override
   String partialMatchCount(num count) {
@@ -800,8 +795,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count tags',
-      one: '$count tag',
+      other: '$count étiquettes',
+      one: '$count étiquette',
     );
     return '$_temp0';
   }
@@ -811,34 +806,34 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Last $count months',
-      one: 'Last month',
+      other: '$count mois derniers',
+      one: 'Mois dernier',
     );
     return '$_temp0';
   }
 
   @override
-  String get dateFilterCustomRange => 'Custom range';
+  String get dateFilterCustomRange => 'Personnaliser l\'interval';
 
   @override
-  String get keywordFilterHint => 'Add a keyword…';
+  String get keywordFilterHint => 'Ajouter un mot-clef…';
 
   @override
-  String get keywordFilterMatchAll => 'All keywords';
+  String get keywordFilterMatchAll => 'Tous les mots-clefs';
 
   @override
-  String get keywordFilterMatchAny => 'Any keyword';
+  String get keywordFilterMatchAny => 'Tout mot-clef';
 
   @override
-  String get keywordFilterMatchCase => 'Match case';
+  String get keywordFilterMatchCase => 'Respecter la case';
 
   @override
   String keywordCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count keywords',
-      one: '$count keyword',
+      other: '$count mots-clefs',
+      one: '$count mot-clef',
     );
     return '$_temp0';
   }
@@ -867,7 +862,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tagEnergyName => 'Énergie';
 
   @override
-  String get tagCategoryPeopleName => 'People';
+  String get tagCategoryPeopleName => 'Personne';
 
   @override
   String get tagCategoryActivitiesName => 'Activités';
@@ -1218,7 +1213,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsSecurityPasswordWarning =>
-      'If you forget it, you won\'t be able to open Daily You.';
+      'Si vous l’oubliez, vous ne pourrez pas ouvrir Daily You.';
 
   @override
   String get requiredPrompt => 'Requis';
@@ -1254,10 +1249,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsConsiderSupporting => 'pensez à soutenir';
 
   @override
-  String get supportBannerOpenSourceTitle => 'Daily You is open-source';
+  String get supportBannerOpenSourceTitle => 'Daily You est open-source';
 
   @override
-  String get supportBannerFeedbackPrompt => 'Share your feedback';
+  String get supportBannerFeedbackPrompt => 'Partagez vos retours';
 
   @override
   String get imagesTitle => 'Images';
@@ -1324,13 +1319,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Échec de l\'enregistrement de l\'audio !';
 
   @override
-  String get gallerySelectAll => 'Select all';
+  String get gallerySelectAll => 'Tout sélectionner';
 
   @override
-  String get gallerySelectAction => 'Select';
+  String get gallerySelectAction => 'Sélectionner';
 
   @override
-  String get galleryOpenAction => 'Open';
+  String get galleryOpenAction => 'Ouvrir';
 
   @override
   String deleteLogsMessage(num count) {
@@ -1344,19 +1339,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get newLogAction => 'New Log';
+  String get newLogAction => 'Nouvel enregistrement';
 
   @override
-  String get removeTagsTitle => 'Remove Tags';
+  String get removeTagsTitle => 'Supprimer les étiquettes';
 
   @override
-  String get discardChangesTitle => 'Discard changes?';
+  String get discardChangesTitle => 'Ignorer les modificacions ?';
 
   @override
-  String get discardChangesDescription => 'Your changes will be lost.';
+  String get discardChangesDescription => 'Vos modifications seront perdues.';
 
   @override
-  String get applyButtonLabel => 'Apply';
+  String get applyButtonLabel => 'Appliquer';
 
   @override
   String addTagsConfirmMessage(num count) {
@@ -1395,51 +1390,52 @@ class AppLocalizationsFr extends AppLocalizations {
   String get selectExactMatchesOnly => 'Exact only';
 
   @override
-  String get selectIncludingPartialMatches => 'Include';
+  String get selectIncludingPartialMatches => 'Inclure';
 
   @override
-  String get onboardingSkip => 'Skip';
+  String get onboardingSkip => 'Ignorer';
 
   @override
-  String get onboardingContinue => 'Continue';
+  String get onboardingContinue => 'Continuer';
 
   @override
-  String get onboardingFinish => 'Start journaling';
+  String get onboardingFinish => 'Commencer à consigner';
 
   @override
-  String get onboardingImportTitle => 'Coming from another app?';
+  String get onboardingImportTitle => 'Vous venez d’une autre app ?';
 
   @override
   String get onboardingImportDescription =>
       'Bring your existing logs, or start fresh.';
 
   @override
-  String get onboardingStorageNote => 'You can change these later in Settings.';
+  String get onboardingStorageNote =>
+      'Vous pouvez changer ceci dans les paramètres.';
 
   @override
-  String get onboardingWelcomeTitle => 'Welcome to Daily You';
+  String get onboardingWelcomeTitle => 'Bienvenue dans Daily You';
 
   @override
   String get onboardingWelcomeDescription => 'Every day is worth remembering.';
 
   @override
-  String get onboardingRemindersTitle => 'Make it a habit';
+  String get onboardingRemindersTitle => 'Prenez l’habitude';
 
   @override
-  String get onboardingStorageTitle => 'Keep your logs safe';
+  String get onboardingStorageTitle => 'Gardez vos enregistrement en sécurité';
 
   @override
-  String get onboardingRestore => 'Restore from a backup';
+  String get onboardingRestore => 'Restaurer d’une sauvegarde';
 
   @override
-  String get onboardingMoodsCustomize => 'Customize moods';
+  String get onboardingMoodsCustomize => 'Personnaliser les humeurs';
 
   @override
   String get onboardingRemindersDescription =>
       'Set random or scheduled reminders to capture your day.';
 
   @override
-  String get permissionDeniedTitle => 'Permission needed';
+  String get permissionDeniedTitle => 'Autorisation nécessaires';
 
   @override
   String get settingsAutoBackupNotificationsRequired =>
@@ -1454,5 +1450,5 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choosing a folder needs the storage permission.';
 
   @override
-  String get statsYearInPixelsTitle => 'Year in Pixels';
+  String get statsYearInPixelsTitle => 'Année en pixels';
 }

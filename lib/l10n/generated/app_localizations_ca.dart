@@ -21,7 +21,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get actionTakePhoto => 'Fes una foto';
 
   @override
-  String get actionTakeVideo => 'Take video';
+  String get actionTakeVideo => 'Fes un video';
 
   @override
   String get actionRecordAudio => 'Record audio';
